@@ -7,6 +7,7 @@ Einkaufsberater als Web-App. Du beschreibst in eigenen Worten, was du brauchst o
 - **Beschreiben statt Stichwort:** „Eine Liegemöglichkeit, die ich aufspannen kann“ führt zur Hängematte.
 - **Checklisten:** „Ich gehe wandern und habe schon Schuhe“ ergibt eine Liste. Im Gespräch hakst du ab, was du schon hast.
 - **Angebote:** Websuche in drei Gruppen: Händler ums Eck, Amazon und Onlineshops, AliExpress und Fernost. Filter nach Herkunft, Preis, Marke, Eigenschaften und Bewertung.
+- **Marken:** Marken auswählen oder eintippen, dann zählen nur deren Produkte. „Etwas von Bosch“ führt zu einer Auswahl.
 - **Rat:** Regler zwischen ökonomisch und ökologisch, dazu der Wert eines früheren Tages und eines Händlers vor Ort. Die App zeigt auch, ab welchem Preisunterschied der Rat kippt.
 - **Lieferort weltweit:** Orte aus aller Welt, Postleitzahlen für Österreich und Deutschland.
 - **Abgaben:** Zollpauschale und Bearbeitungsgebühr der EU, Paketsteuer in Österreich (Stand Dezember 2026).
@@ -40,6 +41,10 @@ pip install playwright
 playwright install chromium
 python3 tests/test_app.py
 ```
+
+## Echte Fotos einsetzen
+
+Fotos in einen Ordner `bilder/` legen und in `index.html` bei `FOTO` eintragen, zum Beispiel `kopf:'bilder/kopf.jpg'`. Nur eigene oder frei lizenzierte Bilder verwenden und die Quelle hier nennen.
 
 ## Grenzen
 

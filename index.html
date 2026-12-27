@@ -3,42 +3,52 @@
 <head>
 <meta charset="utf-8">
 <title>Selumea</title>
-<meta name="claude:search" content="Selumea, ein Einkaufsberater als App: Man beschreibt in eigenen Worten ein Ding, ein Problem oder ein Vorhaben wie eine Wanderung oder Reise. Claude versteht den Zusammenhang, macht daraus eine Checkliste zum Abhaken oder sucht echte Angebote im Web. Verglichen werden Händler ums Eck, Amazon und Fernost nach Endpreis, Ankunft und CO2. Packliste, Preisvergleich, Produktsuche. Petrolfarbene Kopffläche.">
+<meta name="claude:search" content="Selumea, ein Einkaufsberater als App: Man beschreibt in eigenen Worten ein Ding, ein Problem oder ein Vorhaben wie eine Wanderung oder Reise. Claude versteht den Zusammenhang, macht daraus eine Checkliste zum Abhaken oder sucht echte Angebote im Web. Verglichen werden Händler ums Eck, Amazon und Fernost nach Endpreis, Ankunft und CO2. Packliste, Preisvergleich, Produktsuche. Aufgehender Mond über dem Wasser in Apricot, Koralle und Lagunengrün.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Gabarito:wght@700;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1b1e);--ink:light-dark(#10282c,#e9f1f0);--soft:light-dark(#4c6265,#a5b9ba);--line:light-dark(#d3dcdc,#29444a);--panel:light-dark(#f0f3f2,#12292e);--petrol:light-dark(#00505a,#053a42);--onsoft:#b9d9db;--kraft:#dba968;--hot:light-dark(#c93a0c,#ff7a4d);--mark:#ff6a39}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1d26);--ink:light-dark(#0b2f3a,#eaf3f3);--soft:light-dark(#4b666e,#a9c0c4);--line:light-dark(#d5e2e2,#2a4650);--panel:light-dark(#eef6f5,#122a34);--petrol:light-dark(#0a5563,#0f4956);--onsoft:#bfe0e2;--kraft:#ffb27d;--hot:light-dark(#c2391f,#ff9c82);--mark:#ff7a5c;--sky:light-dark(#ffc9a0,#1b3350);--sky2:light-dark(#ff9f86,#3f3a5e);--moon:light-dark(#fff3cf,#6d668e);--sea:light-dark(#0f6f7c,#0f4956);--sun:light-dark(#0b2f3a,#fff6e6)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(20px,3vw,40px) max(4vw,16px)}.in{max-width:1240px;margin:auto}
-h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,4vw,46px);line-height:1.05;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h1,h2,h3,p{margin:0}h1,h2,.brand{font-family:Gabarito,Figtree,sans-serif}h1{font-size:clamp(34px,4.4vw,52px);line-height:1.03;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
 h2{font-size:clamp(23px,2.8vw,30px);line-height:1.12;font-weight:800;letter-spacing:-.01em}h3{font-size:17px;line-height:1.25;font-weight:600}
-button,select,input,textarea{font:inherit;color:inherit;min-height:44px;border-radius:8px}button{cursor:pointer}
+button,select,input,textarea{font:inherit;color:inherit;min-height:44px;border-radius:12px}button{cursor:pointer}
 select,.f{background:var(--bg);border:1px solid var(--line);padding:0 10px;max-width:100%}
 :focus-visible{outline:3px solid var(--mark);outline-offset:2px}
 .go{background:var(--petrol);color:#fff;border:0;padding:0 18px;font-weight:600}.go:hover{filter:brightness(1.15)}
-.hi{background:var(--mark);color:#271003;border:0;padding:0 20px;font-weight:800}.gh{background:none;border:1px solid var(--line);padding:0 14px}.gh:hover{border-color:currentColor}
+.hi{background:var(--mark);color:#33100a;border:0;padding:0 20px;font-weight:800}.gh{background:none;border:1px solid var(--line);padding:0 14px}.gh:hover{border-color:currentColor}
 .s{font-size:14px;color:var(--soft)}a{color:inherit}[hidden]{display:none!important}
-.dk{background:var(--petrol);color:#fff;--soft:#b9d9db;--line:#ffffff4d;--hot:#ffb08f}
+.dk{background:var(--petrol);color:#fff;--soft:#c5e2e4;--line:#ffffff45;--hot:#ffc0a6}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:clamp(16px,2.5vw,32px)}
+header{background:linear-gradient(var(--sky2),var(--sky) 78%);color:var(--sun);position:relative;overflow:clip;--soft:light-dark(#4a3a35,#cdd8e2)}header .in{position:relative;z-index:2}
+#sea{position:absolute;inset:auto 0 0 0;height:104px;background:var(--sea);z-index:0}#sea i{position:absolute;left:50%;height:7px;border-radius:4px;background:#fff3cf;transform:translateX(-50%);opacity:.75}
+#moon{position:absolute;z-index:0;left:50%;bottom:104px;width:min(620px,92vw);aspect-ratio:2;transform:translateX(-50%);border-radius:999px 999px 0 0;background:var(--moon)}header.flach #moon,header.flach #sea{display:none}header.flach{padding-block:14px;overflow:visible}header:has(#ol:not([hidden])){overflow:visible;z-index:6}
+.top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:clamp(22px,3.4vw,44px)}
 .brand{font-weight:800;font-size:22px;display:flex;gap:10px;align-items:center;margin-right:auto}.brand svg{width:34px}
-nav{display:flex;gap:4px;white-space:nowrap}nav a{padding:10px 14px;border-radius:8px;text-decoration:none;font-weight:600;min-height:44px}nav button{display:flex;gap:7px;align-items:center;background:none;border:1px solid #ffffff66;padding:0 14px;font-weight:600}nav button:hover{background:#ffffff1c}nav button svg{width:20px}nav a[aria-current]{background:#fff;color:#00424b}
+nav{display:flex;gap:4px;white-space:nowrap;flex:none}nav a{padding:10px 14px;border-radius:8px;text-decoration:none;font-weight:600;min-height:44px}nav button{display:flex;gap:7px;align-items:center;background:none;border:2px solid currentColor;padding:0 14px;font-weight:600}nav button:hover{background:#ffffff40}nav button svg{width:20px}nav a[aria-current]{background:var(--sun);color:light-dark(#fff,#1b3350)}
 .ort{position:relative;display:flex;gap:8px;align-items:center;font-size:14px;flex:0 1 330px}.ort label{color:var(--soft);white-space:nowrap}
-.ort input{flex:1;width:100%;background:#ffffff1a;border:1px solid #ffffff66;padding:0 12px;font-size:16px}.ort input::placeholder{color:#d5e6e7}
-#ol{position:absolute;z-index:9;top:calc(100% + 4px);right:0;left:0;margin:0;padding:4px;list-style:none;background:var(--bg);color:light-dark(#10282c,#e9f1f0);border-radius:10px;box-shadow:0 10px 30px #0006;max-height:60vh;overflow:auto}
+.ort input{flex:1;width:100%;background:light-dark(#ffffff80,#ffffff1f);border:0;padding:0 14px;font-size:16px}.ort input::placeholder{color:inherit;opacity:.7}
+#ol{position:absolute;z-index:9;top:calc(100% + 4px);right:0;left:0;margin:0;padding:4px;list-style:none;background:var(--bg);color:var(--ink);border-radius:12px;box-shadow:0 10px 30px #0006;max-height:60vh;overflow:auto}
 #ol li{padding:9px 12px;border-radius:6px;cursor:pointer;font-size:15px;line-height:1.3}#ol li[aria-selected=true],#ol li:hover{background:light-dark(#e3ecec,#1d3d44)}#ol small{display:block;opacity:.75;font-size:13px}
-.hero{display:grid;gap:clamp(24px,3.4vw,52px);grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}
-.find{display:flex;gap:8px;margin:18px 0 12px}.find textarea{flex:1;background:#fff;color:#10282c;border:0;border-radius:8px;padding:13px 16px;min-height:78px;font-size:17px;line-height:1.4;resize:vertical}.find textarea::placeholder{color:#5b7073}.find button{min-height:54px;min-width:72px}
+.hero{max-width:780px;margin:auto;text-align:center;padding-bottom:88px}header.kurz #moon,header.kurz #sea{display:none}header.kurz .hero{padding-bottom:0}header.kurz .hero h1,header.kurz .try{display:none}header.kurz .hero .find{margin:0}header.kurz .hero .find textarea{min-height:52px}header.kurz .top{margin-bottom:18px}header.kurz .think{margin:12px auto 0}.hero h1{font-size:clamp(36px,7vw,76px)}.hero .find{margin:22px 0 12px;background:var(--bg);color:var(--ink);border-radius:22px;padding:8px;box-shadow:0 14px 34px #0b2f3a33;display:block;text-align:left}.hero .find textarea{width:100%;background:none;color:inherit;resize:none;min-height:70px;font-size:19px;padding:10px 14px}.hero .find textarea:focus-visible{outline:0}.hero .find:focus-within{outline:3px solid var(--petrol)}.hero .find textarea::placeholder{color:var(--soft)}
+.fr{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.fr .hi{margin-left:auto;border-radius:16px;min-width:96px;font-size:18px}.tk{display:inline-flex;align-items:center;gap:6px;background:var(--petrol);color:#fff;border:0;border-radius:999px;padding:0 14px;font-size:15px;font-weight:600}.pl{background:var(--panel);border:0;border-radius:999px;padding:0 16px;font-size:15px;font-weight:600}.pl:hover{background:var(--line)}
+.hero .try{justify-content:center}.hero .try button{background:light-dark(#ffffff8c,#14303a);border:0;border-radius:999px;color:inherit;padding:6px 16px;font-size:15px}.hero .try button:hover{background:light-dark(#fff,#1f4854)}.hero .think{background:var(--sun);color:light-dark(#fff,#1b3350);text-align:left;max-width:560px;margin-inline:auto}.hero .think button{color:inherit;border-color:currentColor}
+.cmp{display:grid;gap:clamp(28px,4vw,64px);grid-template-columns:minmax(0,8fr) minmax(0,4fr);align-items:start}
+.sec{margin-bottom:18px}.vh{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.vh button{border:0;padding:0;border-radius:18px;background:var(--t);color:var(--ink);text-align:left;overflow:hidden;display:flex;flex-direction:column}.vh svg,.vh img{width:100%;aspect-ratio:4/2.3;object-fit:cover;display:block;padding-top:8px;transition:transform .25s}.vh button:hover svg{transform:scale(1.06)}.vh span{padding:4px 16px 14px;font:700 20px/1.15 Gabarito,Figtree,sans-serif}.vh small{display:block;font:400 14px/1.3 Figtree,sans-serif;opacity:.8;margin-top:3px}
+.br2{display:flex;flex-wrap:wrap;gap:8px}.br2 button,.bg button{border:0;background:var(--bg);border-radius:999px;padding:0 18px;font-weight:600}.br2 button:hover,.bg button:hover{background:var(--line)}.br2 [aria-pressed=true],.bg [aria-pressed=true]{background:var(--petrol);color:#fff}
+.bg{padding:0 22px 8px}.bg h3{margin:16px 0 8px}.bg div{display:flex;flex-wrap:wrap;gap:8px}.bg button{background:var(--panel)}.bdh{position:sticky;top:0;background:var(--bg);padding:20px 22px 12px;z-index:1}.bdh input{width:100%;margin-top:12px;padding:0 16px;background:var(--panel);border:0}.bdf{position:sticky;bottom:0;background:var(--bg);padding:12px 22px 18px;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+@media(max-width:900px){.vh{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.find{display:flex;gap:8px;margin:18px 0 12px}.find textarea{flex:1;background:#fff;color:#0b2f3a;border:0;border-radius:12px;padding:13px 16px;min-height:78px;font-size:17px;line-height:1.4;resize:vertical}.find textarea::placeholder{color:#5b7073}.find button{min-height:54px;min-width:72px}
 .think{display:flex;gap:12px;align-items:center;background:#ffffff1c;border-radius:8px;padding:6px 6px 6px 14px;margin-bottom:12px;font-size:15px}.think span{flex:1}.think button{background:none;border:1px solid #ffffff80;color:#fff;padding:0 14px}.think i{width:14px;height:14px;border-radius:50%;background:var(--mark);animation:pu 1s ease-in-out infinite alternate}@keyframes pu{to{opacity:.25}}
 .try{display:flex;flex-wrap:wrap;gap:8px}.try button{background:none;border:1px solid #ffffff59;color:#fff;padding:6px 12px;font-size:14px;text-align:left}.try button:hover{background:#ffffff1c}
-.sl{margin-top:24px;display:grid;gap:14px}.sl .e{display:flex;justify-content:space-between;font-weight:800;font-size:18px;line-height:1.2}
+.sl{display:grid;gap:18px}.sl .e{display:flex;justify-content:space-between;font-weight:800;font-size:18px;line-height:1.2}
 .sl label{display:flex;justify-content:space-between;gap:12px;font-size:15px}.sl output{color:var(--soft);text-align:right}
 input[type=range]{appearance:none;width:100%;min-height:32px;margin:0;background:none;display:block;cursor:pointer}
 input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:#ffffff59}input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:#ffffff59}
@@ -51,54 +61,56 @@ button.of:hover{background:color-mix(in srgb,currentColor 8%,transparent)}
 .of .x{font-size:14px;color:var(--soft);line-height:1.35}.of .y{font-size:14px;text-align:right;font-weight:600}
 .br{grid-column:2/-1;display:flex;height:12px;margin:6px 0 4px;border-radius:2px;overflow:hidden}.br i{display:block;height:100%}.br i:nth-child(1){background:var(--kraft)}.br i:nth-child(2){background:#7fb6bd}.br i:nth-child(3){background:var(--mark)}
 .of .z{grid-column:2/-1;font-size:14px;line-height:1.35;color:var(--soft)}
-.of.win{background:#fff;color:#10282c;border-radius:10px;border-color:transparent;--soft:#4c6265;--hot:#c93a0c}button.of.win:hover{background:#fff}.of.win+.of{border-color:transparent}.of.win svg{--kraft:#ff6a39}
-.lite .of.win{background:var(--petrol);color:#fff;--soft:#cfe3e4}
+.of.win{background:#fff;color:#0b2f3a;border-radius:10px;border-color:transparent;--soft:#4c6265;--hot:#c93a0c}button.of.win:hover{background:#fff}.of.win+.of{border-color:transparent}.of.win svg{--kraft:#ff6a39}
+
 .rat{padding:14px 12px 0;font-size:16px;max-width:66ch}.rat b{font-weight:800}
 .tri{padding:10px 12px 0!important;color:var(--soft)}.tri span:nth-child(1)::before{background:var(--kraft)!important}.tri span:nth-child(2)::before{background:#7fb6bd!important}.tri span:nth-child(3)::before{background:var(--mark)!important}
-@media(max-width:940px){.hero{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){.ort{order:3;flex:1 1 100%}nav{width:100%;justify-content:space-between}nav a,nav button{padding-inline:9px;font-size:15px;align-content:center}.of{gap:2px 10px;padding:12px 8px;grid-template-columns:38px minmax(0,1fr) auto}.of>svg{width:38px}.of .p{font-size:19px}.br,.of .z{grid-column:1/-1}}
+@media(max-width:940px){.cmp{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.ort{order:3;flex:1 1 100%}nav{width:100%;justify-content:space-between;flex:1 1 100%}nav a,nav button{padding-inline:9px;font-size:15px;align-content:center}.of{gap:2px 10px;padding:12px 8px;grid-template-columns:38px minmax(0,1fr) auto}.of>svg{width:38px}.of .p{font-size:19px}.br,.of .z{grid-column:1/-1}}
 </style>
-<header class="band dk"><div class="in">
+<header class="band" id="hd"><div id="moon"></div><div id="sea"><i style="top:14px;width:300px"></i><i style="top:34px;width:210px"></i><i style="top:54px;width:130px"></i><i style="top:74px;width:60px"></i></div><div class="in">
   <div class="top">
-    <div class="brand"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M4 9l16-7 16 7v15l-16 7-16-7z" fill="#dba968"/><path d="M20 16l16-7v15l-16 7z" fill="#b98344"/><path d="M4 9l16 7 16-7-16-7z" fill="#eec48d"/><path d="M12 5.5l16 7v6l-4 1.700v-6l-16-7z" fill="#ff6a39"/></svg>Selumea</div>
+    <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="18" r="13" fill="#fff3cf"/><path d="M2 24h36a18 15 0 01-36 0z" fill="#0f6f7c"/><path d="M12 28.500h16M15.500 33h9" stroke="#fff3cf" stroke-width="2.400" stroke-linecap="round"/></svg>Selumea</div>
     <div class="ort"><label for="ort">Liefern nach</label><input id="ort" role="combobox" aria-expanded="false" aria-controls="ol" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Ort oder PLZ, weltweit"><ul id="ol" role="listbox" hidden></ul></div>
     <nav aria-label="Ansicht"><button type="button" id="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 12h3v9h5v-6h4v6h5v-9h3z" fill="currentColor"/></svg>Start</button><a href="#suche" id="nS">Suche</a><a href="#listen" id="nL">Listen</a><a href="#warenkorb" id="nW">Korb</a></nav>
   </div>
   <div class="hero" id="hero">
-    <div>
-      <h1>Was brauchst du?</h1><p class="s" style="font-size:16px;margin-top:10px;max-width:52ch">Beschreib ein Ding, ein Problem oder was du vorhast. Du musst das richtige Wort nicht kennen.</p>
-      <form class="find" id="form" role="search"><textarea id="q" rows="2" aria-label="Beschreib, was du brauchst" placeholder="Ich gehe wandern und habe schon Schuhe. Was brauche ich noch?"></textarea><button class="hi">Los</button></form><div class="think" id="th1" aria-live="polite" hidden></div>
-      <div class="try" id="try" aria-label="Beispielsuchen"></div>
-      <div class="sl">
-        <div><div class="e"><span>Ökonomisch</span><span>Ökologisch</span></div><input type="range" id="eco" min="0" max="100" step="5" aria-label="Zwischen ökonomisch und ökologisch"><p class="s" id="ecoT"></p></div>
-        <div><label for="day"><span>Ein Tag früher ist mir wert</span><output id="dayT"></output></label><input type="range" id="day" min="0" max="8" step="0.5"></div>
-        <div><label for="loc"><span>Vor Ort darf es mehr kosten</span><output id="locT"></output></label><input type="range" id="loc" min="0" max="30" step="5"></div>
-      </div>
-    </div>
-    <div id="board"></div>
+    <h1>Was brauchst du?</h1>
+    <form class="find" id="form" role="search"><textarea id="q" rows="2" aria-label="Beschreib, was du brauchst" placeholder="Beschreib ein Ding, ein Problem oder was du vorhast"></textarea><div class="fr"><span id="tks" style="display:contents"></span><button type="button" class="pl" data-bd="1">Marke wählen</button><button class="hi">Los</button></div></form>
+    <div class="think" id="th1" aria-live="polite" hidden></div>
+    <div class="try" id="try" aria-label="Beispielsuchen"></div>
   </div>
 </div></header>
 
 <style>
 .live{background:var(--panel)}.lh{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:start}.lh>div{flex:1 1 380px}.lh p{max-width:70ch;margin-top:4px}
 .ch{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}.ch button{background:var(--bg);border:1px solid var(--line);padding:4px 14px;font-size:15px}.ch button:hover{border-color:currentColor}
-.rs{display:grid;grid-template-columns:210px minmax(0,1fr);gap:28px;margin-top:22px;align-items:start}.fl{display:grid;gap:18px;font-size:15px}.fl fieldset{border:0;padding:0;margin:0}.fl legend,.fl summary{font-weight:800;padding:0;font-size:16px}.fl label{display:flex;gap:10px;align-items:center;min-height:34px;line-height:1.25;cursor:pointer}.fl input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--petrol);flex:none;margin:0}
+.rs{display:grid;grid-template-columns:210px minmax(0,1fr);gap:28px;margin-top:22px;align-items:start}.fl{display:grid;gap:18px;font-size:15px}#flt summary{display:none}.fl fieldset{border:0;padding:0;margin:0}.fl legend,.fl summary{font-weight:800;padding:0;font-size:16px}.fl label{display:flex;gap:10px;align-items:center;min-height:34px;line-height:1.25;cursor:pointer}.fl input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--petrol);flex:none;margin:0}
 .fl input[type=range]::-webkit-slider-runnable-track{background:var(--line)}.fl input[type=range]::-moz-range-track{background:var(--line)}.fl input[type=range]::-webkit-slider-thumb{background:var(--petrol);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--soft)}.fl input[type=range]::-moz-range-thumb{background:var(--petrol)}
-.lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:26px 18px}.oc{display:flex;flex-direction:column;gap:6px;background:var(--bg);border-radius:12px;padding:0 0 12px;overflow:hidden}.oc>*{margin-inline:14px}.oc .im{margin:0;background:light-dark(#e2e9e9,#24434a);position:relative}.oc .im img,.oc .im svg{display:block;width:100%;aspect-ratio:4/2.4;object-fit:contain;padding:10px}
-.oc .bd{position:absolute;left:10px;top:10px;background:var(--mark);color:#271003;font-weight:800;font-size:14px;border-radius:6px;padding:3px 9px}.oc .bd.n{background:#10282c;color:#fff;font-weight:600}.oc h3{margin-top:6px}.oc .pr{font-size:24px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}.oc .g{color:var(--hot);font-weight:600;font-size:14px;line-height:1.35}.oc .s{line-height:1.35}.oc .ar{font-weight:600;font-size:15px}.oc.win{outline:3px solid var(--mark)}
+.lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:26px 18px}.oc{display:flex;flex-direction:column;gap:6px;background:var(--bg);border-radius:18px;padding:0 0 12px;overflow:hidden}.oc>*{margin-inline:14px}.oc .im{margin:0;background:light-dark(#ffe6d3,#2b4a55);position:relative}.oc .im img,.oc .im svg{display:block;width:100%;aspect-ratio:4/2.4;object-fit:contain;padding:10px}
+.oc .bd{position:absolute;left:10px;top:10px;background:var(--mark);color:#33100a;font-weight:800;font-size:14px;border-radius:6px;padding:3px 9px}.oc .bd.n{background:#10282c;color:#fff;font-weight:600}.oc h3{margin-top:6px}.oc .pr{font-size:24px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}.oc .g{color:var(--hot);font-weight:600;font-size:14px;line-height:1.35}.oc .s{line-height:1.35}.oc .ar{font-weight:600;font-size:15px}.oc.win{outline:3px solid var(--mark)}
 .oc .ac{display:grid;gap:8px;margin-top:auto;padding-top:6px}.oc .ac a,.oc .ac button{min-height:44px;display:flex;align-items:center;justify-content:center;text-decoration:none;border-radius:8px;font-size:15px;padding:4px 10px}.pe{display:flex;gap:6px;align-items:center;font-size:14px}.pe input{flex:1;width:80px;color:var(--ink)}.ln{background:none;border:0;padding:0;min-height:32px;font-size:14px;text-decoration:underline;color:var(--soft);text-align:left}
 .lks{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:18px;font-size:15px}.lks a{padding:8px 0}.wt{display:grid;place-items:center;min-height:220px;border:2px dashed var(--line);border-radius:12px;color:var(--soft);text-align:center;padding:16px}
-@media(max-width:820px){.rs{grid-template-columns:minmax(0,1fr);gap:16px}}@media(max-width:560px){.lg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.rs{grid-template-columns:minmax(0,1fr);gap:16px}#flt summary{display:flex;justify-content:center;border:1px solid var(--line);background:var(--bg);border-radius:12px}#flt .fl{padding-top:16px}}@media(max-width:560px){.lg{grid-template-columns:minmax(0,1fr)}}
 .bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;margin-bottom:18px}.bar h2{margin-right:auto}.ctl{font-size:14px;display:flex;gap:8px;align-items:center}
 .cats{display:flex;gap:6px;overflow-x:auto;margin-bottom:20px;padding:3px}.cats button{flex:none;background:var(--panel);border:0;padding:0 14px}.cats [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .got{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.got span{background:var(--panel);border-radius:8px;padding:10px 12px;font-size:15px}.got button{border:0;background:var(--kraft);color:#2b1a05;padding:0 14px;font-weight:600;font-size:15px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(262px,1fr));gap:30px 22px}.card{display:flex;flex-direction:column;gap:8px}
-.pic{border:0;padding:0;border-radius:10px;display:block;width:100%;background:var(--t);overflow:hidden}.pic svg{display:block;width:100%;aspect-ratio:4/2.6;transition:transform .25s}button.pic:hover svg{transform:scale(1.05)}
+.pic{border:0;padding:0;border-radius:16px;display:block;width:100%;background:var(--t);overflow:hidden}.pic img{display:block;width:100%;aspect-ratio:4/2.6;object-fit:cover}.pic svg{display:block;width:100%;aspect-ratio:4/2.6;transition:transform .25s}button.pic:hover svg{transform:scale(1.05)}
 .mini{flex:1;border-bottom:1px solid var(--line)}.mini div{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 8px;border-top:1px solid var(--line);font-size:14px;line-height:1.3}.mini svg{width:34px}.mini b{font-size:15px}.mini .w{background:var(--petrol);color:#fff;border-radius:8px;border-color:transparent}.mini .w+div{border-color:transparent}.mini .n{opacity:.6}.mini i{font-style:normal;display:block}
 .act{display:grid;grid-template-columns:1fr 1fr;gap:8px}.act button{padding:4px 8px;font-size:15px}
 </style>
 <main id="vS">
-  <section class="band live" id="lv" hidden><div class="in"><div class="lh"><div id="lt"></div><label class="ctl" for="lsort">Sortieren <select id="lsort"><option value="rat">Unser Rat</option><option value="sum">Endpreis</option><option value="co2">Wenig CO₂</option><option value="day">Zuerst da</option><option value="rt">Bewertung</option></select></label></div><div id="lr"></div><div class="lks" id="lks"></div></div></section>
+  <div id="hm"><section class="band"><div class="in"><h2 class="sec">Was hast du vor?</h2><div class="vh" id="vh"></div></div></section>
+  <section class="band" style="background:var(--panel)"><div class="in"><h2 class="sec">Deine Marken</h2><div class="br2" id="br2"></div></div></section></div>
+  <section class="band" id="aw" hidden><div class="in"><h2 id="awt" class="sec"></h2><div class="ch" id="awo"></div></div></section>
+  <section class="band dk" id="cmpS"><div class="in cmp"><div id="board"></div>
+      <div class="sl"><h2>Was dir wichtig ist</h2>
+        <div><div class="e"><span>Ökonomisch</span><span>Ökologisch</span></div><input type="range" id="eco" min="0" max="100" step="5" aria-label="Zwischen ökonomisch und ökologisch"><p class="s" id="ecoT"></p></div>
+        <div><label for="day"><span>Ein Tag früher ist mir wert</span><output id="dayT"></output></label><input type="range" id="day" min="0" max="8" step="0.5"></div>
+        <div><label for="loc"><span>Vor Ort darf es mehr kosten</span><output id="locT"></output></label><input type="range" id="loc" min="0" max="30" step="5"></div>
+      </div></div></section>
+  <section class="band live" id="lv" hidden><div class="in"><div class="lh"><div id="lt"></div><input type="search" class="f" id="fq" placeholder="In den Ergebnissen suchen" aria-label="In den Ergebnissen suchen" autocomplete="off" style="flex:0 1 250px;padding:0 14px"><label class="ctl" for="lsort">Sortieren <select id="lsort"><option value="rat">Unser Rat</option><option value="sum">Endpreis</option><option value="co2">Wenig CO₂</option><option value="day">Zuerst da</option><option value="rt">Bewertung</option></select></label></div><div id="lr"></div><div class="lks" id="lks"></div></div></section>
   <div class="band" id="demo"><div class="in">
     <div class="bar"><h2 id="count" aria-live="polite"></h2><label class="ctl" for="mode">Lieferweg <select id="mode"></select></label>
       <label class="ctl" for="sort">Sortieren <select id="sort"><option value="rel">Passend zuerst</option><option value="sum">Endpreis</option><option value="co2">Wenig CO₂</option><option value="day">Zuerst da</option></select></label></div>
@@ -109,8 +121,8 @@ button.of:hover{background:color-mix(in srgb,currentColor 8%,transparent)}
 
 <style>
 .lc{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(20px,4vw,56px);align-items:start}.pg{height:14px;background:#ffffff40;border-radius:7px;margin:16px 0 8px;overflow:hidden}.pg i{display:block;height:100%;background:var(--mark);border-radius:7px;transition:width .3s}
-.say{display:grid;gap:10px}.say p{padding:11px 15px;border-radius:12px;line-height:1.4;max-width:92%}.say .me{background:#ffffff26;justify-self:end}.say .cl{background:#fff;color:#10282c}.say .cl b{display:block;margin-top:4px}
-.lt2{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.lt2 button,.qr button{background:none;border:1px solid #ffffff66;color:#fff;padding:4px 14px;font-size:15px}.lt2 [aria-pressed=true]{background:#fff;color:#00424b}.qr{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.lc .find{margin:12px 0}
+.say{display:grid;gap:10px}.say p{padding:11px 15px;border-radius:12px;line-height:1.4;max-width:92%}.say .me{background:#ffffff26;justify-self:end}.say .cl{background:#fff;color:#0b2f3a}.say .cl b{display:block;margin-top:4px}
+.lt2{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.lt2 button,.qr button{background:none;border:1px solid #ffffff66;color:#fff;padding:4px 14px;font-size:15px}.lt2 [aria-pressed=true]{background:#fff;color:#0a5563}.qr{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.lc .find{margin:12px 0}
 .gr{columns:2 360px;column-gap:48px}.gr section{break-inside:avoid;margin-bottom:30px}.gr h2{font-size:22px;padding-bottom:8px;border-bottom:2px solid var(--ink);display:flex;justify-content:space-between;align-items:baseline;gap:10px}.gr h2 span{font-size:14px;font-weight:400;color:var(--soft);letter-spacing:0}
 .ck{display:grid;grid-template-columns:32px minmax(0,1fr) auto auto;gap:4px 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.ck>input{width:26px;height:26px;min-height:0;accent-color:var(--petrol);margin:0;cursor:pointer}.ck label{cursor:pointer;line-height:1.3;padding:3px 0}.ck label b{font-weight:600;font-size:17px}.ck label span{display:block;font-size:14px;color:var(--soft)}.ck em{font-style:normal;font-size:13px;font-weight:600;color:var(--hot);margin-left:6px;white-space:nowrap}.ck.h label b{text-decoration:line-through;font-weight:400}.ck.h{opacity:.62}.ck .no{border:0;background:none;width:40px;color:var(--soft);font-size:20px;padding:0}.ck .pk2{grid-column:2/-1;font-size:14px;background:var(--panel);border-radius:8px;padding:8px 12px;line-height:1.4}
 .own{display:flex;flex-wrap:wrap;gap:8px}.own input{flex:1 1 220px}
@@ -146,7 +158,7 @@ dialog{border:0;border-radius:14px;padding:0;width:min(820px,calc(100vw - 24px))
 .db{padding:12px}.gp{font-weight:800;font-size:17px;padding:12px 8px 4px}
 .wy{display:grid;grid-template-columns:46px minmax(0,1.1fr) minmax(0,1fr) auto;gap:4px 14px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:7px 8px;font-size:14px;line-height:1.3}.wy:hover{background:#ffffff14}.wy>svg{width:46px}.wy b{font-size:16px}.wy i{font-style:normal;display:block;color:var(--soft)}.wy .v{text-align:right;font-variant-numeric:tabular-nums}.wy .v b{display:block}
 .wy .k{display:block}.wy .k u{display:block;height:9px;border-radius:2px;background:var(--mark);margin:2px 0 3px;min-width:2px}.wy .k u+u{background:var(--kraft)}
-.wy[aria-pressed=true]{background:#fff;color:#10282c;border-radius:8px;--soft:#4c6265}.key{display:flex;gap:18px;font-size:13px;padding:4px 8px}.key span::before{content:"";display:inline-block;width:12px;height:9px;border-radius:2px;margin-right:6px;background:var(--mark)}.key span+span::before{background:var(--kraft)}
+.wy[aria-pressed=true]{background:#fff;color:#0b2f3a;border-radius:8px;--soft:#4c6265}.key{display:flex;gap:18px;font-size:13px;padding:4px 8px}.key span::before{content:"";display:inline-block;width:12px;height:9px;border-radius:2px;margin-right:6px;background:var(--mark)}.key span+span::before{background:var(--kraft)}
 .df{display:flex;gap:10px;justify-content:flex-end;padding:14px 20px;flex-wrap:wrap;align-items:center}.df p{margin-right:auto;flex:1 1 260px}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:10px;padding:6px 8px 6px 18px;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100vw - 24px);z-index:5;line-height:1.3}#toast button{background:none;border:0;font-weight:800;text-decoration:underline;padding:0 10px}
 @media(max-width:560px){.dh{grid-template-columns:96px minmax(0,1fr);gap:14px;padding:14px}.tabs{padding:0 12px 12px;gap:6px}.tabs button{padding:6px 8px;font-size:13px}.tabs b{font-size:16px}.wy{grid-template-columns:38px minmax(0,1fr) auto;gap:2px 10px}.wy>svg{width:38px}.wy .k{grid-column:2/-1;grid-row:2}}
@@ -161,6 +173,7 @@ dialog{border:0;border-radius:14px;padding:0;width:min(820px,calc(100vw - 24px))
 <p><b>Andere Länder.</b> Zölle außerhalb der EU sind bei den Beispielen nicht eingerechnet, dort steht „plus Zoll“. Feiertage kennt die App für Österreich und Deutschland. Ortsdaten: GeoNames, CC BY 4.0.</p>
 </div></div></details></div></footer>
 <dialog id="dlg" aria-labelledby="dn"></dialog>
+<dialog id="bdl" aria-labelledby="bdt"><div class="bdh"><h2 id="bdt">Marken wählen</h2><input id="bq" type="search" autocomplete="off" placeholder="Marke suchen oder eintippen" aria-label="Marke suchen oder eintippen"></div><div class="bg" id="bg"></div><div class="bdf"><button type="button" class="gh" id="bx">Alle abwählen</button><button type="button" class="go" id="bo">Fertig</button></div></dialog>
 <div id="toast" role="status" hidden></div>
 
 <script>
@@ -203,7 +216,7 @@ const WD=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samst
 let RN;try{RN=new Intl.DisplayNames(['de'],{type:'region'})}catch{}const land=c=>{try{return c?RN.of(c):''}catch{return c}};
 
 /* ---------- Beispielprodukte ---------- */
-const T={Haushalt:'light-dark(#fbe3cd,#5a4230)',Technik:'light-dark(#e2dcf3,#433d5c)','Rad und Outdoor':'light-dark(#cfe9ea,#2b5458)',Garten:'light-dark(#d9ebcb,#3c5434)','Büro':'light-dark(#e3e6e6,#3d4b4e)',Spielen:'light-dark(#fbedb8,#5c5228)'};
+const T={Haushalt:'light-dark(#ffdcc2,#6a4433)',Technik:'light-dark(#dcd9fb,#454279)','Rad und Outdoor':'light-dark(#bfe9e6,#1f5b60)',Garten:'light-dark(#d3efc0,#37592f)','Büro':'light-dark(#d3e6fa,#2c4c6b)',Spielen:'light-dark(#ffecab,#6a5a22)'};
 const SH={Haushalt:'Haushaltswaren ums Eck',Technik:'Elektrohändler ums Eck','Rad und Outdoor':'Radgeschäft ums Eck',Garten:'Gärtnerei ums Eck','Büro':'Bürofachgeschäft ums Eck',Spielen:'Spielwaren ums Eck'};
 const PX={kopf:[139,74],power:[39.9,17.9],tasta:[109,52],monitor:[239,0],kocher:[37.9,24.9],pfanne:[49.9,0],muehle:[62,34.9],lampe:[54.9,19.9],helm:[74.9,29.9],tasche:[84.9,38.9],pumpe:[36.9,22.5],zelt:[209,94],ruck:[84.9,31.9],kanne:[17.9,0],erde:[9.9,0],stuhl:[239,0],spiel:[32.9,0],bau:[32.9,14.9]};
 const P=[
@@ -226,19 +239,21 @@ const P=[
 ['spiel','Brettspiel für 2 bis 4','Spielen',32.900,1.100,0,'gesellschaftsspiel familie kinder geschenk','<path d="M20 56l40-22 40 22-40 24z" fill="#31464c"/><path d="M60 34l10 5.500-10 6-10-6zM40 45l10 5.500-10 6-10-6zM80 45l10 5.500-10 6-10-6zM60 56l10 6-10 6-10-6z" fill="#f3ead8"/><path d="M56 48l4-20 4 20z" fill="#d9400f"/><circle cx="60" cy="25" r="5" fill="#d9400f"/><path d="M77 55l3-16 3 16z" fill="#2f7fb5"/><circle cx="80" cy="37" r="4" fill="#2f7fb5"/>'],
 ['bau','Holzbausteine, 60 Stück','Spielen',29.900,1.600,1,'kinder spielzeug baby geschenk','<path d="M24 58h24v24H24z" fill="#2f7fb5"/><path d="M50 58h24v24H50z" fill="#ee9b2d"/><path d="M76 58h24v24H76z" fill="#3f8f4f"/><path d="M37 33h24v24H37z" fill="#d9400f"/><path d="M63 33h24v24H63z" fill="#e8c78f"/><path d="M50 32l12-20 12 20z" fill="#7a4fa0"/>']
 ].map(a=>({id:a[0],n:a[1],c:a[2],e:{eck:PX[a[0]][0],eu:a[3],fern:PX[a[0]][1]},kg:a[4],w:a[5],k:a[6],d:a[7]}));
-const pic=p=>`<svg viewBox="0 0 120 90" aria-hidden="true"><ellipse cx="60" cy="83" rx="42" ry="4" fill="#000" opacity=".12"/>${p.d}</svg>`;
+/* Echte Fotos: Datei in bilder/ ablegen und hier eintragen, z. B. kopf:'bilder/kopf.jpg' */
+const FOTO={};
+const pic=p=>FOTO[p.id]?`<img src="${FOTO[p.id]}" alt="" loading="lazy">`:`<svg viewBox="0 0 120 90" aria-hidden="true"><ellipse cx="60" cy="83" rx="42" ry="4" fill="#000" opacity=".12"/>${p.d}</svg>`;
 const by=id=>P.find(p=>p.id===id);
 
 /* ---------- Zustand ---------- */
 const WIEN={n:'Wien',c:'AT',a:48.21,o:16.37,k:0,p:''};
-const init={v:2,place:WIEN,mode:'',cat:'',sort:'rel',q:'',sam:6,eco:50,day:1.5,loc:5,live:null,lists:[],al:null,lsort:'rat',cart:[{id:'muehle',q:1,s:'eck',m:'hol'},{id:'lampe',q:1,s:'eu',m:'normal'},{id:'ruck',q:1,s:'fern',m:'normal'}]};
-let S=structuredClone(init),undo=null,open=null,tm,sample=null,sp=null,busy=null,err='',ctl=null,ed=-1;
+const init={v:2,place:WIEN,mode:'',cat:'',sort:'rel',q:'',sam:6,eco:50,day:1.5,loc:5,live:null,brands:[],aw:null,lists:[],al:null,lsort:'rat',cart:[{id:'muehle',q:1,s:'eck',m:'hol'},{id:'lampe',q:1,s:'eu',m:'normal'},{id:'ruck',q:1,s:'fern',m:'normal'}]};
+let S=structuredClone(init),undo=null,open=null,tm,sample=null,sp=null,busy=null,err='',ctl=null,ed=-1,flo=false;
 const save=()=>{try{localStorage.setItem('lieferwahl1',JSON.stringify(S))}catch{}};
 const OLD={graz:['Graz','AT',47.07,15.45],linz:['Linz','AT',48.31,14.29],salzburg:['Salzburg','AT',47.8,13.04],innsbruck:['Innsbruck','AT',47.27,11.39]};
 function load(s){if(!s||!Array.isArray(s.cart))return;const o={...structuredClone(init),...s};
   if(typeof o.place!=='object'||!o.place?.n){const x=OLD[o.place];o.place=x?{n:x[0],c:x[1],a:x[2],o:x[3],k:0,p:''}:WIEN}
   if(s.v!==2){o.mode='';o.v=2}if(!(o.mode in MN))o.mode='';if(!T[o.cat])o.cat='';
-  o.cart=o.cart.filter(c=>by(c.id)&&c.q>0).map(c=>({...c,s:SID.includes(c.s)?c.s:'eu'}));if(!o.live?.u||o.live.v!==3)o.live=null;else for(const k of SID)if(o.live.st[k]==='run')o.live.st[k]='';if(!Array.isArray(o.lists))o.lists=[];S=o;clean()}
+  o.cart=o.cart.filter(c=>by(c.id)&&c.q>0).map(c=>({...c,s:SID.includes(c.s)?c.s:'eu'}));if(!o.live?.u||o.live.v!==3)o.live=null;else for(const k of SID)if(o.live.st[k]==='run')o.live.st[k]='';if(!Array.isArray(o.lists))o.lists=[];if(!Array.isArray(o.brands))o.brands=[];if(o.live){o.live.u.br??=[];o.live.f.q??=''}S=o;clean()}
 const clean=()=>{for(const c of S.cart){const p=by(c.id);if(!p.e[c.s])c.s='eu';if(!ways[c.s][c.m]||can(p,c.s,c.m))c.m=pick(p,c.s,'')?.m||'normal'}};
 
 /* ---------- Kalender ---------- */
@@ -315,12 +330,21 @@ function why(A){const w=A[0],b=[];if(A.length<2)return'';if(A.every(o=>w.T<=o.T)
 const D=A=>A.forEach(o=>o.D=diff(o.d));
 function board(h){if(!h){set($('board'),'');return}const{p,O,A}=h;D(A);const w=A[0],mx=Math.max(...A.map(o=>o.T));
   set($('board'),`<div class="bh">${pic(p)}<h2>${p.n}</h2><p class="s">Beispiel, geliefert nach ${esc(S.place.n)}</p></div>`+O.map(o=>o.no?`<div class="of" style="opacity:.65">${car(vic(o.s))}<b>${SN[o.s]}</b><span class="y">${o.no}</span></div>`:`<button type="button" class="of ${o===w?'win':''}" id="b-${o.s}" data-open="${p.id}" data-s="${o.s}" data-m="${o.m}">${car(vic(o.s))}<b>${SN[o.s]}${o===w?', unser Rat':''}</b><span class="p">${eur(o.T)}</span><span class="x">${from(p,o.s).replace(/^Amazon, |^AliExpress, /,'')}, ${o.s==='eck'?'etwa ':''}${dist(p,o.s).toLocaleString('de-AT')} km</span><span class="y">${o.D?'da '+dt(o.d):'heute da'}</span>${bars(o,mx)}<span class="z">${o===w?parts(o)+'. '+ways[o.s][o.m].n+', '+gr(o.g)+' CO₂.':`<b style="font-size:15px;color:var(--hot)">${gap(o,w)}.</b> ${ways[o.s][o.m].n}, ${gr(o.g)} CO₂. ${flip(o,w)}`}</span></button>`).join('')+(A.length>1?`<p class="rat"><b>${SN[w.s]}:</b> ${why(A)}</p>`:'')+'<div class="key tri"><span>Ware</span><span>Lieferung</span><span>Abgaben</span></div>')}
-function search(){const X=S.live;$('lv').hidden=!X;$('demo').hidden=!!X;think();if(X){live();return}const{f,late,L,m}=demo();board(L[0]);
+function search(){const X=S.live;$('lv').hidden=!X;$('demo').hidden=$('hm').hidden=!!X||!!S.aw;$('aw').hidden=!S.aw||!!X;$('cmpS').hidden=!!S.aw&&!X;think();marken();if(X){live();return}if(S.aw){$('awt').textContent=S.aw.f;set($('awo'),S.aw.o.map((o,i)=>`<button type="button" id="ao${i}" data-aw="${esc(o)}" style="border-radius:16px;font-size:18px;font-weight:600;padding:14px 22px;background:var(--panel);border:0">${esc(o)}</button>`).join(''));return}const{f,late,L,m}=demo();board(L[0]);
   $('ecoT').textContent=f.eco!=null?'Durch deine Suche festgelegt.':S.eco===0?'Nur der Preis zählt.':`100 g CO₂ zählen wie ${eur(gw(S.eco))} Aufpreis.`;$('dayT').textContent=f.dw!=null?'durch Suche festgelegt':eur(S.day);$('locT').textContent=S.loc+'\u00a0%';
   $('count').textContent=L.length?`${L.length} ${L.length===1?'Beispielprodukt':'Beispielprodukte'}`:'Kein Beispiel passt';
   $('got').hidden=!m;set($('got'),[...(f.w.length?['„'+words(f)+'“']:[]),...f.tag].map(g=>`<span>${esc(g)}</span>`).join('')+'<button type="button" id="clr">Suche leeren</button>');
   set($('cats'),['',...Object.keys(T)].map((c,i)=>`<button type="button" id="cat${i}" data-c="${c}" aria-pressed="${S.cat===c}">${c||'Alles'}</button>`).join(''));
   set($('grid'),L.map(({p,O,o:w})=>`<article class="card"><button class="pic" type="button" data-open="${p.id}" data-s="${w.s}" data-m="${w.m}" style="--t:${T[p.c]}" aria-label="${p.n} vergleichen">${pic(p)}</button><h3>${p.n}</h3><div class="mini">${O.map(o=>o.no?`<div class="n">${car(vic(o.s))}<b>${SN[o.s]}</b><span>${o.no}</span></div>`:`<div class="${o===w?'w':''}">${car(vic(o.s))}<span><b>${SN[o.s]}</b><i>${dt(o.d)}, ${gr(o.g)} CO₂</i></span><b>${eur(o.T)}${o.open?'<i style="font-weight:400;font-size:13px">plus Zoll</i>':''}</b></div>`).join('')}</div><div class="act"><button type="button" class="gh" id="o-${p.id}" data-open="${p.id}" data-s="${w.s}" data-m="${w.m}">Vergleichen</button><button type="button" class="go" id="a-${p.id}" data-add="${p.id}" data-s="${w.s}" data-m="${w.m}">In den Korb</button></div></article>`).join('')||`<p style="grid-column:1/-1;max-width:62ch">${late?'Mit diesen Vorgaben bleibt nichts übrig. Wähle einen späteren Tag oder einen höheren Preis.':'In dieser Kategorie gibt es kein Beispiel.'}</p>`);$('mode').disabled=false}
+
+/* ---------- Vorhaben und Marken ---------- */
+const VH=[['Wandern','Kleidung, Rucksack, Sicherheit','ruck','Rad und Outdoor','Ich gehe wandern. Was brauche ich?'],['Urlaub und Städtereise','Koffer, Technik, Kleidung','power','Technik','Ich fliege auf Urlaub. Was brauche ich?'],['Campen','Zelt, Schlafen, Kochen','zelt','Spielen','Ich gehe campen. Was brauche ich?'],['Radtour','Taschen, Werkzeug, Licht','helm','Haushalt','Ich mache eine mehrtägige Radtour. Was brauche ich?'],['Arbeiten daheim','Tisch, Licht, Technik','lampe','Büro','Ich richte mir ein Homeoffice ein. Was brauche ich?'],['Erste Küche','Töpfe, Pfannen, Geräte','pfanne','Haushalt','Ich ziehe in meine erste Wohnung und brauche eine Küchenausstattung.'],['Garten und Balkon','Pflanzen, Werkzeug, Möbel','kanne','Garten','Ich will meinen Balkon bepflanzen. Was brauche ich?'],['Geschenk finden','Für Kinder, Familie, Freunde','bau','Spielen','Ich suche ein Geschenk und brauche Ideen.']];
+const BR={Werkzeug:'Bosch,Makita,DeWalt,Festool,Metabo,Hilti,Einhell,Stihl,Gardena,Kärcher',Sport:'Nike,adidas,Puma,Asics,New Balance,Under Armour,Salomon,On,Hoka,Decathlon',Outdoor:'Mammut,Salewa,Ortovox,Patagonia,The North Face,Jack Wolfskin,Deuter,Vaude,Osprey,Petzl',Rad:'Canyon,Shimano,Garmin,Ortlieb,Abus,Uvex,Continental,SKS,Wahoo,KTM',Technik:'Apple,Samsung,Sony,Bose,Logitech,Anker,JBL,Philips,LG,Lenovo',Haushalt:'WMF,Miele,Siemens,De’Longhi,Tefal,Zwilling,Fissler,Rowenta,Dyson,KitchenAid','Wohnen und Kinder':'IKEA,Hülsta,Villeroy & Boch,LEGO,Playmobil,Ravensburger,Schleich,Stokke,Thule,Cybex'};
+const POP=['Bosch','Nike','adidas','Apple','Samsung','Makita','Salewa','Mammut','Deuter','Garmin','WMF','LEGO','IKEA','Sony'];
+const bBtn=(b,k)=>`<button type="button" id="${k}${esc(norm(b).replace(/[^a-z0-9]/g,''))}" data-b="${esc(b)}" aria-pressed="${S.brands.includes(b)}">${esc(b)}</button>`;
+function marken(){set($('tks'),S.brands.map((b,i)=>`<button type="button" class="tk" id="tk${i}" data-b="${esc(b)}" aria-label="${esc(b)} entfernen">${esc(b)} ×</button>`).join(''));set($('br2'),[...new Set([...S.brands,...POP])].map(b=>bBtn(b,'p')).join('')+'<button type="button" data-bd="1" id="bm" style="background:none;text-decoration:underline">Alle Marken</button>');
+  if($('bdl').open){const v=$('bq').value.trim(),n=norm(v),A=Object.values(BR).join(',').split(','),X=S.brands.filter(b=>!A.includes(b));let h=X.length&&!v?`<h3>Eigene</h3><div>${X.map(b=>bBtn(b,'d')).join('')}</div>`:'';for(const[g,l]of Object.entries(BR)){const M=l.split(',').filter(b=>!n||norm(b).includes(n)||norm(g).startsWith(n));if(M.length)h+=`<h3>${g}</h3><div>${M.map(b=>bBtn(b,'d')).join('')}</div>`}
+    if(v&&![...A,...X].some(b=>norm(b)===n))h=`<h3>Andere Marke</h3><div>${bBtn(v.slice(0,40),'d')}</div>`+h;set($('bg'),h);$('bo').textContent=S.live&&S.brands.join()!==S.live.u.br.join()?'Neu suchen':S.brands.length===1?'Mit 1 Marke weiter':S.brands.length?`Mit ${S.brands.length} Marken weiter`:'Fertig'}}
 
 /* ---------- Verstehen: Claude deutet die Beschreibung ---------- */
 let web=false,run=0;
@@ -332,27 +356,30 @@ const errT=e=>ERR[e?.code]||'Das hat nicht geklappt. Versuch es noch einmal.';
 function think(){for(const i of['th1','th2']){const el=$(i);el.hidden=!busy&&!err;el.innerHTML=busy?`<i></i><span>${esc(busy)}</span><button type="button" class="stopp">Stopp</button>`:`<span style="padding:8px 0">${esc(err)}</span>`}}
 const stop=()=>{ctl?.abort();ctl=null;busy=null;run++;if(S.live)for(const k of SID)if(S.live.st[k]==='run')S.live.st[k]=''};
 const go=h=>{if(location.hash==='#'+h)render();else location.hash=h};
-async function ask(text,inL){text=text.trim();if(!text)return;stop();err='';const me=run;busy='Ich überlege, was du meinst.';render();
+async function ask(text,inL){text=text.trim();if(!text&&S.brands.length&&!inL)text=`Ich möchte etwas von ${S.brands.join(' oder ')}.`;if(!text){$('q').focus();return}stop();err='';S.aw=null;const me=run;busy='Ich überlege, was du meinst.';render();
   const s=sample||await sp;if(me!==run)return;if(!s){busy=null;err='Claude ist hier nicht verfügbar. Öffne die App in claude.ai, dort versteht sie Beschreibungen.';return render()}
   ctl=new AbortController();const L=cur(),X=S.live;
   try{const u=await s.json(`Du bist der Einkaufsberater in einer App. Der Kunde schreibt oder diktiert auf Deutsch, oft ungenau und ohne das richtige Wort. Verstehe aus dem Zusammenhang, was er meint.
 Heute: ${new Date().toLocaleDateString('de-AT',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}. Lieferort: ${wohin()}.
-${X&&!inL?`Letzte Suche: "${X.q}", verstanden als: ${X.u.suche}. Ergänzt die Nachricht diese Suche nur ("lieber mit Netz", "billiger"), dann verbinde beides. Sonst beginne neu.\n`:''}${L?`Aktive Liste "${L.t}"${L.bis?', gebraucht bis '+L.bis:''}: ${JSON.stringify(L.g.map(g=>({gruppe:g.n,dinge:g.i.filter(i=>!i.x).map(i=>({id:i.id,name:i.n,habe:!!i.h}))})))}\nBisheriges Gespräch dazu: ${JSON.stringify(L.log.slice(-4))}\n${inL?'Der Kunde schreibt direkt in diese Liste, also ist es fast immer "aenderung".\n':''}`:''}Nachricht des Kunden: """${text.slice(0,2000)}"""
+${X&&!inL?`Letzte Suche: "${X.q}", verstanden als: ${X.u.suche}. Ergänzt die Nachricht diese Suche nur ("lieber mit Netz", "billiger"), dann verbinde beides. Sonst beginne neu.\n`:''}${L?`Aktive Liste "${L.t}"${L.bis?', gebraucht bis '+L.bis:''}: ${JSON.stringify(L.g.map(g=>({gruppe:g.n,dinge:g.i.filter(i=>!i.x).map(i=>({id:i.id,name:i.n,habe:!!i.h}))})))}\nBisheriges Gespräch dazu: ${JSON.stringify(L.log.slice(-4))}\n${inL?'Der Kunde schreibt direkt in diese Liste, also ist es fast immer "aenderung".\n':''}`:''}${S.brands.length&&!inL?`Gewählte Marken, nur diese kommen infrage: ${S.brands.join(', ')}.\n`:''}Nachricht des Kunden: """${text.slice(0,2000)}"""
 
 Wähle "art":
 "produkt": Er will eine Sache kaufen, nennt oder beschreibt sie. Beispiel: "Liegemöglichkeit, die ich aufspannen kann" ist eine Hängematte.
 "liste": Er beschreibt ein Vorhaben oder einen Bedarf, für den man mehrere Dinge braucht, etwa Wandern, Klettern, Urlaub, Umzug, Auto im Winter.
+"auswahl": Er nennt nur eine Marke oder einen ganzen Bereich ohne Ding, etwa "etwas von Bosch". Dann schlägst du vor, was es davon gibt.
 "aenderung": ${L?'Die Nachricht gehört zur aktiven Liste: Er hat etwas schon, braucht etwas nicht, ergänzt etwas oder fragt, was noch fehlt.':'nie, es gibt keine aktive Liste.'}
 
 Antworte nur mit JSON in genau einer dieser Formen, Texte auf Deutsch in Du-Form:
-{"art":"produkt","suche":"Produkt mit wichtigen Eigenschaften, 1 bis 6 Wörter","verstanden":"1 Satz, was er will","begriffe":["3 bis 5 Suchbegriffe, auch Synonyme und englisch"],"auch":["bis 4 andere Produktarten, die ebenfalls gemeint sein könnten"],"merkmale":["6 bis 8 kurze Eigenschaften, nach denen man hier filtert"],"max_eur":Zahl oder null,"bis":"JJJJ-MM-TT" oder null,"herkunft":"eck" oder "eu" oder "fern" oder null,"oeko":0 bis 100 oder null,"eile":0 bis 8 oder null,"verfeinern":["4 kurze sinnvolle Ergänzungen"]}
+{"art":"produkt","suche":"Produkt mit wichtigen Eigenschaften, 1 bis 6 Wörter","verstanden":"1 Satz, was er will","begriffe":["3 bis 5 Suchbegriffe, auch Synonyme und englisch"],"auch":["bis 4 andere Produktarten, die ebenfalls gemeint sein könnten"],"merkmale":["6 bis 8 kurze Eigenschaften, nach denen man hier filtert"],"max_eur":Zahl oder null,"bis":"JJJJ-MM-TT" oder null,"marken":["Marken, die er nennt oder gewählt hat"],"herkunft":"eck" oder "eu" oder "fern" oder null,"oeko":0 bis 100 oder null,"eile":0 bis 8 oder null,"verfeinern":["4 kurze sinnvolle Ergänzungen"]}
 {"art":"liste","titel":"2 bis 5 Wörter","bis":"JJJJ-MM-TT" oder null,"antwort":"1 bis 2 Sätze","frage":"eine kurze Rückfrage, was er schon hat oder was unklar ist","antworten":["3 bis 4 kurze mögliche Antworten in Ich-Form"],"gruppen":[{"name":"","dinge":[{"name":"","warum":"höchstens 9 Wörter","wichtig":true oder false,"habe":true oder false,"suche":"Suchphrase mit Zweck, z. B. Regenjacke zum Wandern"}]}]}
+{"art":"auswahl","frage":"kurze Frage, was genau","optionen":["6 bis 10 Produktarten, die es davon gibt"],"marken":["genannte Marken"]}
 {"art":"aenderung","antwort":"1 bis 2 Sätze, was du geändert hast und was noch Wichtiges fehlt","frage":"nächste kurze Rückfrage oder leer","antworten":["bis 4 kurze Antworten in Ich-Form"],"habe":["ids"],"fehlt":["ids"],"weg":["ids, die er nicht braucht"],"neu":[{"gruppe":"","name":"","warum":"","wichtig":true oder false,"habe":true oder false,"suche":""}],"bis":"JJJJ-MM-TT" oder null}
 
 Regeln: "oeko", "eile", "max_eur", "bis" und "herkunft" nur, wenn er es sagt oder klar meint. Eine Liste hat 10 bis 22 Dinge in 3 bis 6 Gruppen, passend zu Ort, Jahreszeit und Anlass, auch Dinge, an die man leicht nicht denkt. Was er schon hat, kommt mit "habe": true hinein. Sagt er "alles fürs Bad habe ich", gilt das für alle passenden Dinge. Bei Regeln von Airlines oder Behörden: im Feld "warum" zum Nachprüfen raten statt Zahlen zu nennen. Bei Sicherheitsausrüstung wie Klettergurt oder Helm: auf Norm und Fachberatung hinweisen.`,{signal:ctl.signal,effort:'low'});
     if(me!==run)return;busy=null;ctl=null;const a=u?.art||(u?.gruppen?'liste':u?.suche?'produkt':'aenderung');
     if(a==='liste'&&Array.isArray(u.gruppen)){newList(u,text);$('lq').value='';go('listen');scrollTo(0,0)}
     else if(a==='aenderung'&&L){change(L,u,text);$('lq').value='';go('listen')}
+    else if(a==='auswahl'&&Array.isArray(u.optionen)){S.brands=[...new Set([...S.brands,...arr(u.marken,5,40)])];S.live=null;S.aw={f:str(u.frage,140)||'Was genau suchst du?',o:arr(u.optionen,10,50)};S.q='';go('suche')}
     else if(a==='produkt'&&u.suche){if(inL)$('lq').value='';await offers(u,text,null)}
     else{err='Das habe ich nicht verstanden. Beschreib es mit ein paar Worten mehr.';render()}
   }catch(e){if(me!==run||e?.code==='cancelled')return;busy=null;err=errT(e);render()}}
@@ -362,15 +389,15 @@ function objs(t){const O=[];let d=0,st=-1,q=false,x=false;for(let i=0;i<t.length
 const hex=x=>/^#[0-9a-f]{6}$/i.test(x||'')?x:null;
 function clean3(o,s){if(!o||!o.haendler||!(o.produkt||o.titel))return null;return{s,n:str(o.produkt||o.titel,110),b:str(o.marke,40),h:str(o.haendler,50),o:str(o.ort,50),e:num(o.preis_eur,.01),c:num(o.versand_eur),d1:num(o.tage_min,0,200)??num(o.tage_max,0,200),d2:num(o.tage_max,0,200),duty:num(o.abgaben_eur),rt:num(o.bewertung,.5,5),rc:num(o.anzahl,0,1e8),m:arr(o.merkmale,8,40),col:hex(o.farbe),kg:num(o.gewicht_kg,.02,500)||1,u:/^https?:\/\//.test(o.url||'')?String(o.url).slice(0,600):'',w:str(o.passt,130),x:str(o.hinweis,130)}}
 async function offers(u,q,ref){const s=sample||await sp;if(!s)return;stop();const me=run;err='';ctl=new AbortController();const sig=ctl.signal,tl=TLD[S.place.c]||TLD[hub(P[0]).c]||'com';
-  const U={suche:str(u.suche,90),v:str(u.verstanden,240),t:arr(u.begriffe,6),auch:arr(u.auch,4),m:arr(u.merkmale,8,40),max:num(u.max_eur,1),bis:iso(u.bis),src:SID.includes(u.herkunft)?u.herkunft:null,oeko:num(u.oeko,0,100),eile:num(u.eile,0,8),ver:arr(u.verfeinern,4,50)};
-  const X=S.live={v:3,q,u:U,ort:wohin(),at:Date.now(),offers:[],st:{},er:{},img:null,ref,f:{s:[],b:[],m:[],max:null,r:false}};ed=-1;S.lsort='rat';const G=U.src?[U.src]:SID;for(const g of SID)X.st[g]=G.includes(g)?'run':'off';
+  const U={suche:str(u.suche,90),v:str(u.verstanden,240),t:arr(u.begriffe,6),auch:arr(u.auch,4),m:arr(u.merkmale,8,40),max:num(u.max_eur,1),bis:iso(u.bis),src:SID.includes(u.herkunft)?u.herkunft:null,oeko:num(u.oeko,0,100),eile:num(u.eile,0,8),ver:arr(u.verfeinern,4,50),br:arr(u.marken,8,40)};if(!U.br.length)U.br=[...S.brands];S.brands=[...U.br];S.aw=null;$('fq').value='';
+  const X=S.live={v:3,q,u:U,ort:wohin(),at:Date.now(),offers:[],st:{},er:{},img:null,ref,f:{s:[],b:[],m:[],max:null,r:false,q:''}};ed=-1;S.lsort='rat';const G=U.src?[U.src]:SID;for(const g of SID)X.st[g]=G.includes(g)?'run':'off';
   if(!web){for(const g of G){X.st[g]='';X.er[g]='keine Websuche'}err='Die Websuche ist hier nicht verfügbar. Mit den Links unten kannst du selbst nachsehen.';go('suche');return}
   go('suche');$('lv').scrollIntoView({behavior:'smooth',block:'start'});
   const what={eck:`Geschäfte mit Filiale in oder nahe ${wohin()}, auch Filialen von Ketten und Baumärkten, bei denen man abholen kann. Der Preis darf aus deren Onlineshop stammen. "tage_min" ist 0, wenn Abholung am selben Tag belegt ist.`,eu:`Amazon (amazon.${tl}) und andere Onlinehändler, die aus demselben oder einem nahen Land an diesen Ort liefern.`,fern:'AliExpress, Temu und ähnliche Shops, die aus großer Entfernung versenden, meist aus China.'};
   const one=async g=>{const take=t=>{const O=objs(t).map(o=>clean3(o,g)).filter(Boolean).slice(0,8);const n=X.offers.filter(o=>o.s===g).length;if(O.length>n){X.offers=[...X.offers,...O.slice(n)];return true}return false};
     try{const r=await s(`Suche im Web nach Kaufangeboten.
 Der Kunde sagte: "${q.slice(0,500)}". Gemeint ist: ${U.suche}. ${U.v}
-Suchbegriffe: ${U.t.join(', ')||U.suche}.${U.max?` Höchstens ${U.max} Euro.`:''}${U.bis?` Gebraucht bis ${U.bis}.`:''} Lieferort: ${wohin()}. Heute: ${new Date().toLocaleDateString('de-AT')}.
+Suchbegriffe: ${U.t.join(', ')||U.suche}.${U.br.length?` Nur Produkte dieser Marken: ${U.br.join(', ')}. Keine anderen Marken und kein bloßes Zubehör dafür.`:''}${U.max?` Höchstens ${U.max} Euro.`:''}${U.bis?` Gebraucht bis ${U.bis}.`:''} Lieferort: ${wohin()}. Heute: ${new Date().toLocaleDateString('de-AT')}.
 Suche nur in dieser Gruppe: ${what[g]}
 Finde bis zu 7 verschiedene Produkte, die zur Beschreibung passen, von günstig bis hochwertig. Suche mehrmals mit verschiedenen Begriffen. Zeigt ein Suchergebnis eine Übersichtsseite mit mehreren Produkten und Preisen, nimm die einzelnen Produkte daraus.
 Nimm nur Produkte und Preise, die in den Suchergebnissen stehen. Erfinde nichts, unbekannte Werte sind null. Rechne Preise in Euro um.
@@ -390,24 +417,24 @@ function liveCalc(X){setW({eco:X.u.oeko??undefined,dw:X.u.eile??undefined});cons
   o.g=s==='eck'?(o.D>0&&!o.du?175:town()?0:near()*300):s==='eu'?x.kg*(S.place.a==null?600:hub(P[0]).k)/1000*110+150:x.kg*dist(P[0],'fern')/1000*600+150;o.T=o.e+o.c+o.fee;o.sc=o.T+pen(o.D,o.g,s,o.e);return o})}
 const wann=o=>o.du?'Lieferzeit unbekannt':o.d2>o.D?`da in ${o.D} bis ${o.d2} Tagen`:o.D===0?(o.s==='eck'?'heute abholbar':'heute da'):`da in ${o.D===1?'1 Tag':o.D+' Tagen'}`;
 const ST={run:'sucht …',ok:'nichts gefunden','':'nichts gefunden',off:'nicht gesucht'};
-function live(){const X=S.live,U=X.u,F=X.f,A=liveCalc(X),till=U.bis?diff(isoD(U.bis)):null,Q=A.filter(o=>(o.e==null||!U.max||o.e<=U.max)&&!(till!=null&&till>=0&&!o.du&&o.D>till)),Y=Q.filter(o=>o.e!=null).sort((a,b)=>a.sc-b.sc),w=Y[0],running=SID.some(k=>X.st[k]==='run');
+function live(){const X=S.live,U=X.u,F=X.f,A=liveCalc(X),till=U.bis?diff(isoD(U.bis)):null,bn=U.br.map(norm),Q=A.filter(o=>(!bn.length||bn.some(b=>norm(o.b+' '+o.n).includes(b)))&&(o.e==null||!U.max||o.e<=U.max)&&!(till!=null&&till>=0&&!o.du&&o.D>till)),Y=Q.filter(o=>o.e!=null).sort((a,b)=>a.sc-b.sc),w=Y[0],running=SID.some(k=>X.st[k]==='run');
   /* Tafel oben */
   const B=SID.map(k=>Y.find(o=>o.s===k)||{s:k,no:X.er[k]?'Fehler':ST[X.st[k]||'']}),R=B.filter(o=>!o.no),mx=Math.max(1,...R.map(o=>o.T));
   set($('board'),`<div class="bh"><span class="bi">${bild(X,w?.col,w?.i)}</span><h2>${esc(U.suche)}</h2><p class="s">Bestes Angebot je Herkunft, geliefert nach ${esc(S.place.n)}</p></div>`+B.map(o=>o.no?`<div class="of" style="opacity:.75">${car(vic(o.s))}<b>${SN[o.s]}</b><span class="y">${o.no}</span></div>`:`<button type="button" class="of ${o===w?'win':''}" id="b-${o.s}" data-to="${o.i}">${car(vic(o.s))}<b>${esc(o.h)}${o===w?', unser Rat':''}</b><span class="p">${eur(o.T)}</span><span class="x">${esc(o.n)}</span><span class="y">${wann(o)}</span>${bars(o,mx)}<span class="z">${o===w?parts(o)+'.':`<b style="font-size:15px;color:var(--hot)">${gap(o,w)}.</b> ${flip(o,w)}`}</span></button>`).join('')+(R.length>1?`<p class="rat">${why([w,...R.filter(o=>o!==w)])}</p>`:'')+'<div class="key tri"><span>Ware</span><span>Lieferung</span><span>Abgaben</span></div>');
   const ec=U.oeko??S.eco;$('ecoT').textContent=U.oeko!=null?'Aus deiner Beschreibung übernommen.':ec===0?'Nur der Preis zählt.':`100 g CO₂ zählen wie ${eur(gw(ec))} Aufpreis.`;$('dayT').textContent=U.eile!=null?'aus deiner Beschreibung':eur(S.day);$('locT').textContent=S.loc+'\u00a0%';
   /* Kopf */
   const L=X.ref&&S.lists.find(l=>l.id===X.ref.l&&!l.del);
-  set($('lt'),`${L?`<button type="button" class="ln" data-gl="${L.id}" style="color:var(--ink)">Zurück zur Liste „${esc(L.t)}“</button>`:''}<h2>${esc(U.suche)}</h2><p>${esc(U.v)}</p><p class="s">${running?`Claude durchsucht das Web: ${SID.filter(k=>X.st[k]==='run').map(k=>SN[k]).join(', ')}. ${X.offers.length?`${X.offers.length} gefunden, es kommen noch welche.`:'Das dauert meist ein bis zwei Minuten.'}`:`${X.offers.length} Angebote vom ${new Date(X.at).toLocaleString('de-AT',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})}. Prüfe Preis und Verfügbarkeit vor dem Kauf auf der Seite, CO₂ ist geschätzt.`}${X.ort!==wohin()?` Gesucht für ${esc(X.ort)}, such neu für deinen jetzigen Ort.`:''}${till!=null&&till>=0?` Nur was bis ${dt(isoD(U.bis))} ankommt.`:''}</p>${running?'<div class="ch"><button type="button" class="stopp">Suche stoppen</button></div>':`<div class="ch">${U.ver.map((x,i)=>`<button type="button" id="vr${i}" data-ask="${esc(x)}">${esc(x)}</button>`).join('')}<button type="button" id="again">Neu suchen</button></div>`}${U.auch.length?`<div class="ch"><span class="s">Meintest du eher:</span>${U.auch.map((x,i)=>`<button type="button" id="au${i}" data-new="${esc(x)}">${esc(x)}</button>`).join('')}</div>`:''}`);
+  set($('lt'),`${L?`<button type="button" class="ln" data-gl="${L.id}" style="color:var(--ink)">Zurück zur Liste „${esc(L.t)}“</button>`:''}<h2>${esc(U.suche)}</h2><p>${esc(U.v)}</p>${U.br.length?`<p><b>Nur ${esc(U.br.join(', '))}</b></p>`:''}<p class="s">${running?`Claude durchsucht das Web: ${SID.filter(k=>X.st[k]==='run').map(k=>SN[k]).join(', ')}. ${X.offers.length?`${X.offers.length} gefunden, es kommen noch welche.`:'Das dauert meist ein bis zwei Minuten.'}`:`${X.offers.length} Angebote vom ${new Date(X.at).toLocaleString('de-AT',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})}. Prüfe Preis und Verfügbarkeit vor dem Kauf auf der Seite, CO₂ ist geschätzt.`}${X.ort!==wohin()?` Gesucht für ${esc(X.ort)}, such neu für deinen jetzigen Ort.`:''}${till!=null&&till>=0?` Nur was bis ${dt(isoD(U.bis))} ankommt.`:''}</p>${running?'<div class="ch"><button type="button" class="stopp">Suche stoppen</button></div>':`<div class="ch">${U.ver.map((x,i)=>`<button type="button" id="vr${i}" data-ask="${esc(x)}">${esc(x)}</button>`).join('')}<button type="button" id="mv" data-bd="1">Marke wählen</button><button type="button" id="again">Neu suchen</button></div>`}${U.auch.length?`<div class="ch"><span class="s">Meintest du eher:</span>${U.auch.map((x,i)=>`<button type="button" id="au${i}" data-new="${esc(x)}">${esc(x)}</button>`).join('')}</div>`:''}`);
   /* Filter */
   const cnt=(k,f)=>{const M=new Map();for(const o of Q)for(const v of f(o))if(v)M.set(v,(M.get(v)||0)+1);return[...M].sort((a,b)=>b[1]-a[1]).slice(0,k)},hiE=Math.ceil(Math.max(1,...Y.map(o=>o.T))),mf=F.max??hiE;
   const box=(k,v,n,l=v)=>`<label><input type="checkbox" id="f${k}-${esc(v)}" data-ff="${k}" data-fv="${esc(v)}" ${F[k].includes(v)?'checked':''}>${esc(l)} (${n})</label>`;
-  let Z=Q.filter(o=>(!F.s.length||F.s.includes(o.s))&&(!F.b.length||F.b.includes(o.b))&&F.m.every(m=>o.m.includes(m))&&(!F.r||o.rt>=4)&&(o.e==null||o.T<=mf));const nn=(f,d)=>(a,b)=>((f(a)??d)-(f(b)??d))||((a.sc??1e9)-(b.sc??1e9));
+  let Z=Q.filter(o=>(!F.s.length||F.s.includes(o.s))&&(!F.b.length||F.b.includes(o.b))&&F.m.every(m=>o.m.includes(m))&&(!F.q||norm([o.n,o.b,o.h,o.o,o.w,o.x,...o.m].join(' ')).includes(norm(F.q)))&&(!F.r||o.rt>=4)&&(o.e==null||o.T<=mf));const nn=(f,d)=>(a,b)=>((f(a)??d)-(f(b)??d))||((a.sc??1e9)-(b.sc??1e9));
   Z.sort({rat:nn(o=>o.sc,1e9),sum:nn(o=>o.T,1e9),co2:nn(o=>o.g,1e9),day:nn(o=>o.du?1e3:o.D,1e9),rt:nn(o=>o.rt&&-o.rt,0)}[S.lsort]);
   const cheap=Y.length>1&&Y.reduce((a,o)=>o.T<a.T?o:a),fast=Y.filter(o=>!o.du).length>1&&Y.filter(o=>!o.du).reduce((a,o)=>o.D<a.D?o:a);
   const mk=cnt(8,o=>[o.b]),mm=cnt(8,o=>o.m),so=cnt(3,o=>[o.s]);
   const card=o=>{const bd=o===w?'<span class="bd">Unser Rat</span>':o===cheap?'<span class="bd n">Am günstigsten</span>':o===fast?'<span class="bd n">Zuerst da</span>':'';const it=L&&item(L,X.ref.i);
     return`<article class="oc ${o===w?'win':''}" id="oc${o.i}"><div class="im">${bild(X,o.col,o.i)}${bd}</div><h3>${esc(o.n)}</h3><span class="s">${esc([o.h,o.o].filter(Boolean).join(', '))}</span>${o.rt?`<span class="s">${o.rt.toLocaleString('de-AT')} von 5 Sternen${o.rc?`, ${o.rc.toLocaleString('de-AT')} Bewertungen`:''}</span>`:''}${o.w?`<span style="font-size:15px;line-height:1.35">${esc(o.w)}</span>`:''}<span class="pr">${o.e==null?'Preis offen':eur(o.T)}${o.open?'<span class="s" style="font-weight:400"> plus Zoll</span>':''}</span>${o.e!=null&&(o.cu||o.c||o.fee)?`<span class="s">${parts(o)}</span>`:''}<span class="ar">${wann(o)}${o.g!=null?`, ${gr(o.g)} CO₂`:''}</span>${o!==w&&w&&o.e!=null?`<span class="g">${gap(o,w)}</span>`:''}${o.x?`<span class="s">${esc(o.x)}</span>`:''}<div class="ac">${o.u?`<a class="go" href="${esc(o.u)}">Zum Angebot</a>`:`<a class="go" href="https://www.google.com/search?q=${encodeURIComponent(o.n+' '+o.h)}">Im Web nachsehen</a>`}<button type="button" class="gh" id="mk${o.i}" data-mk="${o.i}">${it?`Für „${esc(it.n)}“ merken`:'Auf die Liste'}</button>${ed===o.i?`<div class="pe"><label for="pe${o.i}">Preis €</label><input class="f" id="pe${o.i}" data-pe="${o.i}" inputmode="decimal" value="${o.e==null?'':o.e.toFixed(2).replace('.',',')}"></div>`:`<button type="button" class="ln" id="ed${o.i}" data-ed="${o.i}" style="justify-content:flex-start;padding:0">Preis stimmt nicht</button>`}</div></article>`};
-  set($('lr'),X.offers.length?`<div class="rs"><div class="fl">${so.length>1?`<fieldset><legend>Herkunft</legend>${so.map(([v,n])=>box('s',v,n,SN[v]==='Amazon'?'Amazon und Onlineshops':v==='fern'?'AliExpress und Fernost':SN[v])).join('')}</fieldset>`:''}${Y.length>1?`<fieldset><legend>Endpreis</legend><label for="fmax" style="min-height:0">bis ${eur(mf)}</label><input type="range" id="fmax" min="1" max="${hiE}" step="1" value="${mf}"></fieldset>`:''}${mm.length?`<fieldset><legend>Eigenschaften</legend>${mm.map(([v,n])=>box('m',v,n)).join('')}</fieldset>`:''}${mk.length>1?`<fieldset><legend>Marke</legend>${mk.map(([v,n])=>box('b',v,n)).join('')}</fieldset>`:''}${Q.some(o=>o.rt)?`<label><input type="checkbox" id="frt" ${F.r?'checked':''}>4 Sterne oder mehr</label>`:''}</div><div class="lg">${Z.map(card).join('')||'<p>Kein Angebot passt zu diesen Filtern.</p>'}</div></div>${A.length>Q.length?`<p class="s" style="margin-top:14px">${A.length-Q.length} weitere passen nicht zu Preis oder Termin.</p>`:''}`:`<div class="wt" style="margin-top:20px">${running?'Die ersten Angebote erscheinen hier, sobald Claude sie findet.':'Keine belegten Angebote gefunden. Beschreib es etwas anders oder sieh über die Links selbst nach.'}</div>`);
+  set($('lr'),X.offers.length?`<div class="rs"><details id="flt" ${innerWidth>820||flo?'open':''}><summary>Filter</summary><div class="fl">${so.length>1?`<fieldset><legend>Herkunft</legend>${so.map(([v,n])=>box('s',v,n,SN[v]==='Amazon'?'Amazon und Onlineshops':v==='fern'?'AliExpress und Fernost':SN[v])).join('')}</fieldset>`:''}${Y.length>1?`<fieldset><legend>Endpreis</legend><label for="fmax" style="min-height:0">bis ${eur(mf)}</label><input type="range" id="fmax" min="1" max="${hiE}" step="1" value="${mf}"></fieldset>`:''}${mm.length?`<fieldset><legend>Eigenschaften</legend>${mm.map(([v,n])=>box('m',v,n)).join('')}</fieldset>`:''}${mk.length>1?`<fieldset><legend>Marke</legend>${mk.map(([v,n])=>box('b',v,n)).join('')}</fieldset>`:''}${Q.some(o=>o.rt)?`<label><input type="checkbox" id="frt" ${F.r?'checked':''}>4 Sterne oder mehr</label>`:''}</div></details><div class="lg">${Z.map(card).join('')||'<p>Kein Angebot passt zu diesen Filtern.</p>'}</div></div>${A.length>Q.length?`<p class="s" style="margin-top:14px">${A.length-Q.length} weitere passen nicht zu Marke, Preis oder Termin.</p>`:''}`:`<div class="wt" style="margin-top:20px">${running?'Die ersten Angebote erscheinen hier, sobald Claude sie findet.':'Keine belegten Angebote gefunden. Beschreib es etwas anders oder sieh über die Links selbst nach.'}</div>`);
   const e=encodeURIComponent(U.suche),tl=TLD[S.place.c]||TLD[hub(P[0]).c]||'com',at=S.place.c==='AT'?'at':S.place.c==='DE'?'de':'eu';
   set($('lks'),`<span class="s" style="padding:8px 0">Selbst nachsehen:</span><a href="https://www.google.com/maps/search/${encodeURIComponent(U.suche+' kaufen '+S.place.n)}">Händler in der Nähe</a>${VAT[S.place.c]?`<a href="https://geizhals.${at}/?fs=${e}">Geizhals</a>`:''}<a href="https://www.amazon.${tl}/s?k=${e}">Amazon</a><a href="https://www.aliexpress.com/w/wholesale-${e}.html">AliExpress</a>`)}
 
@@ -433,14 +460,20 @@ function listView(){think();const V=S.lists.filter(l=>!l.del),L=cur();set($('lts
   $('own').onsubmit=e=>{e.preventDefault();const n=$('ownI').value.trim();if(!n)return;addTo(L,'Eigenes',mkI(L,{name:n}));$('ownI').value='';touch(L);render()}}
 function live3(b,d){const L=cur(),X=S.live;
   if(b.classList.contains('stopp')){stop();render()}
+  else if(d.b){const i=S.brands.indexOf(d.b);i<0?S.brands.push(d.b):S.brands.splice(i,1);save();marken()}
+  else if(d.bd){$('bq').value='';$('bdl').showModal();marken();$('bdl').scrollTop=0}
+  else if(b.id==='bx'){S.brands=[];save();marken()}
+  else if(b.id==='bo'){$('bdl').close();if(X&&S.brands.join()!==X.u.br.join())$('again')?.click();else if(!X&&S.brands.length&&!S.q.trim())ask('')}
+  else if(d.vh){S.q=VH[d.vh][4];ask(S.q)}
+  else if(d.aw){S.q=d.aw+(S.brands.length?' von '+S.brands.join(' oder '):'');ask(S.q)}
   else if(d.la)ask(d.la,!!L);
   else if(d.ask){S.q=d.ask;ask(`${X.u.suche}, ${d.ask}`)}
-  else if(d.new){S.q=d.new;offers({...X.u,suche:d.new,verstanden:'',begriffe:[d.new],auch:[X.u.suche,...X.u.auch.filter(a=>a!==d.new)],merkmale:[],max_eur:X.u.max,bis:X.u.bis},d.new,X.ref)}
-  else if(b.id==='again')offers({suche:X.u.suche,verstanden:X.u.v,begriffe:X.u.t,auch:X.u.auch,merkmale:X.u.m,max_eur:X.u.max,bis:X.u.bis,herkunft:X.u.src,oeko:X.u.oeko,eile:X.u.eile,verfeinern:X.u.ver},X.q,X.ref);
+  else if(d.new){S.q=d.new;offers({...X.u,suche:d.new,verstanden:'',begriffe:[d.new],auch:[X.u.suche,...X.u.auch.filter(a=>a!==d.new)],merkmale:[],max_eur:X.u.max,bis:X.u.bis,marken:S.brands},d.new,X.ref)}
+  else if(b.id==='again')offers({suche:X.u.suche,verstanden:X.u.v,begriffe:X.u.t,auch:X.u.auch,merkmale:X.u.m,max_eur:X.u.max,bis:X.u.bis,marken:S.brands,herkunft:X.u.src,oeko:X.u.oeko,eile:X.u.eile,verfeinern:X.u.ver},X.q,X.ref);
   else if(d.to){$('oc'+d.to)?.scrollIntoView({behavior:'smooth',block:'center'})}
   else if(d.ed){ed=+d.ed;render();$('pe'+ed)?.focus()}
   else if(d.gl){S.al=d.gl;err='';go('listen');scrollTo(0,0)}
-  else if(b.id==='ln2'){S.live=null;S.q='';S.al=null;go('suche');scrollTo(0,0);$('q').focus()}
+  else if(b.id==='ln2'){S.live=null;S.aw=null;S.q='';S.al=null;go('suche');scrollTo(0,0);$('q').focus()}
   else if(d.su){const i=item(L,d.su);S.q=i.s;ask3(L,i)}
   else if(d.no){const i=item(L,d.no),c=JSON.stringify(L);i.x=true;touch(L);render();toast(`${i.n} brauchst du nicht`,back(L,c))}
   else if(d.re){item(L,d.re).x=false;touch(L);render()}
@@ -452,7 +485,7 @@ function live3(b,d){const L=cur(),X=S.live;
 /* Suche aus der Liste: der Anlass kommt als Zusammenhang mit */
 async function ask3(L,i){const s=sample||await sp;if(!s){err='Claude ist hier nicht verfügbar.';return render()}stop();const me=run;busy=`Ich suche Passendes für „${i.n}“.`;render();ctl=new AbortController();
   try{const u=await s.json(`Ein Kunde plant "${L.t}" und braucht dafür: ${i.n} (${i.s}). Er schrieb: ${JSON.stringify(L.log.map(x=>x.u).slice(-3))}. Heute: ${new Date().toLocaleDateString('de-AT')}. Lieferort: ${wohin()}.
-Antworte nur mit JSON auf Deutsch: {"suche":"Produkt mit den für dieses Vorhaben wichtigen Eigenschaften, 1 bis 6 Wörter","verstanden":"1 Satz in Du-Form, worauf es dabei ankommt","begriffe":["3 bis 5 Suchbegriffe"],"auch":["bis 3 Alternativen"],"merkmale":["6 bis 8 kurze Eigenschaften zum Filtern"],"verfeinern":["4 kurze Ergänzungen"]}`,{signal:ctl.signal,effort:'low'});if(me!==run)return;busy=null;await offers({...u,suche:u?.suche||i.s,bis:L.bis&&diff(isoD(L.bis))>=0?L.bis:null},i.s,{l:L.id,i:i.id})}
+Antworte nur mit JSON auf Deutsch: {"suche":"Produkt mit den für dieses Vorhaben wichtigen Eigenschaften, 1 bis 6 Wörter","verstanden":"1 Satz in Du-Form, worauf es dabei ankommt","begriffe":["3 bis 5 Suchbegriffe"],"auch":["bis 3 Alternativen"],"merkmale":["6 bis 8 kurze Eigenschaften zum Filtern"],"verfeinern":["4 kurze Ergänzungen"]}`,{signal:ctl.signal,effort:'low'});if(me!==run)return;busy=null;await offers({...u,suche:u?.suche||i.s,marken:S.brands,bis:L.bis&&diff(isoD(L.bis))>=0?L.bis:null},i.s,{l:L.id,i:i.id})}
   catch(e){if(me!==run||e?.code==='cancelled')return;busy=null;err=errT(e);render()}}
 
 /* ---------- Listen im Konto sichern, damit Handy und PC dasselbe zeigen ---------- */
@@ -495,13 +528,13 @@ $('ort').onkeydown=e=>{if(/Arrow(Down|Up)/.test(e.key)&&OS.length){e.preventDefa
 $('ol').onmousedown=e=>{e.preventDefault();const l=e.target.closest('[data-o]');if(l)ortSet(OS[l.dataset.o])};
 
 /* ---------- Bedienung ---------- */
-function render(){save();const w=location.hash==='#warenkorb',l=location.hash==='#listen';$('vS').hidden=$('hero').hidden=w||l;$('vW').hidden=!w;$('vL').hidden=!l;document.querySelector('.top').style.marginBottom=w||l?'0':'';for(const[i,y]of[['nS',!w&&!l],['nW',w],['nL',l]])y?$(i).setAttribute('aria-current','page'):$(i).removeAttribute('aria-current');
+function render(){save();const w=location.hash==='#warenkorb',l=location.hash==='#listen';$('vS').hidden=$('hero').hidden=w||l;$('vW').hidden=!w;$('vL').hidden=!l;$('hd').className='band'+(w||l?' flach':S.live||S.aw?' kurz':'');document.querySelector('.top').style.marginBottom=w||l?'0':'';for(const[i,y]of[['nS',!w&&!l],['nW',w],['nL',l]])y?$(i).setAttribute('aria-current','page'):$(i).removeAttribute('aria-current');
   const n=S.cart.reduce((a,c)=>a+c.q,0);$('nW').textContent='Korb'+(n?` (${n})`:'');const nl=S.lists.filter(l=>!l.del).length;$('nL').textContent='Listen'+(nl?` (${nl})`:'');for(const i of['sort','lsort','sam','mode','eco','day','loc'])$(i).value=S[i];if($('q').value!==S.q)$('q').value=S.q;if(document.activeElement!==$('ort'))$('ort').value=ortTxt();w?basket():l?listView():search()}
 function toast(t,back){clearTimeout(tm);undo=back;$('toast').innerHTML=`<span>${esc(t)}</span>`+(back?'<button type="button" id="undo">Rückgängig</button>':'<button type="button" id="tx">OK</button>');$('toast').hidden=false;tm=setTimeout(()=>$('toast').hidden=true,6000)}
 const chg=(t,fn)=>{const b=structuredClone(S.cart);fn();render();toast(t,b)};
 const add=(id,s,m)=>chg(`${by(id).n} liegt im Korb`,()=>{const c=S.cart.find(c=>c.id===id);if(c){c.q++;c.s=s;c.m=m}else S.cart.push({id,q:1,s,m})});
 $('sam').innerHTML=[1,2,3,4,5,6].map(i=>`<option value="${i}">${WD[i]}</option>`).join('');$('mode').innerHTML=Object.entries(MN).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
-$('try').innerHTML=['Eine Liegemöglichkeit, die ich aufspannen kann','Ich gehe wandern und habe schon Schuhe','Ich fliege nach Barcelona auf Urlaub','Was fehlt mir im Auto für den Winter?'].map(t=>`<button type="button">${t}</button>`).join('');
+$('try').innerHTML=['Eine Liegemöglichkeit, die ich aufspannen kann','Ich gehe wandern und habe schon Schuhe','Akkuschrauber von Bosch'].map(t=>`<button type="button">${t}</button>`).join('');
 $('form').onsubmit=e=>{e.preventDefault();S.q=$('q').value;ask(S.q)};
 $('q').oninput=()=>{S.q=$('q').value;err='';if(S.live)save();else render()};
 $('lform').onsubmit=e=>{e.preventDefault();ask($('lq').value,true)};
@@ -509,6 +542,10 @@ for(const i of['q','lq'])$(i).onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.
 $('try').onclick=e=>{if(e.target.tagName==='BUTTON'){S.q=e.target.textContent;S.cat='';ask(S.q)}};
 for(const i of['sort','mode','sam'])$(i).onchange=e=>{S[i]=i==='sam'?+e.target.value:e.target.value;render()};
 for(const i of['eco','day','loc'])$(i).oninput=e=>{S[i]=+e.target.value;if(S.live){if(i==='eco')S.live.u.oeko=null;if(i==='day')S.live.u.eile=null}render()};
+$('vh').innerHTML=VH.map((x,i)=>`<button type="button" id="vh${i}" data-vh="${i}" style="--t:${T[x[3]]}">${pic(by(x[2]))}<span>${x[0]}<small>${x[1]}</small></span></button>`).join('');
+$('bq').oninput=marken;$('bq').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const b=$('bg').querySelector('button');if(b&&$('bq').value.trim()){b.click();$('bq').value='';marken()}}};$('bdl').addEventListener('click',e=>{if(e.target===$('bdl'))$('bdl').close()});
+$('lr').addEventListener('toggle',e=>{if(e.target.id==='flt'&&innerWidth<=820)flo=e.target.open},true);
+$('fq').oninput=()=>{if(S.live){S.live.f.q=$('fq').value;render()}};
 $('lsort').onchange=e=>{S.lsort=e.target.value;render()};
 $('lr').onchange=e=>{const d=e.target.dataset,X=S.live;if(d.pe!=null){X.offers[d.pe].e=num(e.target.value.replace(/[^\d,.]/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.'),.01);ed=-1}else if(d.ff){const A=X.f[d.ff],v=d.fv;A.includes(v)?A.splice(A.indexOf(v),1):A.push(v)}else if(e.target.id==='frt')X.f.r=e.target.checked;else return;render()};
 $('lr').oninput=e=>{if(e.target.id==='fmax'){S.live.f.max=+e.target.value>=+e.target.max?null:+e.target.value;render()}};
@@ -522,7 +559,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   else if(d.w){open.m=d.w;detail()}
   else if(d.q){const c=S.cart[d.i];chg(+d.q<0&&c.q===1?`${by(c.id).n} entfernt`:'Menge geändert',()=>{c.q+=+d.q;if(c.q<1)S.cart.splice(d.i,1)})}
   else if(d.z>=0){const o=basket.o[d.z];chg(`Umgestellt: ${o.n}`,()=>S.cart=structuredClone(o.c))}
-  else if(b.id==='home'){stop();S.q='';S.live=null;S.cat='';S.mode='';S.sort='rel';err='';if(/#(warenkorb|listen)/.test(location.hash))location.hash='suche';else render();scrollTo({top:0,behavior:'smooth'})}
+  else if(b.id==='home'){stop();S.q='';S.live=null;S.aw=null;S.brands=[];S.cat='';S.mode='';S.sort='rel';err='';if(/#(warenkorb|listen)/.test(location.hash))location.hash='suche';else render();scrollTo({top:0,behavior:'smooth'})}
   else if(live3(b,d)){}
   else if(b.id==='clr'){S.q='';err='';render()}
   else if(b.id==='undo'){typeof undo==='function'?undo():S.cart=undo;$('toast').hidden=true;render()}
