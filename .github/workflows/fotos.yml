@@ -1,6 +1,6 @@
 name: Fotos
 # Holt frei lizenzierte Fotos von Wikimedia Commons.
-# Ändert sich suche.json, entsteht eine Auswahl im Zweig "foto-auswahl". Ändert sich wahl.json, landen die Fotos in bilder/.
+# Ändert sich suche.json, entsteht eine Auswahl im Zweig "foto-auswahl". Ändert sich wahl.json, landen die Fotos in web/bilder/.
 on:
   push: { branches: [main], paths: ['werkzeuge/fotos/**'] }
   workflow_dispatch:
@@ -22,6 +22,6 @@ jobs:
             git commit -qm "Fotoauswahl" && git push -f origin foto-auswahl
           else
             python3 werkzeuge/fotos/fotos.py holen
-            git add bilder && { git diff --cached --quiet || git commit -qm "Fotos von Wikimedia Commons"; }
+            git add web/bilder && { git diff --cached --quiet || git commit -qm "Fotos von Wikimedia Commons"; }
             git pull --rebase -q && git push
           fi

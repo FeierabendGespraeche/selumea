@@ -1,5 +1,5 @@
 #!/bin/sh
-# Erzeugt ../../orte.csv neu. Braucht Node, npm, curl und unzip.
+# Erzeugt ../../web/orte.csv neu. Braucht Node, npm, curl und unzip.
 set -e
 cd "$(dirname "$0")"
 npm install --no-save all-the-cities pbf@3

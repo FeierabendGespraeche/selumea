@@ -6,6 +6,6 @@ const seen=new Set(),L=[];
 for(const c of W){if(c[5]==='PPLX')continue;const n=DE[c[0]+'|'+c[1]]||c[0];if(n.includes(';'))continue;L.push([n,c[1],c[2],c[3],near(+c[2],+c[3]),Math.max(1,Math.round(c[4]/1000)),'',c[1]==='US'?c[6]||'':''])}
 for(const c of['at','de'])for(const l of fs.readFileSync(`z${c}/zipcodes.${c}.csv`,'utf8').split('\n').slice(1)){const f=(l.match(/"[^"]*"|[^,]*/g)||[]).filter((x,i,a)=>x!==''||a[i-1]==='').map(x=>x.replace(/"/g,''));if(f.length<8)continue;f[2]=f[2].replace(/;/g,',').replace(/,\s*\d+\.\s*Bez\.:\s*/,', ');if(/\b(AG|GmbH|Postfach|KG|SE|e\.? ?V|Bank|Versicherung\w*|mbH|Co|OHG|Verlag|Bundes\w*|Ministerium|BKK|AOK|Finanzamt\w*|Sparkasse|Landes\w*)\b/.test(f[2]))continue;const k=c+f[1]+f[2];if(seen.has(k))continue;seen.add(k);const a=(+f.at(-2)).toFixed(2),o=(+f.at(-1)).toFixed(2);if(!+a)continue;L.push([f[2],c.toUpperCase(),a,o,near(+a,+o),0,f[1],''])}
 L.sort((a,b)=>b[5]-a[5]);
-fs.writeFileSync('../../orte.csv','ort;land;breite;laenge;km_bis_stadt;tsd_einwohner;plz;region\n'+L.map(x=>x.join(';')).join('\n'));
-console.log(L.length,fs.statSync('../../orte.csv').size,L.slice(0,4));for(const n of['Wien','Graz','Tokio','München','Reykjavík','Eisenstadt','Nairobi'])console.log(L.filter(x=>x[0].startsWith(n)).slice(0,3).join(' | '))
+fs.writeFileSync('../../web/orte.csv','ort;land;breite;laenge;km_bis_stadt;tsd_einwohner;plz;region\n'+L.map(x=>x.join(';')).join('\n'));
+console.log(L.length,fs.statSync('../../web/orte.csv').size,L.slice(0,4));for(const n of['Wien','Graz','Tokio','München','Reykjavík','Eisenstadt','Nairobi'])console.log(L.filter(x=>x[0].startsWith(n)).slice(0,3).join(' | '))
 console.log(L.filter(x=>x[6].startsWith('110')&&x[1]=='AT').slice(0,5).join(' | '),new Set(L.map(x=>x[1])).size)

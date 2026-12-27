@@ -86,7 +86,7 @@ def auswahl():
 
 
 def holen():
-    ziel = WURZEL / "bilder"
+    ziel = WURZEL / "web" / "bilder"
     ziel.mkdir(exist_ok=True)
     quellen = {}
     for ding, titel in json.loads((HIER / "wahl.json").read_text()).items():
