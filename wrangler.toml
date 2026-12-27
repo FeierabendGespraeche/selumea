@@ -7,6 +7,10 @@ directory = "docs/app"
 binding = "ASSETS"
 run_worker_first = ["/api/*"]
 
+# Versteht die Beschreibungen, solange kein ANTHROPIC_API_KEY hinterlegt ist. Täglich ist eine Menge gratis.
+[ai]
+binding = "AI"
+
 # Höchstens 20 Anfragen je Minute und Gerät, damit niemand dein Guthaben leert
 [[ratelimits]]
 name = "GRENZE"

@@ -1,12 +1,13 @@
 # Selumea
 
-[Website](https://feierabendgespraeche.github.io/selumea/) · [Vorschau](https://feierabendgespraeche.github.io/selumea/app/)
+[Website](https://feierabendgespraeche.github.io/selumea/) · [App](https://feierabendgespraeche.github.io/selumea/app/)
 
 Einkaufsberater als Web-App. Du beschreibst in eigenen Worten, was du brauchst oder vorhast. Selumea versteht den Zusammenhang, macht daraus eine Checkliste oder sucht echte Angebote und vergleicht sie nach Endpreis, Ankunft und CO₂.
 
 ## Was die App kann
 
 - **Beschreiben statt Stichwort:** „Eine Liegemöglichkeit, die ich aufspannen kann“ führt zur Hängematte.
+- **Mitdenken:** Schon beim Tippen schlägt die App vor, was gemeint sein könnte und was man danach meist noch braucht. Das kommt sofort aus `wissen.js`, in Tipppausen denkt Claude im Hintergrund mit. Dadurch läuft die Suche beim Druck auf „Los“ oft schon.
 - **Checklisten:** „Ich gehe wandern und habe schon Schuhe“ ergibt eine Liste. Im Gespräch hakst du ab, was du schon hast.
 - **Angebote:** Websuche in drei Gruppen: Händler ums Eck, Amazon und Onlineshops, AliExpress und Fernost. Filter nach Herkunft, Preis, Marke, Eigenschaften und Bewertung.
 - **Marken:** Marken auswählen oder eintippen, dann zählen nur deren Produkte. „Etwas von Bosch“ führt zu einer Auswahl.
@@ -18,29 +19,32 @@ Einkaufsberater als Web-App. Du beschreibst in eigenen Worten, was du brauchst o
 
 | Ordner | Inhalt |
 |---|---|
-| `docs/app/` | Die App: `index.html`, Aufträge an Claude (`prompts.js`), Ortsliste, Fotos |
+| `docs/app/` | Die App: `index.html`, Aufträge an Claude (`prompts.js`), eigenes Wissen für Vorschläge (`wissen.js`), Ortsliste, Fotos |
 | `docs/` | Landingpage, Impressum, Datenschutz. GitHub Pages zeigt diesen Ordner |
 | `server/` | Server für Cloudflare Workers: googelt, öffnet die Shopseiten, prüft Preis, Bild und Verfügbarkeit |
 | `tests/` | Tests für Server und App |
 | `werkzeuge/` | Skripte für Ortsliste und Fotos |
 | `artifact.json` | Berechtigungen der Fassung auf claude.ai |
 
-## Zwei Fassungen
+## Drei Fassungen
 
-| | auf claude.ai | mit eigenem Server |
-|---|---|---|
-| Versteht Beschreibungen, Checklisten | ja | ja |
-| Preis von der Shopseite | nein, nur aus Suchtreffern | ja |
-| Bild von der Shopseite | nein | ja |
-| Tote Links | möglich | werden aussortiert |
-| Listen auf mehreren Geräten | ja | noch nicht |
-| Kosten | über das Claude-Abo | Serper und Claude API |
+| | GitHub Pages | auf claude.ai | mit eigenem Server |
+|---|---|---|---|
+| Vorschläge beim Tippen | ja | ja | ja |
+| Versteht Beschreibungen, Checklisten | häufige Dinge und 13 Vorhaben | alles | alles |
+| Angebote vergleichen | nein, führt direkt zum Shop | ja | ja |
+| Preis von der Shopseite | nein | nein, nur aus Suchtreffern | ja |
+| Bild von der Shopseite | nein | nein | ja |
+| Tote Links | nein | möglich | werden aussortiert |
+| Listen auf mehreren Geräten | nein | ja | noch nicht |
+| Kosten | keine | über das Claude-Abo | Serper, auf Wunsch Claude API |
 
 ## Server in Betrieb nehmen
 
 1. Konto bei [Cloudflare](https://dash.cloudflare.com/sign-up) anlegen.
 2. Dort unter Workers & Pages dieses Repository verbinden. Ab dann geht jede Änderung automatisch online.
-3. Schlüssel bei [Serper](https://serper.dev) und in der [Claude Console](https://platform.claude.com) holen und beim Worker als Secrets eintragen: `SERPER_API_KEY` und `ANTHROPIC_API_KEY`. In der Claude Console ein Ausgabenlimit setzen.
+3. Schlüssel bei [Serper](https://serper.dev) holen und beim Worker als Secret `SERPER_API_KEY` eintragen.
+4. Freiwillig: Schlüssel aus der [Claude Console](https://platform.claude.com) als `ANTHROPIC_API_KEY` eintragen und dort ein Ausgabenlimit setzen. Ohne ihn versteht ein offenes Modell von Cloudflare (Workers AI) die Beschreibungen, täglich ist eine Menge gratis.
 
 Schlüssel gehören nie in dieses Repository, es ist öffentlich. Zum Testen am eigenen Computer stehen sie in `.dev.vars`, diese Datei wird nicht hochgeladen.
 
@@ -54,7 +58,8 @@ npm start
 ```
 npm test
 pip install playwright && playwright install chromium
-python3 tests/test_app.py
+python3 tests/test_app.py          # mit nachgestelltem Claude
+python3 tests/test_ohne_server.py  # so wie auf GitHub Pages
 ```
 
 ## Grenzen

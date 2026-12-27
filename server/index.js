@@ -19,7 +19,7 @@ export default {
     if (!u.pathname.startsWith('/api/')) return env.ASSETS.fetch(req);
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: kopf(req) });
     try {
-      if (u.pathname === '/api/status') return antwort(req, { ok: true, denken: !!env.ANTHROPIC_API_KEY, suche: !!env.SERPER_API_KEY });
+      if (u.pathname === '/api/status') return antwort(req, { ok: true, denken: !!(env.ANTHROPIC_API_KEY || env.AI), suche: !!env.SERPER_API_KEY });
       if (u.pathname === '/api/bild') return await bild(u, env, ctx, req);
       if (req.method !== 'POST') return antwort(req, { fehler: 'nicht gefunden' }, 404);
       const herkunft = req.headers.get('origin');
@@ -35,14 +35,29 @@ export default {
   },
 };
 
+/* Die Antwort wird durchgereicht, während sie entsteht. So kann die App schon suchen, bevor sie fertig ist.
+   Mit eigenem Schlüssel denkt Claude, sonst ein offenes Modell auf Cloudflare. */
 async function denken(req, { art, daten }, env) {
-  if (!env.ANTHROPIC_API_KEY) return antwort(req, { fehler: 'not_granted' }, 503);
+  if (!env.ANTHROPIC_API_KEY && !env.AI) return antwort(req, { fehler: 'not_granted' }, 503);
   if (!['verstehen', 'ding'].includes(art) || typeof daten !== 'object' || !daten) return antwort(req, { fehler: 'invalid_request' }, 400);
   daten = { ...daten, marken: texte(daten.marken, 8, 40), log: Array.isArray(daten.log) ? daten.log : [] };
-  const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', signal: AbortSignal.timeout(90000), headers: { 'content-type': 'application/json', 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' }, body: JSON.stringify({ model: env.CLAUDE_MODELL || 'claude-haiku-5-5', max_tokens: 6000, messages: [{ role: 'user', content: globalThis.SelumeaPrompts[art](daten) }] }) });
-  if (!r.ok) { console.error('Claude', r.status, (await r.text()).slice(0, 300)); return antwort(req, { fehler: r.status === 429 || r.status === 529 ? 'rate_limited' : 'upstream_error' }, r.status === 429 ? 429 : 502); }
-  const t = (await r.json()).content?.filter(c => c.type === 'text').map(c => c.text).join('') || '';
-  try { return antwort(req, JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1))); } catch { return antwort(req, { fehler: 'invalid_json' }, 502); }
+  const messages = [{ role: 'user', content: globalThis.SelumeaPrompts[art](daten) }]; let strom;
+  if (env.ANTHROPIC_API_KEY) {
+    const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', signal: AbortSignal.any([req.signal, AbortSignal.timeout(90000)]), headers: { 'content-type': 'application/json', 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' }, body: JSON.stringify({ model: env.CLAUDE_MODELL || 'claude-haiku-5-5', max_tokens: 6000, stream: true, messages }) });
+    if (!r.ok) { console.error('Claude', r.status, (await r.text()).slice(0, 300)); return antwort(req, { fehler: r.status === 429 || r.status === 529 ? 'rate_limited' : 'upstream_error' }, r.status === 429 ? 429 : 502); }
+    strom = r.body;
+  } else {
+    try { strom = await env.AI.run(env.KI_MODELL || '@cf/google/gemma-4-26b-a4b-it', { messages, stream: true, max_tokens: 6000, chat_template_kwargs: { enable_thinking: false } }); }
+    catch (e) { console.error('Workers AI', String(e).slice(0, 300)); return antwort(req, { fehler: /429|3036|neurons|capacity/i.test(String(e)) ? 'rate_limited' : 'upstream_error' }, 502); }
+  }
+  return new Response(strom.pipeThrough(nurText()), { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', ...kopf(req) } });
+}
+
+/* Holt aus dem Ereignisstrom (Claude oder Cloudflare) nur den geschriebenen Text */
+export function nurText() {
+  const auf = new TextDecoder(), zu = new TextEncoder(); let rest = '';
+  const zeile = (z, c) => { if (!z.startsWith('data:')) return; try { const x = JSON.parse(z.slice(5)), t = x.delta?.text ?? x.choices?.[0]?.delta?.content ?? x.response; if (typeof t === 'string' && t) c.enqueue(zu.encode(t)); } catch { /* [DONE] und Leerzeilen */ } };
+  return new TransformStream({ transform(b, c) { rest += auf.decode(b, { stream: true }); const Z = rest.split('\n'); rest = Z.pop(); for (const z of Z) zeile(z.trim(), c); }, flush(c) { zeile(rest.trim(), c); } });
 }
 
 async function google(env, art, q) {

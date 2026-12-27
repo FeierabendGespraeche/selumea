@@ -74,7 +74,12 @@ test('Schutz: fremde Seiten, fehlende Schlüssel, Aufträge an Claude', async ()
   assert.equal((await lauf('/api/angebote', { suche: 'x' }, { origin: 'https://fremd.com' }))[0].status, 403);
   assert.equal((await lauf('/api/denken', { art: 'constructor', daten: {} }))[0].status, 400);
   const r = await server.fetch(new Request('https://selumea.test/api/status'), {}, {}); assert.deepEqual(await r.json(), { ok: true, denken: false, suche: false });
-  const echt = globalThis.fetch; let auftrag;
-  globalThis.fetch = async (u, o) => { auftrag = JSON.parse(o.body); return json({ content: [{ type: 'text', text: '```json\n{"art":"produkt","suche":"Hängematte"}\n```' }] }); };
-  try { const [a] = await lauf('/api/denken', { art: 'verstehen', daten: { text: 'Liegemöglichkeit zum Aufspannen', ort: 'Wien', heute: 'heute', marken: ['Bosch'] } }); assert.equal((await a.json()).suche, 'Hängematte'); assert.match(auftrag.messages[0].content, /Liegemöglichkeit zum Aufspannen/); assert.ok(!JSON.stringify(auftrag).includes('geheim')); } finally { globalThis.fetch = echt; }
+  const echt = globalThis.fetch; let auftrag; const sse = (...x) => new Response(x.map(y => 'data: ' + JSON.stringify(y) + '\n\n').join('') + 'data: [DONE]\n\n'), d = { art: 'verstehen', daten: { text: 'Liegemöglichkeit zum Aufspannen', ort: 'Wien', heute: 'heute', marken: ['Bosch'] } };
+  globalThis.fetch = async (u, o) => { auftrag = JSON.parse(o.body); return sse({ type: 'message_start' }, { type: 'content_block_delta', delta: { type: 'text_delta', text: '{"art":"produkt",' } }, { type: 'content_block_delta', delta: { type: 'text_delta', text: '"suche":"Hängematte"}' } }); };
+  try { const [a] = await lauf('/api/denken', d); assert.equal(JSON.parse(await a.text()).suche, 'Hängematte'); assert.match(auftrag.messages[0].content, /Liegemöglichkeit zum Aufspannen/); assert.ok(auftrag.stream && !JSON.stringify(auftrag).includes('geheim')); } finally { globalThis.fetch = echt; }
+  /* Ohne Schlüssel von Anthropic denkt das Modell von Cloudflare */
+  const ohne = { AI: { run: async (m, o) => { auftrag = o; return sse({ choices: [{ delta: { reasoning_content: 'hm' } }] }, { choices: [{ delta: { content: '{"suche":' } }] }, { choices: [{ delta: { content: '"Hängematte"}' } }] }).body; } } };
+  assert.deepEqual(await (await server.fetch(new Request('https://selumea.test/api/status'), ohne, {})).json(), { ok: true, denken: true, suche: false });
+  const a = await server.fetch(new Request('https://selumea.test/api/denken', { method: 'POST', body: JSON.stringify(d) }), ohne, {}); assert.equal(JSON.parse(await a.text()).suche, 'Hängematte');
+  const voll = await server.fetch(new Request('https://selumea.test/api/denken', { method: 'POST', body: JSON.stringify(d) }), { AI: { run: async () => { throw new Error('3036: neurons used up'); } } }, {}); assert.equal((await voll.json()).fehler, 'rate_limited');
 });
