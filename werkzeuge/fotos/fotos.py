@@ -28,7 +28,13 @@ def laden(url):
 def api(breite, **p):
     p = {"action": "query", "format": "json", "formatversion": 2, "prop": "imageinfo",
          "iiprop": "url|extmetadata|size|mime", "iiurlwidth": breite, **p}
-    return json.loads(laden(API + urllib.parse.urlencode(p))).get("query", {}).get("pages", [])
+    for versuch in range(4):
+        a = json.loads(laden(API + urllib.parse.urlencode(p)))
+        if "query" in a:
+            return a["query"].get("pages", [])
+        print("Antwort ohne Treffer:", str(a)[:300])
+        time.sleep(6)
+    return []
 
 
 def text(x):
