@@ -243,7 +243,7 @@ const P=[
 ].map(a=>({id:a[0],n:a[1],c:a[2],e:{eck:PX[a[0]][0],eu:a[3],fern:PX[a[0]][1]},kg:a[4],w:a[5],k:a[6],d:a[7]}));
 /* Fotos der Beispielprodukte, Quellen in bilder/quellen.json */
 const FOTO=Object.fromEntries('kopf power tasta monitor kocher pfanne muehle lampe helm tasche pumpe zelt ruck kanne erde stuhl spiel bau'.split(' ').map(i=>[i,`bilder/${i}.jpg`]));
-const pic=p=>FOTO[p.id]?`<img src="${FOTO[p.id]}" alt="" loading="lazy">`:`<svg viewBox="0 0 120 90" aria-hidden="true"><ellipse cx="60" cy="83" rx="42" ry="4" fill="#000" opacity=".12"/>${p.d}</svg>`;
+const pic=p=>FOTO[p.id]?`<img src="${FOTO[p.id]}" alt="" loading="lazy" style="object-position:${{lampe:"50% 8%",ruck:"50% 20%",kocher:"50% 25%",stuhl:"50% 15%",pumpe:"50% 45%"}[p.id]||"50%"}">`:`<svg viewBox="0 0 120 90" aria-hidden="true"><ellipse cx="60" cy="83" rx="42" ry="4" fill="#000" opacity=".12"/>${p.d}</svg>`;
 const by=id=>P.find(p=>p.id===id);
 
 /* ---------- Zustand ---------- */
@@ -398,7 +398,7 @@ Nimm nur Produkte und Preise, die in den Suchergebnissen stehen. Erfinde nichts,
 Gib nach der letzten Suche nur JSON aus, ein Objekt pro Zeile, ohne Liste und ohne weiteren Text:
 {"produkt":"Name","marke":"","haendler":"","ort":"Filiale oder Versandland","preis_eur":Zahl|null,"versand_eur":Zahl|null,"tage_min":Zahl|null,"tage_max":Zahl|null,"abgaben_eur":Zahl|null,"bewertung":0-5|null,"anzahl":Zahl|null,"merkmale":[nur aus: ${JSON.stringify(U.m)}],"farbe":"#rrggbb der Hauptfarbe"|null,"gewicht_kg":Zahl geschätzt,"url":"Adresse aus den Suchergebnissen","passt":"höchstens 12 Wörter, warum es passt","hinweis":"höchstens 10 Wörter oder leer"}
 "tage" sind Tage bis zur Ankunft. "abgaben_eur" nur bei Einfuhr in ein Land außerhalb der EU und nur wenn belegt.`,{webSearch:true,signal:sig,onText:({text})=>{if(me===run&&take(text))render()}});
-      if(me!==run)return;take(r.text);X.st[g]='ok';const q=new Set((r.sources||[]).map(x=>adr(x.url)));X.offers=X.offers.map(o=>o.s===g?{...o,lk:q.has(adr(o.u))}:o)}catch(e){if(me!==run)return;if(e?.text)take(e.text);X.st[g]='';if(e?.code!=='cancelled'){X.er[g]=errT(e);if(!X.offers.some(o=>o.s===g))err=errT(e)}}render()};
+      if(me!==run)return;take(r.text);X.st[g]='ok';const bel=new Set((r.sources||[]).map(x=>adr(x.url)));X.offers=X.offers.map(o=>o.s===g?{...o,lk:bel.has(adr(o.u))}:o)}catch(e){if(me!==run)return;if(e?.text)take(e.text);X.st[g]='';if(e?.code!=='cancelled'){X.er[g]=errT(e);if(!X.offers.some(o=>o.s===g))err=errT(e)}}render()};
   await Promise.all(G.map(one));if(me!==run)return;ctl=null;render();
   try{const r=await s(`Zeichne "${U.suche}" als einfaches, gut erkennbares flaches SVG, wie eine Produktillustration im Shop. viewBox="0 0 120 90", durchsichtiger Hintergrund, höchstens 14 Formen, ohne Text, Logos und Personen. Hauptfarbe des Produkts ist genau #C0FFEE, dessen Schattenseite genau #B0E0D0, andere Teile frei. Antworte nur mit dem SVG.`,{effort:'low',cache:{gcTime:864e5}});const m=r.text.match(/<svg[\s\S]*<\/svg>/i);
     if(m&&m[0].length<12000&&me===run){let x=m[0];if(!/xmlns=/.test(x))x=x.replace(/<svg/i,'<svg xmlns="http://www.w3.org/2000/svg"');if(!new DOMParser().parseFromString(x,'image/svg+xml').querySelector('parsererror')){X.img=x;render()}}}catch{}}

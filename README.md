@@ -14,46 +14,58 @@ Einkaufsberater als Web-App. Du beschreibst in eigenen Worten, was du brauchst o
 
 ## Dateien
 
-| Datei | Inhalt |
+| Ordner | Inhalt |
 |---|---|
-| `index.html` | Die ganze App: Aussehen, Texte und Programm |
-| `orte.csv` | Ortsliste mit Koordinaten |
-| `artifact.json` | Berechtigungen, die die App auf claude.ai braucht |
-| `tests/test_app.py` | Test mit simulierten Antworten |
-| `werkzeuge/orte/` | Skripte, die `orte.csv` erzeugen |
+| `web/` | Die App: `index.html`, Aufträge an Claude (`prompts.js`), Ortsliste, Fotos |
+| `server/` | Server für Cloudflare Workers: googelt, öffnet die Shopseiten, prüft Preis, Bild und Verfügbarkeit |
+| `tests/` | Tests für Server und App |
+| `werkzeuge/` | Skripte für Ortsliste und Fotos |
+| `artifact.json` | Berechtigungen der Fassung auf claude.ai |
 
-## Starten
+## Zwei Fassungen
 
-Die App läuft als Artifact auf claude.ai. Nur dort stehen Claude, die Websuche und der Speicher für die Listen bereit.
+| | auf claude.ai | mit eigenem Server |
+|---|---|---|
+| Versteht Beschreibungen, Checklisten | ja | ja |
+| Preis von der Shopseite | nein, nur aus Suchtreffern | ja |
+| Bild von der Shopseite | nein | ja |
+| Tote Links | möglich | werden aussortiert |
+| Listen auf mehreren Geräten | ja | noch nicht |
+| Kosten | über das Claude-Abo | Serper und Claude API |
 
-Zum Ansehen am eigenen Computer:
+## Server in Betrieb nehmen
+
+1. Konto bei [Cloudflare](https://dash.cloudflare.com/sign-up) anlegen.
+2. Dort unter Workers & Pages dieses Repository verbinden. Ab dann geht jede Änderung automatisch online.
+3. Schlüssel bei [Serper](https://serper.dev) und in der [Claude Console](https://platform.claude.com) holen und beim Worker als Secrets eintragen: `SERPER_API_KEY` und `ANTHROPIC_API_KEY`. In der Claude Console ein Ausgabenlimit setzen.
+
+Schlüssel gehören nie in dieses Repository, es ist öffentlich. Zum Testen am eigenen Computer stehen sie in `.dev.vars`, diese Datei wird nicht hochgeladen.
 
 ```
-python3 -m http.server 8000
+npm install
+npm start
 ```
-
-Danach `http://localhost:8000` öffnen. Dort funktionieren die Beispielprodukte, der Lieferort und die Regler, aber nicht die Suche mit Claude.
 
 ## Testen
 
 ```
-pip install playwright
-playwright install chromium
+npm test
+pip install playwright && playwright install chromium
 python3 tests/test_app.py
 ```
 
-## Echte Fotos einsetzen
-
-Fotos in einen Ordner `bilder/` legen und in `index.html` bei `FOTO` eintragen, zum Beispiel `kopf:'bilder/kopf.jpg'`. Nur eigene oder frei lizenzierte Bilder verwenden und die Quelle hier nennen.
-
 ## Grenzen
 
-- Die 18 gezeichneten Produkte samt Preisen und Lieferzeiten sind Beispiele.
+- Die 18 Beispielprodukte samt Preisen und Lieferzeiten sind erfunden, ihre Fotos sind Symbolbilder.
 - Auch die CO₂-Werte sind gerundete Annahmen.
-- Preise und Verfügbarkeit aus der Websuche vor dem Kauf auf der Shopseite prüfen.
-- Echte Produktfotos kann die App auf claude.ai nicht laden. Claude zeichnet das Produkt stattdessen.
+- Shops, die automatische Abrufe sperren, fehlen in der geprüften Suche. Amazon wird nur verlinkt. Preise und Bilder von dort brauchen den offiziellen Zugang (Creators API).
+- Bestellen und Bezahlen gibt es in der App noch nicht.
 - Feiertage sind nur für Österreich und Deutschland hinterlegt.
 
 ## Ortsdaten
 
 `orte.csv` beruht auf [GeoNames](https://www.geonames.org), Lizenz [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), bezogen über [all-the-cities](https://www.npmjs.com/package/all-the-cities) und [postal-codes-json-xml-csv](https://github.com/zauberware/postal-codes-json-xml-csv). Die Daten wurden gekürzt, gerundet und um die Entfernung zur nächsten Stadt ergänzt.
+
+## Fotos
+
+Die Beispielfotos stammen von Wikimedia Commons. Fotografen und Lizenzen stehen in `web/bilder/quellen.json` und in der App unter „So wird gerechnet“.
