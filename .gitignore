@@ -1,0 +1,9 @@
+node_modules/
+__pycache__/
+*.png
+werkzeuge/orte/*.zip
+werkzeuge/orte/zat/
+werkzeuge/orte/zde/
+werkzeuge/orte/w.json
+werkzeuge/orte/package*.json
+.DS_Store

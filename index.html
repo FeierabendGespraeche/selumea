@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="de-AT">
+<head>
+<meta charset="utf-8">
+<title>Selumea</title>
+<meta name="claude:search" content="Selumea, ein Einkaufsberater als App: Man beschreibt in eigenen Worten ein Ding, ein Problem oder ein Vorhaben wie eine Wanderung oder Reise. Claude versteht den Zusammenhang, macht daraus eine Checkliste zum Abhaken oder sucht echte Angebote im Web. Verglichen werden Händler ums Eck, Amazon und Fernost nach Endpreis, Ankunft und CO2. Packliste, Preisvergleich, Produktsuche. Petrolfarbene Kopffläche.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1b1e);--ink:light-dark(#10282c,#e9f1f0);--soft:light-dark(#4c6265,#a5b9ba);--line:light-dark(#d3dcdc,#29444a);--panel:light-dark(#f0f3f2,#12292e);--petrol:light-dark(#00505a,#053a42);--onsoft:#b9d9db;--kraft:#dba968;--hot:light-dark(#c93a0c,#ff7a4d);--mark:#ff6a39}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}.in{max-width:1240px;margin:auto}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,4vw,46px);line-height:1.05;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(23px,2.8vw,30px);line-height:1.12;font-weight:800;letter-spacing:-.01em}h3{font-size:17px;line-height:1.25;font-weight:600}
+button,select,input,textarea{font:inherit;color:inherit;min-height:44px;border-radius:8px}button{cursor:pointer}
+select,.f{background:var(--bg);border:1px solid var(--line);padding:0 10px;max-width:100%}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.go{background:var(--petrol);color:#fff;border:0;padding:0 18px;font-weight:600}.go:hover{filter:brightness(1.15)}
+.hi{background:var(--mark);color:#271003;border:0;padding:0 20px;font-weight:800}.gh{background:none;border:1px solid var(--line);padding:0 14px}.gh:hover{border-color:currentColor}
+.s{font-size:14px;color:var(--soft)}a{color:inherit}[hidden]{display:none!important}
+.dk{background:var(--petrol);color:#fff;--soft:#b9d9db;--line:#ffffff4d;--hot:#ffb08f}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:clamp(16px,2.5vw,32px)}
+.brand{font-weight:800;font-size:22px;display:flex;gap:10px;align-items:center;margin-right:auto}.brand svg{width:34px}
+nav{display:flex;gap:4px;white-space:nowrap}nav a{padding:10px 14px;border-radius:8px;text-decoration:none;font-weight:600;min-height:44px}nav button{display:flex;gap:7px;align-items:center;background:none;border:1px solid #ffffff66;padding:0 14px;font-weight:600}nav button:hover{background:#ffffff1c}nav button svg{width:20px}nav a[aria-current]{background:#fff;color:#00424b}
+.ort{position:relative;display:flex;gap:8px;align-items:center;font-size:14px;flex:0 1 330px}.ort label{color:var(--soft);white-space:nowrap}
+.ort input{flex:1;width:100%;background:#ffffff1a;border:1px solid #ffffff66;padding:0 12px;font-size:16px}.ort input::placeholder{color:#d5e6e7}
+#ol{position:absolute;z-index:9;top:calc(100% + 4px);right:0;left:0;margin:0;padding:4px;list-style:none;background:var(--bg);color:light-dark(#10282c,#e9f1f0);border-radius:10px;box-shadow:0 10px 30px #0006;max-height:60vh;overflow:auto}
+#ol li{padding:9px 12px;border-radius:6px;cursor:pointer;font-size:15px;line-height:1.3}#ol li[aria-selected=true],#ol li:hover{background:light-dark(#e3ecec,#1d3d44)}#ol small{display:block;opacity:.75;font-size:13px}
+.hero{display:grid;gap:clamp(24px,3.4vw,52px);grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}
+.find{display:flex;gap:8px;margin:18px 0 12px}.find textarea{flex:1;background:#fff;color:#10282c;border:0;border-radius:8px;padding:13px 16px;min-height:78px;font-size:17px;line-height:1.4;resize:vertical}.find textarea::placeholder{color:#5b7073}.find button{min-height:54px;min-width:72px}
+.think{display:flex;gap:12px;align-items:center;background:#ffffff1c;border-radius:8px;padding:6px 6px 6px 14px;margin-bottom:12px;font-size:15px}.think span{flex:1}.think button{background:none;border:1px solid #ffffff80;color:#fff;padding:0 14px}.think i{width:14px;height:14px;border-radius:50%;background:var(--mark);animation:pu 1s ease-in-out infinite alternate}@keyframes pu{to{opacity:.25}}
+.try{display:flex;flex-wrap:wrap;gap:8px}.try button{background:none;border:1px solid #ffffff59;color:#fff;padding:6px 12px;font-size:14px;text-align:left}.try button:hover{background:#ffffff1c}
+.sl{margin-top:24px;display:grid;gap:14px}.sl .e{display:flex;justify-content:space-between;font-weight:800;font-size:18px;line-height:1.2}
+.sl label{display:flex;justify-content:space-between;gap:12px;font-size:15px}.sl output{color:var(--soft);text-align:right}
+input[type=range]{appearance:none;width:100%;min-height:32px;margin:0;background:none;display:block;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:#ffffff59}input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:#ffffff59}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;margin-top:-9px;border:0}input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:0}
+#eco::-webkit-slider-runnable-track{height:12px;border-radius:6px;background:var(--kraft)}#eco::-moz-range-track{height:12px;border-radius:6px;background:var(--kraft)}#eco::-webkit-slider-thumb{width:34px;height:34px;margin-top:-11px;background:var(--mark);border:4px solid #fff}#eco::-moz-range-thumb{width:28px;height:28px;background:var(--mark);border:4px solid #fff}
+.bh{display:grid;grid-template-columns:92px 1fr;gap:4px 16px;align-items:center;margin-bottom:14px}.bh>svg,.bi{width:92px;background:#fff2;border-radius:8px;grid-row:span 2}.bi>*{display:block;width:100%}.bh h2{align-self:end}.bh p{align-self:start}
+.of{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:2px 14px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:12px;align-items:center}
+button.of:hover{background:color-mix(in srgb,currentColor 8%,transparent)}
+.of>svg{width:48px;grid-row:span 2}.of b{font-size:17px;line-height:1.2}.of .p{font-weight:800;font-size:21px;line-height:1.1;text-align:right;font-variant-numeric:tabular-nums}
+.of .x{font-size:14px;color:var(--soft);line-height:1.35}.of .y{font-size:14px;text-align:right;font-weight:600}
+.br{grid-column:2/-1;display:flex;height:12px;margin:6px 0 4px;border-radius:2px;overflow:hidden}.br i{display:block;height:100%}.br i:nth-child(1){background:var(--kraft)}.br i:nth-child(2){background:#7fb6bd}.br i:nth-child(3){background:var(--mark)}
+.of .z{grid-column:2/-1;font-size:14px;line-height:1.35;color:var(--soft)}
+.of.win{background:#fff;color:#10282c;border-radius:10px;border-color:transparent;--soft:#4c6265;--hot:#c93a0c}button.of.win:hover{background:#fff}.of.win+.of{border-color:transparent}.of.win svg{--kraft:#ff6a39}
+.lite .of.win{background:var(--petrol);color:#fff;--soft:#cfe3e4}
+.rat{padding:14px 12px 0;font-size:16px;max-width:66ch}.rat b{font-weight:800}
+.tri{padding:10px 12px 0!important;color:var(--soft)}.tri span:nth-child(1)::before{background:var(--kraft)!important}.tri span:nth-child(2)::before{background:#7fb6bd!important}.tri span:nth-child(3)::before{background:var(--mark)!important}
+@media(max-width:940px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.ort{order:3;flex:1 1 100%}nav{width:100%;justify-content:space-between}nav a,nav button{padding-inline:9px;font-size:15px;align-content:center}.of{gap:2px 10px;padding:12px 8px;grid-template-columns:38px minmax(0,1fr) auto}.of>svg{width:38px}.of .p{font-size:19px}.br,.of .z{grid-column:1/-1}}
+</style>
+<header class="band dk"><div class="in">
+  <div class="top">
+    <div class="brand"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M4 9l16-7 16 7v15l-16 7-16-7z" fill="#dba968"/><path d="M20 16l16-7v15l-16 7z" fill="#b98344"/><path d="M4 9l16 7 16-7-16-7z" fill="#eec48d"/><path d="M12 5.5l16 7v6l-4 1.700v-6l-16-7z" fill="#ff6a39"/></svg>Selumea</div>
+    <div class="ort"><label for="ort">Liefern nach</label><input id="ort" role="combobox" aria-expanded="false" aria-controls="ol" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Ort oder PLZ, weltweit"><ul id="ol" role="listbox" hidden></ul></div>
+    <nav aria-label="Ansicht"><button type="button" id="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 12h3v9h5v-6h4v6h5v-9h3z" fill="currentColor"/></svg>Start</button><a href="#suche" id="nS">Suche</a><a href="#listen" id="nL">Listen</a><a href="#warenkorb" id="nW">Korb</a></nav>
+  </div>
+  <div class="hero" id="hero">
+    <div>
+      <h1>Was brauchst du?</h1><p class="s" style="font-size:16px;margin-top:10px;max-width:52ch">Beschreib ein Ding, ein Problem oder was du vorhast. Du musst das richtige Wort nicht kennen.</p>
+      <form class="find" id="form" role="search"><textarea id="q" rows="2" aria-label="Beschreib, was du brauchst" placeholder="Ich gehe wandern und habe schon Schuhe. Was brauche ich noch?"></textarea><button class="hi">Los</button></form><div class="think" id="th1" aria-live="polite" hidden></div>
+      <div class="try" id="try" aria-label="Beispielsuchen"></div>
+      <div class="sl">
+        <div><div class="e"><span>Ökonomisch</span><span>Ökologisch</span></div><input type="range" id="eco" min="0" max="100" step="5" aria-label="Zwischen ökonomisch und ökologisch"><p class="s" id="ecoT"></p></div>
+        <div><label for="day"><span>Ein Tag früher ist mir wert</span><output id="dayT"></output></label><input type="range" id="day" min="0" max="8" step="0.5"></div>
+        <div><label for="loc"><span>Vor Ort darf es mehr kosten</span><output id="locT"></output></label><input type="range" id="loc" min="0" max="30" step="5"></div>
+      </div>
+    </div>
+    <div id="board"></div>
+  </div>
+</div></header>
+
+<style>
+.live{background:var(--panel)}.lh{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:start}.lh>div{flex:1 1 380px}.lh p{max-width:70ch;margin-top:4px}
+.ch{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}.ch button{background:var(--bg);border:1px solid var(--line);padding:4px 14px;font-size:15px}.ch button:hover{border-color:currentColor}
+.rs{display:grid;grid-template-columns:210px minmax(0,1fr);gap:28px;margin-top:22px;align-items:start}.fl{display:grid;gap:18px;font-size:15px}.fl fieldset{border:0;padding:0;margin:0}.fl legend,.fl summary{font-weight:800;padding:0;font-size:16px}.fl label{display:flex;gap:10px;align-items:center;min-height:34px;line-height:1.25;cursor:pointer}.fl input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--petrol);flex:none;margin:0}
+.fl input[type=range]::-webkit-slider-runnable-track{background:var(--line)}.fl input[type=range]::-moz-range-track{background:var(--line)}.fl input[type=range]::-webkit-slider-thumb{background:var(--petrol);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--soft)}.fl input[type=range]::-moz-range-thumb{background:var(--petrol)}
+.lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:26px 18px}.oc{display:flex;flex-direction:column;gap:6px;background:var(--bg);border-radius:12px;padding:0 0 12px;overflow:hidden}.oc>*{margin-inline:14px}.oc .im{margin:0;background:light-dark(#e2e9e9,#24434a);position:relative}.oc .im img,.oc .im svg{display:block;width:100%;aspect-ratio:4/2.4;object-fit:contain;padding:10px}
+.oc .bd{position:absolute;left:10px;top:10px;background:var(--mark);color:#271003;font-weight:800;font-size:14px;border-radius:6px;padding:3px 9px}.oc .bd.n{background:#10282c;color:#fff;font-weight:600}.oc h3{margin-top:6px}.oc .pr{font-size:24px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}.oc .g{color:var(--hot);font-weight:600;font-size:14px;line-height:1.35}.oc .s{line-height:1.35}.oc .ar{font-weight:600;font-size:15px}.oc.win{outline:3px solid var(--mark)}
+.oc .ac{display:grid;gap:8px;margin-top:auto;padding-top:6px}.oc .ac a,.oc .ac button{min-height:44px;display:flex;align-items:center;justify-content:center;text-decoration:none;border-radius:8px;font-size:15px;padding:4px 10px}.pe{display:flex;gap:6px;align-items:center;font-size:14px}.pe input{flex:1;width:80px;color:var(--ink)}.ln{background:none;border:0;padding:0;min-height:32px;font-size:14px;text-decoration:underline;color:var(--soft);text-align:left}
+.lks{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:18px;font-size:15px}.lks a{padding:8px 0}.wt{display:grid;place-items:center;min-height:220px;border:2px dashed var(--line);border-radius:12px;color:var(--soft);text-align:center;padding:16px}
+@media(max-width:820px){.rs{grid-template-columns:minmax(0,1fr);gap:16px}}@media(max-width:560px){.lg{grid-template-columns:minmax(0,1fr)}}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;margin-bottom:18px}.bar h2{margin-right:auto}.ctl{font-size:14px;display:flex;gap:8px;align-items:center}
+.cats{display:flex;gap:6px;overflow-x:auto;margin-bottom:20px;padding:3px}.cats button{flex:none;background:var(--panel);border:0;padding:0 14px}.cats [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.got{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.got span{background:var(--panel);border-radius:8px;padding:10px 12px;font-size:15px}.got button{border:0;background:var(--kraft);color:#2b1a05;padding:0 14px;font-weight:600;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(262px,1fr));gap:30px 22px}.card{display:flex;flex-direction:column;gap:8px}
+.pic{border:0;padding:0;border-radius:10px;display:block;width:100%;background:var(--t);overflow:hidden}.pic svg{display:block;width:100%;aspect-ratio:4/2.6;transition:transform .25s}button.pic:hover svg{transform:scale(1.05)}
+.mini{flex:1;border-bottom:1px solid var(--line)}.mini div{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 8px;border-top:1px solid var(--line);font-size:14px;line-height:1.3}.mini svg{width:34px}.mini b{font-size:15px}.mini .w{background:var(--petrol);color:#fff;border-radius:8px;border-color:transparent}.mini .w+div{border-color:transparent}.mini .n{opacity:.6}.mini i{font-style:normal;display:block}
+.act{display:grid;grid-template-columns:1fr 1fr;gap:8px}.act button{padding:4px 8px;font-size:15px}
+</style>
+<main id="vS">
+  <section class="band live" id="lv" hidden><div class="in"><div class="lh"><div id="lt"></div><label class="ctl" for="lsort">Sortieren <select id="lsort"><option value="rat">Unser Rat</option><option value="sum">Endpreis</option><option value="co2">Wenig CO₂</option><option value="day">Zuerst da</option><option value="rt">Bewertung</option></select></label></div><div id="lr"></div><div class="lks" id="lks"></div></div></section>
+  <div class="band" id="demo"><div class="in">
+    <div class="bar"><h2 id="count" aria-live="polite"></h2><label class="ctl" for="mode">Lieferweg <select id="mode"></select></label>
+      <label class="ctl" for="sort">Sortieren <select id="sort"><option value="rel">Passend zuerst</option><option value="sum">Endpreis</option><option value="co2">Wenig CO₂</option><option value="day">Zuerst da</option></select></label></div>
+    <div class="got" id="got"></div><div class="cats" id="cats"></div><div class="grid" id="grid"></div>
+    <p class="s" style="margin-top:28px">Die gezeichneten Produkte, ihre Preise und Lieferzeiten sind Beispiele und stammen nicht von Amazon, AliExpress oder echten Händlern.</p>
+  </div></div>
+</main>
+
+<style>
+.lc{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(20px,4vw,56px);align-items:start}.pg{height:14px;background:#ffffff40;border-radius:7px;margin:16px 0 8px;overflow:hidden}.pg i{display:block;height:100%;background:var(--mark);border-radius:7px;transition:width .3s}
+.say{display:grid;gap:10px}.say p{padding:11px 15px;border-radius:12px;line-height:1.4;max-width:92%}.say .me{background:#ffffff26;justify-self:end}.say .cl{background:#fff;color:#10282c}.say .cl b{display:block;margin-top:4px}
+.lt2{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.lt2 button,.qr button{background:none;border:1px solid #ffffff66;color:#fff;padding:4px 14px;font-size:15px}.lt2 [aria-pressed=true]{background:#fff;color:#00424b}.qr{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.lc .find{margin:12px 0}
+.gr{columns:2 360px;column-gap:48px}.gr section{break-inside:avoid;margin-bottom:30px}.gr h2{font-size:22px;padding-bottom:8px;border-bottom:2px solid var(--ink);display:flex;justify-content:space-between;align-items:baseline;gap:10px}.gr h2 span{font-size:14px;font-weight:400;color:var(--soft);letter-spacing:0}
+.ck{display:grid;grid-template-columns:32px minmax(0,1fr) auto auto;gap:4px 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.ck>input{width:26px;height:26px;min-height:0;accent-color:var(--petrol);margin:0;cursor:pointer}.ck label{cursor:pointer;line-height:1.3;padding:3px 0}.ck label b{font-weight:600;font-size:17px}.ck label span{display:block;font-size:14px;color:var(--soft)}.ck em{font-style:normal;font-size:13px;font-weight:600;color:var(--hot);margin-left:6px;white-space:nowrap}.ck.h label b{text-decoration:line-through;font-weight:400}.ck.h{opacity:.62}.ck .no{border:0;background:none;width:40px;color:var(--soft);font-size:20px;padding:0}.ck .pk2{grid-column:2/-1;font-size:14px;background:var(--panel);border-radius:8px;padding:8px 12px;line-height:1.4}
+.own{display:flex;flex-wrap:wrap;gap:8px}.own input{flex:1 1 220px}
+@media(max-width:820px){.lc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="vL" hidden>
+  <div class="band dk"><div class="in"><div class="lt2" id="lts"></div><div class="lc"><div id="lhd"></div><div><div class="say" id="say"></div><div class="qr" id="qr"></div>
+    <form class="find" id="lform"><textarea id="lq" rows="2" aria-label="Der Liste antworten" placeholder="Ich habe schon eine Hose und alles fürs Bad"></textarea><button class="hi">Los</button></form><div class="think" id="th2" aria-live="polite" hidden></div></div></div></div></div>
+  <div class="band" id="lbd"><div class="in"><div class="gr" id="gr"></div><div id="lft"></div></div></div>
+</main>
+
+<style>
+.cw{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:start}
+.it{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:6px 14px;padding:14px 0;border-top:1px solid var(--line);align-items:center}.it .pic{grid-row:span 2}.it .pr{font-weight:800}.it .c{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:8px}.it .c select{flex:1 1 150px}.qt{display:flex;align-items:center;border:1px solid var(--line);border-radius:8px}.qt button{border:0;background:none;width:42px}.qt span{min-width:20px;text-align:center}
+.st{width:100%;display:grid;grid-template-columns:1fr auto;gap:2px 12px;text-align:left;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 8px}.st:not([disabled]):hover{background:var(--panel)}.st[disabled]{cursor:default}.st b{font-weight:600}.st .m{height:12px;background:var(--panel);border-radius:3px;grid-column:1/-1;margin-block:4px}.st .m i{display:block;height:100%;background:var(--kraft);border-radius:3px}.st.now .m i{background:var(--mark)}.st .s{grid-column:1/-1}.st span:nth-child(2){font-variant-numeric:tabular-nums;font-weight:600}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px 20px;margin-top:22px;align-items:end}.pk .d{font-size:22px;font-weight:800;line-height:1.1}.pk .w{display:flex;gap:10px;align-items:center;margin:6px 0 10px;font-size:15px;line-height:1.3}.pk .w svg{width:46px;flex:none}
+.bx{background:linear-gradient(#b98344,#b98344) 0 0/100% 14px no-repeat,var(--kraft);color:#2b1a05;border-radius:4px;padding:26px 14px 14px;position:relative}.bx::before{content:"";position:absolute;top:0;left:calc(50% - 17px);width:34px;height:52px;background:#ffffff4d}.bx div{display:flex;gap:6px;flex-wrap:wrap;min-height:60px;position:relative}.bx svg{width:76px;background:#fff8;border-radius:4px}.bx p{font-size:14px;margin-top:10px;font-weight:600}
+.sum{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;margin-top:28px;padding-top:20px;border-top:1px solid #ffffff4d}.sum div{font-size:14px;color:var(--soft)}.sum b{display:block;font-size:26px;line-height:1.1;color:#fff}.sum button{min-height:52px;margin-left:auto}
+@media(max-width:820px){.cw{grid-template-columns:minmax(0,1fr)}.sum button{margin-left:0;width:100%}}
+</style>
+<main id="vW" hidden>
+  <div class="band dk"><div class="in"><h1 id="wt"></h1><div class="pks" id="pks"></div><div class="sum" id="sum"></div><p class="s" id="wn" style="margin-top:12px"></p></div></div>
+  <div class="band"><div class="in cw">
+    <section><div class="bar"><h2>Artikel</h2><label class="ctl" for="sam">Tag für Sammelfuhren <select id="sam"></select></label></div><div id="items"></div></section>
+    <section id="opt"><h2>Einkauf umplanen</h2><p class="s" style="margin:6px 0 14px">Ein Tipp stellt Herkunft und Lieferweg aller Artikel um. Der Balken zeigt das CO₂ der Lieferung.</p><div id="str"></div></section>
+  </div></div>
+</main>
+
+<style>
+footer{background:var(--panel)}details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:8px 48px;padding-top:12px}.how p{margin-bottom:10px;max-width:66ch}
+dialog{border:0;border-radius:14px;padding:0;width:min(820px,calc(100vw - 24px));max-height:94vh;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#04181cb8}
+.dh{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:18px 20px}.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 20px 16px}.tabs button{border:1px solid var(--line);background:none;padding:8px 10px;text-align:left;line-height:1.25;font-size:14px}.tabs b{display:block;font-size:19px}.tabs [aria-pressed=true]{background:var(--petrol);color:#fff;border-color:transparent}.tabs [disabled]{opacity:.55;cursor:default}
+.db{padding:12px}.gp{font-weight:800;font-size:17px;padding:12px 8px 4px}
+.wy{display:grid;grid-template-columns:46px minmax(0,1.1fr) minmax(0,1fr) auto;gap:4px 14px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:7px 8px;font-size:14px;line-height:1.3}.wy:hover{background:#ffffff14}.wy>svg{width:46px}.wy b{font-size:16px}.wy i{font-style:normal;display:block;color:var(--soft)}.wy .v{text-align:right;font-variant-numeric:tabular-nums}.wy .v b{display:block}
+.wy .k{display:block}.wy .k u{display:block;height:9px;border-radius:2px;background:var(--mark);margin:2px 0 3px;min-width:2px}.wy .k u+u{background:var(--kraft)}
+.wy[aria-pressed=true]{background:#fff;color:#10282c;border-radius:8px;--soft:#4c6265}.key{display:flex;gap:18px;font-size:13px;padding:4px 8px}.key span::before{content:"";display:inline-block;width:12px;height:9px;border-radius:2px;margin-right:6px;background:var(--mark)}.key span+span::before{background:var(--kraft)}
+.df{display:flex;gap:10px;justify-content:flex-end;padding:14px 20px;flex-wrap:wrap;align-items:center}.df p{margin-right:auto;flex:1 1 260px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:10px;padding:6px 8px 6px 18px;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100vw - 24px);z-index:5;line-height:1.3}#toast button{background:none;border:0;font-weight:800;text-decoration:underline;padding:0 10px}
+@media(max-width:560px){.dh{grid-template-columns:96px minmax(0,1fr);gap:14px;padding:14px}.tabs{padding:0 12px 12px;gap:6px}.tabs button{padding:6px 8px;font-size:13px}.tabs b{font-size:16px}.wy{grid-template-columns:38px minmax(0,1fr) auto;gap:2px 10px}.wy>svg{width:38px}.wy .k{grid-column:2/-1;grid-row:2}}
+</style>
+<footer class="band"><div class="in"><details><summary>So wird gerechnet</summary><div class="how"><div>
+<p><b>Rat.</b> Zum Endpreis kommt ein gedachter Aufschlag für CO₂ und Wartetage, je nachdem, wie du die Regler stellst. Beim Händler vor Ort wird abgezogen, was dir seine Nähe wert ist. Das niedrigste Ergebnis gewinnt.</p>
+<p><b>Ökologisch</b> heißt ein Weg, der höchstens 35 % des CO₂ von Diesel-Lkw oder Luftfracht verursacht. <b>Ökonomisch</b> heißt er, wenn die Lieferung nicht mehr kostet als dort.</p>
+<p><b>CO₂.</b> Gewicht mal Strecke mal Wert des Fahrzeugs, plus letzte Meile je Paket. Alles gerundete Annahmen. „Mit Ausgleich“ zeigt die echten Gramm, weil die Einsparung anderswo passiert.</p>
+</div><div>
+<p><b>Abgaben in die EU.</b> Für Ware bis 150 € aus Ländern außerhalb der EU rechnet die App 3 € <a href="https://www.bmf.gv.at/themen/zoll/internethandel-fernverkauf/FAQs-E-Commerce.html">Zollpauschale</a> und 2 € <a href="https://industriemagazin.at/logistik/eu-zollreform-2026-zollpflichten-logistik">Bearbeitungsgebühr</a> je Artikel, plus Umsatzsteuer des Ziellandes darauf. Manche Shops haben das schon im Preis.</p>
+<p><b>Österreich.</b> Große Versandhändler zahlen seit Oktober 2026 eine <a href="https://www.bmf.gv.at/public/top-themen/paketsteuer.html">Paketsteuer</a>. Die App rechnet 2,40 € je Bestellung. Wer im Geschäft abholt, zahlt sie nicht.</p>
+<p><b>Andere Länder.</b> Zölle außerhalb der EU sind bei den Beispielen nicht eingerechnet, dort steht „plus Zoll“. Feiertage kennt die App für Österreich und Deutschland. Ortsdaten: GeoNames, CC BY 4.0.</p>
+</div></div></details></div></footer>
+<dialog id="dlg" aria-labelledby="dn"></dialog>
+<div id="toast" role="status" hidden></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const eu2=new Intl.NumberFormat('de-AT',{style:'currency',currency:'EUR'}),eur=n=>eu2.format(n),fr=n=>n?eur(n):'gratis';
+const gr=g=>g>=995?(g/1000).toLocaleString('de-AT',{maximumFractionDigits:1})+' kg':Math.round(g)+' g';
+const tg=n=>n===1?'1 Tag':n+' Tage';
+
+/* ---------- Bilder ---------- */
+const wh=(x,r=4.500)=>`<circle cx="${x}" cy="27" r="${r}" fill="currentColor"/><circle cx="${x}" cy="27" r="1.700" fill="var(--kraft)"/>`;
+const van=x=>`<path d="M5 8h24v18H5z" fill="var(--kraft)"/><path d="M30 12h8l6 7v7H30z" fill="currentColor"/><path d="M33 14.500h4l3.500 4.500H33z" fill="var(--kraft)" opacity=".75"/>${wh(13)}${wh(36)}${x}`;
+const V={
+express:'<path d="M7 4h14v13H7z" fill="var(--kraft)"/><path d="M6 19h17l4 3h5l-3-13h-4M29 9l7 15" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linejoin="round"/><path d="M5 19h18l5 4v3H5z" fill="currentColor"/>'+wh(12)+wh(37)+'<path d="M0 9h5M0 14h4M0 23h3" stroke="currentColor" stroke-width="2"/>',
+normal:van('<path d="M1 24h3M0 20h3" stroke="currentColor" stroke-width="2"/>'),
+aus:van('<path d="M17 21v-5" stroke="#10282c" stroke-width="2"/><circle cx="17" cy="13.500" r="4" fill="#10282c"/>'),
+elek:van('<path d="M18 9.500l-5 8h4l-1 6 6-8.500h-4z" fill="#10282c"/>'),
+rad:'<path d="M23 12h19l-3 11H25z" fill="var(--kraft)"/><g fill="none" stroke="currentColor" stroke-width="2.200"><circle cx="9" cy="24" r="6"/><circle cx="41" cy="26" r="4"/><path d="M9 24l5-9 6 9h17M14 15h8M20 24l3-13h-4M11 14h6"/></g>',
+lang:'<path d="M12 6h20v18H12z" fill="var(--kraft)"/><path d="M12 12h20M22 6v18" stroke="#10282c" stroke-opacity=".45" stroke-width="2"/><path d="M4 30c0-4 4-6 9-6h20c4 0 5-3 5-9 0-3 6-4 7 0 1 6-1 15-9 15z" fill="currentColor"/><path d="M40 12l-2-6M43 12l2-6" stroke="currentColor" stroke-width="2"/>',
+sammel:'<path d="M5 17h17v13H5zM24 17h18v13H24z" fill="var(--kraft)"/><path d="M14 3h18v13H14z" fill="var(--kraft)"/><path d="M23 3v13M13.500 17v13M33 17v13" stroke="#10282c" stroke-opacity=".5" stroke-width="2.500"/><path d="M3 31.300h42" stroke="currentColor" stroke-width="1.500"/>',
+abhol:'<path d="M7 3h34v27H7z" fill="currentColor"/><g fill="var(--kraft)"><path d="M10 6h8v6h-8zM10 14h8v6h-8zM10 22h8v5h-8zM30 6h8v6h-8zM30 14h8v13h-8z"/><path d="M20 6h8v9h-8z" opacity=".55"/><path d="M20 17h8v10h-8z"/></g>'};
+
+V.flug='<path d="M3 20l5-1 5 4 9-3L12 6l4-1 15 11 9-3c4-1 6 1 5 3s-3 3-6 4L15 29c-3 1-5 0-7-3z" fill="var(--kraft)"/><path d="M2 12h8M1 7h7" stroke="currentColor" stroke-width="2"/>';
+V.bahn='<path d="M2 11h20v13H2z" fill="var(--kraft)"/><path d="M9 11v13M15 11v13" stroke="#10282c" stroke-opacity=".4" stroke-width="2"/><path d="M25 8h10c5 0 10 8 10 16H25z" fill="currentColor"/><path d="M35 11c3 1 5 4 6 7h-6z" fill="var(--kraft)"/><g fill="currentColor"><circle cx="7" cy="26" r="3"/><circle cx="17" cy="26" r="3"/><circle cx="30" cy="26" r="3"/><circle cx="40" cy="26" r="3"/></g><path d="M0 30.500h48" stroke="currentColor" stroke-width="1.500"/>';
+V.schiff='<path d="M2 20h44l-6 9H8z" fill="currentColor"/><path d="M8 13h8v6H8zM17 13h8v6h-8zM26 13h8v6h-8zM12 6h8v6h-8zM21 6h8v6h-8z" fill="var(--kraft)"/><path d="M36 7h6v12h-6z" fill="currentColor"/>';
+V.eck='<path d="M6 12h36v18H6z" fill="var(--kraft)"/><path d="M5 3h38l3 9H2z" fill="currentColor"/><path d="M12 3h6l-1 9h-7zM24 3h6l2 9h-7zM36 3h6l3 9h-6z" fill="var(--kraft)"/><path d="M10 16h14v9H10z" fill="#fff"/><path d="M29 16h8v14h-8z" fill="#10282c"/>';
+const car=v=>`<svg viewBox="0 0 48 32" aria-hidden="true">${V[v]}</svg>`;
+
+/* ---------- Herkunft und Lieferwege: f g/tkm, l letzte Meile g, c Preis ---------- */
+const SID=['eck','eu','fern'];
+const ways={
+eck:{hol:{n:'Selbst holen',v:'eck',f:0,l:0,c:0},rad:{n:'Lastenrad',v:'rad',f:0,l:5,c:5.9},elek:{n:'E-Auto',v:'elek',f:20,l:25,c:4.9}},
+eu:{lang:{n:'Freier Platz auf der Bahn',v:'bahn',f:20,l:12,c:0},rad:{n:'Bahn und Lastenrad',v:'rad',f:20,l:5,c:4.9},elek:{n:'Bahn und E-Auto',v:'elek',f:20,l:25,c:4.4},sammel:{n:'Sammelfuhre',v:'sammel',f:110,l:25,c:3.9},abhol:{n:'Abholbox',v:'abhol',f:110,l:40,c:2.5},normal:{n:'Diesel-Lkw',v:'normal',f:110,l:150,c:3.9},aus:{n:'Diesel mit Ausgleich',v:'aus',f:110,l:150,c:4.2},express:{n:'Direktkurier',v:'express',f:300,l:350,c:9.9}},
+fern:{lang:{n:'Seefracht',v:'schiff',f:25,l:25,c:0},sammel:{n:'Luftfracht gesammelt',v:'sammel',f:600,l:25,c:1.49},abhol:{n:'Luftfracht zur Abholbox',v:'abhol',f:600,l:40,c:.99},normal:{n:'Luftfracht',v:'flug',f:600,l:150,c:1.99},aus:{n:'Luftfracht mit Ausgleich',v:'flug',f:600,l:150,c:3.49},express:{n:'Direktkurier per Flug',v:'express',f:700,l:350,c:24.9}}};
+const MN={'':'passend zu den Reglern',hol:'Selbst holen',rad:'Lastenrad',elek:'E-Auto',lang:'Bahn oder Schiff',sammel:'Sammelfuhre',abhol:'Abholbox',normal:'Diesel oder Luftfracht',aus:'Mit CO₂-Ausgleich',express:'Direktkurier'};
+const HUB=[['Leipzig','DE',51.34,12.37],['Breslau','PL',51.11,17.04],['Prag','CZ',50.08,14.44],['Mailand','IT',45.46,9.19],['Paris','FR',48.85,2.35],['Madrid','ES',40.42,-3.7],['Rotterdam','NL',51.92,4.48],['Stockholm','SE',59.33,18.07],['Dublin','IE',53.35,-6.26],['London','GB',51.51,-.13],['Istanbul','TR',41.01,28.95],['Chicago','US',41.88,-87.63],['Los Angeles','US',34.05,-118.24],['New York','US',40.71,-74],['Dallas','US',32.78,-96.8],['Toronto','CA',43.65,-79.38],['Vancouver','CA',49.28,-123.12],['Mexiko-Stadt','MX',19.43,-99.13],['São Paulo','BR',-23.55,-46.63],['Tokio','JP',35.69,139.69],['Delhi','IN',28.61,77.21],['Mumbai','IN',19.08,72.88],['Sydney','AU',-33.87,151.21],['Perth','AU',-31.95,115.86],['Singapur','SG',1.35,103.82],['Dubai','AE',25.2,55.27],['Riad','SA',24.71,46.68],['Kairo','EG',30.04,31.24],['Johannesburg','ZA',-26.2,28.05]];
+const TLD={DE:'de',AT:'de',CH:'de',LI:'de',CZ:'de',PL:'pl',IT:'it',FR:'fr',BE:'com.be',ES:'es',PT:'es',NL:'nl',SE:'se',IE:'ie',GB:'co.uk',TR:'com.tr',US:'com',CA:'ca',MX:'com.mx',BR:'com.br',JP:'co.jp',IN:'in',AU:'com.au',SG:'sg',AE:'ae',SA:'sa',EG:'eg',ZA:'co.za'};
+const VAT={AT:20,BE:21,BG:20,HR:25,CY:19,CZ:21,DK:25,EE:24,FI:25.5,FR:20,DE:19,GR:24,HU:27,IE:23,IT:22,LV:21,LT:21,LU:17,MT:18,NL:21,PL:23,PT:23,RO:21,SK:23,SI:22,ES:21,SE:25};
+const WD=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+let RN;try{RN=new Intl.DisplayNames(['de'],{type:'region'})}catch{}const land=c=>{try{return c?RN.of(c):''}catch{return c}};
+
+/* ---------- Beispielprodukte ---------- */
+const T={Haushalt:'light-dark(#fbe3cd,#5a4230)',Technik:'light-dark(#e2dcf3,#433d5c)','Rad und Outdoor':'light-dark(#cfe9ea,#2b5458)',Garten:'light-dark(#d9ebcb,#3c5434)','Büro':'light-dark(#e3e6e6,#3d4b4e)',Spielen:'light-dark(#fbedb8,#5c5228)'};
+const SH={Haushalt:'Haushaltswaren ums Eck',Technik:'Elektrohändler ums Eck','Rad und Outdoor':'Radgeschäft ums Eck',Garten:'Gärtnerei ums Eck','Büro':'Bürofachgeschäft ums Eck',Spielen:'Spielwaren ums Eck'};
+const PX={kopf:[139,74],power:[39.9,17.9],tasta:[109,52],monitor:[239,0],kocher:[37.9,24.9],pfanne:[49.9,0],muehle:[62,34.9],lampe:[54.9,19.9],helm:[74.9,29.9],tasche:[84.9,38.9],pumpe:[36.9,22.5],zelt:[209,94],ruck:[84.9,31.9],kanne:[17.9,0],erde:[9.9,0],stuhl:[239,0],spiel:[32.9,0],bau:[32.9,14.9]};
+const P=[
+['kopf','Funkkopfhörer mit Geräuschdämpfung','Technik',129,.5,3,'musik bluetooth audio geschenk leise','<path d="M34 58c-4-50 56-50 52 0" fill="none" stroke="#263b52" stroke-width="7"/><rect x="26" y="50" width="18" height="28" rx="8" fill="#e4603c"/><rect x="76" y="50" width="18" height="28" rx="8" fill="#e4603c"/><rect x="38" y="50" width="7" height="28" rx="3" fill="#263b52"/><rect x="75" y="50" width="7" height="28" rx="3" fill="#263b52"/>'],
+['kocher','Wasserkocher Edelstahl 1,7&nbsp;l','Haushalt',39.900,1.400,1,'tee küche kochen','<path d="M42 34h34l7 44H37z" fill="#aebbc0"/><path d="M64 34h12l7 44H66z" fill="#8a999f"/><path d="M42 34l-10 6 8 6z" fill="#aebbc0"/><path d="M50 28h18l6 6H44z" fill="#31464c"/><path d="M76 36c18-2 20 30 6 36" fill="none" stroke="#31464c" stroke-width="6"/>'],
+['pfanne','Gusseisenpfanne 28 cm','Haushalt',44.900,3.200,2,'küche kochen braten','<path d="M76 48l34-18 3 6-33 21z" fill="#22292b"/><ellipse cx="50" cy="56" rx="36" ry="20" fill="#22292b"/><ellipse cx="50" cy="52" rx="33" ry="16" fill="#3d474a"/><ellipse cx="48" cy="52" rx="15" ry="8" fill="#fff"/><circle cx="47" cy="50" r="5" fill="#f5a81c"/>'],
+['muehle','Handmühle für Kaffee','Haushalt',59,.7,0,'kaffee espresso küche geschenk','<path d="M46 34h26v46H46z" fill="#31464c"/><path d="M60 34h12v46H60z" fill="#20343a"/><path d="M46 52h26v8H46z" fill="#c98a4b"/><path d="M59 34V20H32" fill="none" stroke="#8a999f" stroke-width="5"/><circle cx="31" cy="17" r="6" fill="#c98a4b"/>'],
+['lampe','Schreibtischlampe LED','Büro',49.900,1.800,2,'licht leselampe homeoffice','<path d="M60 28l18 12 24 40H58z" fill="#ffe08a" opacity=".7"/><ellipse cx="50" cy="80" rx="22" ry="5" fill="#a52c12"/><path d="M50 78L38 48 68 26" fill="none" stroke="#d9400f" stroke-width="5"/><path d="M62 17l22 12-6 14-26-14z" fill="#d9400f"/>'],
+['power','Powerbank 10 000 mAh','Technik',34.900,.4,3,'akku laden handy usb','<rect x="40" y="16" width="40" height="66" rx="8" fill="#263b52"/><path d="M62 16h10a8 8 0 018 8v50a8 8 0 01-8 8H62z" fill="#1a2b3e"/><path d="M62 32l-11 18h8l-2 14 12-19h-8z" fill="#ffc845"/>'],
+['tasta','Mechanische Tastatur','Technik',99,1.200,3,'keyboard computer pc büro','<path d="M12 40h96l6 32H6z" fill="#33424a"/><g fill="#eef1f0"><path d="M17 44h8v6h-8zM28 44h8v6h-8zM39 44h8v6h-8zM50 44h8v6h-8zM61 44h8v6h-8zM72 44h8v6h-8zM83 44h8v6h-8zM16 53h9v6h-9zM28 53h8v6h-8zM39 53h8v6h-8zM50 53h8v6h-8zM61 53h8v6h-8zM72 53h8v6h-8zM83 53h8v6h-8zM32 62h54v6H32z"/></g><path d="M94 44h9v6h-9zM94 53h11v6H94zM14 62h14v6H14z" fill="#e4603c"/>'],
+['monitor','Monitor 27 Zoll','Technik',229,6.500,3,'bildschirm display pc büro','<path d="M52 64h16l4 16H48z" fill="#5d6d72"/><path d="M36 78h48v5H36z" fill="#31464c"/><rect x="14" y="12" width="92" height="54" rx="3" fill="#1d2b30"/><path d="M18 16h84v46H18z" fill="#4b8fd0"/><path d="M18 62l26-26 18 16 14-10 26 20z" fill="#1f4f86"/><circle cx="84" cy="28" r="6" fill="#ffe08a"/>'],
+['helm','Fahrradhelm mit Licht','Rad und Outdoor',69.900,.4,0,'rad fahren kopf sicherheit','<path d="M20 58c0-52 80-52 82 0z" fill="#e4603c"/><path d="M20 58h82l6 8H24z" fill="#8f2f16"/><path d="M36 48c2-14 9-20 16-22l-3 24zM57 25h9l-1 25h-9zM73 27c10 4 15 12 16 22l-13 1z" fill="#5b1c0b"/><path d="M34 66l18 18 26-18" fill="none" stroke="#31464c" stroke-width="3.500"/>'],
+['tasche','Gepäcktasche wasserdicht 20&nbsp;l','Rad und Outdoor',84.900,.9,1,'fahrradtasche rad fahren bikepacking','<path d="M34 24h52l5 56H29z" fill="#1f7f86"/><path d="M62 24h24l5 56H64z" fill="#17656b"/><path d="M32 16h56v14H32z" fill="#123f44"/><path d="M46 24v26M74 24v26" stroke="#ffc845" stroke-width="5"/><circle cx="60" cy="64" r="6" fill="#fff"/>'],
+['pumpe','Standpumpe mit Manometer','Rad und Outdoor',37.900,1.900,0,'fahrradpumpe rad fahren luft reifen','<path d="M57 22h6v26h-6z" fill="#8a999f"/><path d="M42 14h36v8H42z" fill="#31464c"/><path d="M53 40h14v38H53z" fill="#e4603c"/><path d="M38 78h44v6H38z" fill="#31464c"/><circle cx="60" cy="66" r="10" fill="#fff" stroke="#31464c" stroke-width="3"/><path d="M60 66l5-5" stroke="#d9400f" stroke-width="2"/><path d="M67 46c26-2 26 24 16 34" fill="none" stroke="#31464c" stroke-width="3"/>'],
+['zelt','Zelt für zwei Personen','Rad und Outdoor',189,2.600,2,'camping bikepacking schlafen draußen','<path d="M12 78L54 22l46 56z" fill="#ee9b2d"/><path d="M54 22l46 56h12L66 22z" fill="#b86d12"/><path d="M54 36l-18 42h34z" fill="#5a3406"/><path d="M54 36l-18 42h10z" fill="#ffd18a"/><path d="M8 80h108" stroke="#2b5458" stroke-width="3"/>'],
+['ruck','Tagesrucksack 24&nbsp;l','Rad und Outdoor',79.900,.9,1,'wandern tasche schule','<path d="M36 34c0-26 48-26 48 0v46H36z" fill="#3f6fb0"/><path d="M64 14.500c12 1 20 8 20 19.500v46H64z" fill="#2f5688"/><path d="M50 16c0-10 20-10 20 0" fill="none" stroke="#1d3658" stroke-width="4"/><path d="M42 52h36v22H42z" fill="#1d3658"/><path d="M42 58h36" stroke="#ffc845" stroke-width="3"/>'],
+['kanne','Gießkanne 5&nbsp;l','Garten',19.900,.8,1,'pflanzen blumen wasser garten','<path d="M44 40h38v40H44z" fill="#3f8f4f"/><path d="M64 40h18v40H64z" fill="#2f723d"/><path d="M44 66L20 38l5-4 19 18z" fill="#3f8f4f"/><path d="M12 38l14-10 4 5-14 11z" fill="#2f723d"/><path d="M50 40c0-24 46-22 32 28" fill="none" stroke="#24592f" stroke-width="5"/>'],
+['erde','Blumenerde torffrei 40&nbsp;l','Garten',11.900,14,0,'pflanzen balkon garten','<path d="M36 14h48l4 68H32z" fill="#6d4a2b"/><path d="M36 14h48l1 10H35z" fill="#4b311a"/><path d="M40 34h40v28H40z" fill="#f3ead8"/><path d="M60 58V44" stroke="#2f723d" stroke-width="3"/><path d="M60 48c-12 0-12-9-12-9 9-1 12 4 12 9zM60 45c0-7 5-10 12-9 0 6-4 10-12 9z" fill="#3f8f4f"/>'],
+['stuhl','Bürostuhl ergonomisch','Büro',219,16,2,'sessel homeoffice sitzen','<path d="M44 10h32l3 36H41z" fill="#31464c"/><path d="M62 10h14l3 36H62z" fill="#22343a"/><path d="M36 48h48v9H36z" fill="#d9400f"/><path d="M57 57h6v15h-6z" fill="#8a999f"/><path d="M60 70L38 80M60 70l22 10M60 70v12" stroke="#31464c" stroke-width="5"/><g fill="#22343a"><circle cx="38" cy="82" r="4"/><circle cx="60" cy="84" r="4"/><circle cx="82" cy="82" r="4"/></g>'],
+['spiel','Brettspiel für 2 bis 4','Spielen',32.900,1.100,0,'gesellschaftsspiel familie kinder geschenk','<path d="M20 56l40-22 40 22-40 24z" fill="#31464c"/><path d="M60 34l10 5.500-10 6-10-6zM40 45l10 5.500-10 6-10-6zM80 45l10 5.500-10 6-10-6zM60 56l10 6-10 6-10-6z" fill="#f3ead8"/><path d="M56 48l4-20 4 20z" fill="#d9400f"/><circle cx="60" cy="25" r="5" fill="#d9400f"/><path d="M77 55l3-16 3 16z" fill="#2f7fb5"/><circle cx="80" cy="37" r="4" fill="#2f7fb5"/>'],
+['bau','Holzbausteine, 60 Stück','Spielen',29.900,1.600,1,'kinder spielzeug baby geschenk','<path d="M24 58h24v24H24z" fill="#2f7fb5"/><path d="M50 58h24v24H50z" fill="#ee9b2d"/><path d="M76 58h24v24H76z" fill="#3f8f4f"/><path d="M37 33h24v24H37z" fill="#d9400f"/><path d="M63 33h24v24H63z" fill="#e8c78f"/><path d="M50 32l12-20 12 20z" fill="#7a4fa0"/>']
+].map(a=>({id:a[0],n:a[1],c:a[2],e:{eck:PX[a[0]][0],eu:a[3],fern:PX[a[0]][1]},kg:a[4],w:a[5],k:a[6],d:a[7]}));
+const pic=p=>`<svg viewBox="0 0 120 90" aria-hidden="true"><ellipse cx="60" cy="83" rx="42" ry="4" fill="#000" opacity=".12"/>${p.d}</svg>`;
+const by=id=>P.find(p=>p.id===id);
+
+/* ---------- Zustand ---------- */
+const WIEN={n:'Wien',c:'AT',a:48.21,o:16.37,k:0,p:''};
+const init={v:2,place:WIEN,mode:'',cat:'',sort:'rel',q:'',sam:6,eco:50,day:1.5,loc:5,live:null,lists:[],al:null,lsort:'rat',cart:[{id:'muehle',q:1,s:'eck',m:'hol'},{id:'lampe',q:1,s:'eu',m:'normal'},{id:'ruck',q:1,s:'fern',m:'normal'}]};
+let S=structuredClone(init),undo=null,open=null,tm,sample=null,sp=null,busy=null,err='',ctl=null,ed=-1;
+const save=()=>{try{localStorage.setItem('lieferwahl1',JSON.stringify(S))}catch{}};
+const OLD={graz:['Graz','AT',47.07,15.45],linz:['Linz','AT',48.31,14.29],salzburg:['Salzburg','AT',47.8,13.04],innsbruck:['Innsbruck','AT',47.27,11.39]};
+function load(s){if(!s||!Array.isArray(s.cart))return;const o={...structuredClone(init),...s};
+  if(typeof o.place!=='object'||!o.place?.n){const x=OLD[o.place];o.place=x?{n:x[0],c:x[1],a:x[2],o:x[3],k:0,p:''}:WIEN}
+  if(s.v!==2){o.mode='';o.v=2}if(!(o.mode in MN))o.mode='';if(!T[o.cat])o.cat='';
+  o.cart=o.cart.filter(c=>by(c.id)&&c.q>0).map(c=>({...c,s:SID.includes(c.s)?c.s:'eu'}));if(!o.live?.u||o.live.v!==3)o.live=null;else for(const k of SID)if(o.live.st[k]==='run')o.live.st[k]='';if(!Array.isArray(o.lists))o.lists=[];S=o;clean()}
+const clean=()=>{for(const c of S.cart){const p=by(c.id);if(!p.e[c.s])c.s='eu';if(!ways[c.s][c.m]||can(p,c.s,c.m))c.m=pick(p,c.s,'')?.m||'normal'}};
+
+/* ---------- Kalender ---------- */
+const day=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n),today=()=>day(new Date(),0),diff=d=>Math.round((d-today())/864e5);
+function easter(y){const a=y%19,b=y/100|0,c=y%100,h=(19*a+b-(b>>2)-((b-((b+8)/25|0)+1)/3|0)+15)%30,l=(32+2*(b%4)+2*(c>>2)-h-c%4)%7,m=(a+11*h+22*l)/451|0,x=h+l-7*m+114;return new Date(y,(x/31|0)-1,x%31+1)}
+const FX={AT:[['1.1','6.1','1.5','15.8','26.10','1.11','8.12','25.12','26.12'],[1,39,50,60]],DE:[['1.1','1.5','3.10','25.12','26.12'],[-2,1,39,50]]};
+const off=d=>{const F=FX[S.place.c];return d.getDay()===0||!!F&&(F[0].includes(d.getDate()+'.'+(d.getMonth()+1))||F[1].some(n=>+day(easter(d.getFullYear()),n)===+d))};
+const bz=new Map();
+function biz(n,cut=14){const h=new Date(),k=S.place.c+n+'|'+cut+'|'+h.getDate()+'|'+h.getHours();if(bz.has(k))return bz.get(k);let d=today();if(h.getHours()>=cut)d=day(d,1);while(off(d))d=day(d,1);for(let i=n;i>0;){d=day(d,1);if(!off(d))i--}bz.set(k,d);return d}
+const dt=d=>{const n=diff(d);return n===0?'heute':n===1?'morgen':d.toLocaleDateString('de-AT',{weekday:'short',day:'numeric',month:'numeric'}).replace('.,','')};
+const dl=d=>{const n=diff(d);return n===0?'Heute':n===1?'Morgen':d.toLocaleDateString('de-AT',{weekday:'long',day:'numeric',month:'long'})};
+
+/* ---------- Rechnen ---------- */
+const R=Math.PI/180,km=(a,b,c,d)=>{const x=Math.sin((c-a)*R/2)**2+Math.cos(a*R)*Math.cos(c*R)*Math.sin((d-b)*R/2)**2;return Math.round(12742*Math.asin(Math.sqrt(x))*1.25)};
+const isEU=c=>!!VAT[c],same=(a,b)=>a===b||isEU(a)&&isEU(b);
+let hc={};
+function hub(p){if(S.place.a==null)return{n:'im Ausland',c:'',k:600};const i=p.w%3;if(hc[i])return hc[i];
+  let L=HUB.map(h=>({n:h[0],c:h[1],k:Math.max(15,km(S.place.a,S.place.o,h[2],h[3]))}));const I=L.filter(h=>same(h.c,S.place.c));if(I.length)L=I;L.sort((a,b)=>a.k-b.k);L=L.filter(h=>h.k<L[0].k+500);return hc[i]=L[Math.min(i,L.length-1)]}
+const town=()=>S.place.k<=2,near=()=>town()?2:Math.max(3,Math.round(S.place.k*1.3));
+const dist=(p,s)=>s==='eck'?near():s==='eu'?hub(p).k:S.place.a==null?8500:Math.max(50,km(S.place.a,S.place.o,22.54,114.06));
+const from=(p,s)=>s==='eck'?SH[p.c]:s==='eu'?`Amazon, Lager ${hub(p).n}${hub(p).c?' ('+land(hub(p).c)+')':''}`:'AliExpress, aus China';
+const SN={eck:'Ums Eck',eu:'Amazon',fern:'AliExpress'},vic=s=>s==='eck'?'eck':s==='eu'?'normal':'schiff';
+function can(p,s,m){if(m==='rad'&&!town())return'nur in Städten';if(m==='rad'&&p.kg>15)return'zu schwer';const k=s==='eu'?hub(p).k:0;if(k>2500&&(m==='elek'||m==='rad'||m==='lang'))return'keine Bahnverbindung';return''}
+function when(p,s,m){const k=dist(p,s);if(s==='eck')return m==='hol'?biz(0,18):biz(m==='rad'?0:1);
+  if(s==='fern'){const n=k<1500?{express:2,lang:6}[m]??3:{express:7,lang:30}[m]??12;return biz(n)}
+  const n=1+(k>=30)+(k>700)+(k>2500?4:0);return biz(m==='express'?(k>2500?4:k>700?2:1):m==='elek'||m==='rad'?n+1:m==='lang'?n+6:m==='sammel'?n+1:n)}
+function fees(s,L){if(s==='eck')return{v:0,o:false};const c=S.place.c,val=L.reduce((a,x)=>a+x.p.e[s]*x.q,0),orig=s==='fern'?'CN':hub(L[0].p).c;let v=c==='AT'?2.4:0,o=false;
+  if(!same(orig,c)){if(isEU(c)){o=val>150;v+=L.length*((o?2:5)*(1+VAT[c]/100))}else o=true}return{v,o}}
+function quote(L,s,m){let d=new Date(Math.max(...L.map(x=>when(x.p,s,m))));if(m==='sammel')while(d.getDay()!==S.sam||off(d))d=day(d,1);
+  const kg=L.reduce((a,x)=>a+x.p.kg*x.q,0),w=ways[s][m];let g=w.l;if(m==='hol')g=town()?0:near()*2*150;else if(s!=='eck'&&!town())g*=Math.min(12,1+S.place.k/2);
+  for(const x of L){const k=dist(x.p,s);g+=Math.max(.5,x.p.kg)*x.q*k/1000*(s==='fern'&&k<2500?w.f>100?110:20:s==='eu'&&k>2500&&w.f>100?600:w.f)}
+  return{s,m,d,g,c:w.c?w.c+(kg>10?4:0):0,L}}
+const gw=e=>(e/100)**2*4; /* Euro je 100 g */
+let W={};const setW=f=>{W={g:gw(f?.eco??S.eco),d:f?.dw??S.day,l:S.loc}};
+const pen=(d,g,s,e)=>W.d*Math.max(0,d)+W.g*g/100-(s==='eck'?e*W.l/100:0);
+function offer(p,s,m){const o=quote([{p,q:1}],s,m),f=fees(s,[{p,q:1}]);o.e=p.e[s];o.fee=f.v;o.open=f.o;o.T=o.e+o.c+o.fee;o.sc=o.T+pen(diff(o.d),o.g,s,o.e);return o}
+const all=(p,s)=>p.e[s]?Object.keys(ways[s]).filter(m=>!can(p,s,m)).map(m=>offer(p,s,m)):[];
+function pick(p,s,mode,till){let A=all(p,s);if(mode){const X=A.filter(o=>o.m===mode);if(X.length)A=X}if(till)A=A.filter(o=>o.d<=till);return A.sort((a,b)=>a.sc-b.sc)[0]||null}
+function pack(cart){const G={};for(const c of cart){const p=by(c.id);(G[c.s+c.m+(c.s==='eck'?p.c:c.s==='eu'&&c.m!=='sammel'?hub(p).n:'')]??=[]).push(c)}return Object.values(G).map(L=>quote(L.map(c=>({p:by(c.id),q:c.q})),L[0].s,L[0].m)).sort((a,b)=>a.d-b.d)}
+function total(cart){const K=pack(cart);let fee=0,o=false,e=0,sc=0;for(const s of SID){const L=cart.filter(c=>c.s===s).map(c=>({p:by(c.id),q:c.q}));if(!L.length)continue;const f=fees(s,L);fee+=f.v;o||=f.o;const v=L.reduce((a,x)=>a+x.p.e[s]*x.q,0);e+=v;if(s==='eck')sc-=v*W.l/100}
+  const g=K.reduce((a,k)=>a+k.g,0),c=K.reduce((a,k)=>a+k.c,0),t=e+c+fee;return{K,g,c,e,fee,o,T:t,n:K.length,last:K.at(-1)?.d,sc:sc+t+W.g*g/100+W.d*K.reduce((a,k)=>a+diff(k.d)*k.L.length,0)}}
+function best(score){const O=S.cart.map(c=>{const p=by(c.id);return SID.flatMap(s=>p.e[s]?Object.keys(ways[s]).filter(m=>!can(p,s,m)).map(m=>[s,m]):[])});let bv=Infinity,bc=S.cart;
+  const starts=[S.cart,...['eck:hol','eu:lang','eu:elek','eu:sammel','fern:lang','fern:sammel'].map(x=>{const[s,m]=x.split(':');return S.cart.map((c,i)=>{const h=O[i].find(o=>o[0]===s&&o[1]===m)||O[i].find(o=>o[0]==='eu');return{...c,s:h[0],m:h[1]}})})];
+  for(let C of starts){let v=score(total(C)),ch=true;while(ch){ch=false;for(let i=0;i<C.length;i++)for(const[s,m]of O[i]){if(C[i].s===s&&C[i].m===m)continue;const N=C.map((c,j)=>j===i?{...c,s,m}:c),w=score(total(N));if(w<v-1e-6){C=N;v=w;ch=true}}}if(v<bv-1e-6){bv=v;bc=C}}return bc}
+
+/* ---------- Suche in normaler Sprache ---------- */
+const norm=s=>String(s).toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ø/g,'o').replace(/ł/g,'l');
+function parse(q){let s=' '+norm(q)+' ';const r={tag:[]},eat=(x,f)=>{const m=s.match(x);if(m){s=s.replace(x,' ');f(m)}};
+  eat(/\b(?:unter|bis|max\.?|maximal|hoechstens)\s*(\d+)\s*(?:€|euro|eur)?(?=\s)/,m=>{r.max=+m[1];r.tag.push('unter '+r.max+' €')});
+  eat(/\bbis\s+(heute|morgen|uebermorgen|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)\b/,m=>{const i=WD.findIndex(x=>norm(x)===m[1]);r.by=i<0?day(today(),{heute:0,morgen:1,uebermorgen:2}[m[1]]):day(today(),((i-today().getDay()+7)%7)||7);r.tag.push('da bis '+dt(r.by))});
+  eat(/\b(ums eck|um die ecke|lokal\w*|regional\w*|in der naehe|vor ort)\b/,()=>{r.src='eck';r.tag.push('nur ums Eck')});eat(/\b(bei |von )?amazon\b/,()=>{r.src='eu';r.tag.push('nur Amazon')});eat(/\b(bei |von |aus )?(aliexpress|china|fernost)\b/,()=>{r.src='fern';r.tag.push('nur AliExpress')});
+  eat(/\b(mit dem |per )?lastenrad\b/,()=>{r.mode='rad';r.tag.push('Lastenrad')});eat(/\b(abholbox|paketbox)\b/,()=>{r.mode='abhol';r.tag.push('Abholbox')});eat(/\b(sammelfuhre|gesammelt|zusammen|gebuendelt)\b/,()=>{r.mode='sammel';r.tag.push('Sammelfuhre')});
+  eat(/\b(oekologisch\w*|oeko|gruen|klima\w*|nachhaltig\w*|co2[- ]?\w*)\b/,()=>{r.eco=100;r.tag.push('ökologisch')});eat(/\b(oekonomisch\w*|guenstig\w*|billig\w*)\b/,()=>{r.eco=0;r.tag.push('ökonomisch')});
+  eat(/\b(schnell\w*|sofort|dringend|eilig)\b/,()=>{r.dw=8;r.tag.push('jeder Tag zählt')});eat(/\b(keine eile|egal wann|hat zeit)\b/,()=>{r.dw=0;r.tag.push('keine Eile')});
+  r.w=s.split(/[^a-z0-9]+/).filter(w=>w.length>1&&!/^(ich|suche|brauche|ein|eine|einen|einem|der|die|das|den|dem|fuer|mit|und|zum|zur|per|von|aus|bitte|moechte|will|etwas|was|euro|im|in|liefern|lieferung)$/.test(w));return r}
+/* Suchworte so, wie sie getippt wurden */
+const words=f=>S.q.split(/[^\p{L}\p{N}-]+/u).filter(w=>f.w.includes(norm(w).replace(/[^a-z0-9]/g,''))||f.w.some(x=>norm(w).split('-').includes(x))).join(' ')||f.w.join(' ');
+function hits(){const f=parse(S.q),mode=f.mode||S.mode,out=[];setW(f);let late=0;
+  for(const p of P){const h=norm([p.n,p.c,p.k].join(' ')),n=norm(p.n);let r=0;if(!f.w.every(w=>{const t=w.length>5?w.slice(0,-1):w,y=h.includes(t);if(y)r+=n.includes(t)?2:1;return y})||S.cat&&p.c!==S.cat)continue;
+    const O=SID.map(s=>{if(!p.e[s])return{s,no:'führt es nicht'};if(f.src&&f.src!==s)return{s,no:'ausgeblendet'};if(f.max&&p.e[s]>f.max)return{s,no:'über '+f.max+' €'};return pick(p,s,mode,f.by)||{s,no:'zu spät'}}),A=O.filter(o=>!o.no).sort((a,b)=>a.sc-b.sc);
+    if(!A.length){late++;continue}out.push({p,O,A,o:A[0],r})}
+  const K={rel:(a,b)=>b.r-a.r,day:(a,b)=>a.o.d-b.o.d||a.o.T-b.o.T,co2:(a,b)=>a.o.g-b.o.g,sum:(a,b)=>a.o.T-b.o.T};return{f,late,L:out.sort(K[S.sort])}}
+function demo(){const h=hits();if(h.L.length||!S.q.trim())return{...h,m:h.f.w.length+h.f.tag.length>0};const q=S.q;S.q='';const a=hits();S.q=q;return{...a,m:false}}
+
+/* ---------- Zeichnen ---------- */
+const set=(el,h)=>{const a=document.activeElement?.id,x=el.scrollLeft;el.innerHTML=h;el.scrollLeft=x;if(a&&document.activeElement===document.body)$(a)?.focus({preventScroll:true})};
+const zoll=o=>o.open?' plus Zoll':'';
+/* Preisabstand und Zeitabstand zum Rat */
+function gap(o,w){const a=o.T-w.T,b=o.D-w.D,x=Math.abs(a)<.005?'gleich teuer':eur(Math.abs(a))+(a<0?' billiger':' teurer'),y=b===0?'gleich schnell':tg(Math.abs(b))+(b<0?' früher':' später');return x+', '+y}
+const flip=(o,w)=>{const d=o.sc-w.sc;return d<.01?'Gleichauf mit dem Rat.':d>=o.T?'Hier kann der Preis den Rat nicht kippen.':`Müsste ${eur(d)} billiger sein, damit sich der Rat ändert.`};
+const bars=(o,mx)=>`<span class="br" style="width:${o.T/mx*100}%"><i style="width:${o.e/o.T*100}%"></i><i style="width:${o.c/o.T*100}%"></i><i style="width:${o.fee/o.T*100}%"></i></span>`;
+const parts=o=>`Ware ${eur(o.e)}, Lieferung ${o.cu?'unbekannt':fr(o.c)}${o.fee?', Abgaben '+eur(o.fee):''}${o.open?', Zoll kommt dazu':''}`;
+function why(A){const w=A[0],b=[];if(A.length<2)return'';if(A.every(o=>w.T<=o.T))b.push('am günstigsten');if(A.every(o=>w.D<=o.D))b.push('am schnellsten da');if(A.every(o=>w.g<=o.g))b.push('mit dem wenigsten CO₂');const L=b.length>1?b.slice(0,-1).join(', ')+' und '+b.at(-1):b[0];return L?L[0].toUpperCase()+L.slice(1)+'.':'Der beste Mittelweg aus Preis, CO₂ und Wartezeit.'}
+const D=A=>A.forEach(o=>o.D=diff(o.d));
+function board(h){if(!h){set($('board'),'');return}const{p,O,A}=h;D(A);const w=A[0],mx=Math.max(...A.map(o=>o.T));
+  set($('board'),`<div class="bh">${pic(p)}<h2>${p.n}</h2><p class="s">Beispiel, geliefert nach ${esc(S.place.n)}</p></div>`+O.map(o=>o.no?`<div class="of" style="opacity:.65">${car(vic(o.s))}<b>${SN[o.s]}</b><span class="y">${o.no}</span></div>`:`<button type="button" class="of ${o===w?'win':''}" id="b-${o.s}" data-open="${p.id}" data-s="${o.s}" data-m="${o.m}">${car(vic(o.s))}<b>${SN[o.s]}${o===w?', unser Rat':''}</b><span class="p">${eur(o.T)}</span><span class="x">${from(p,o.s).replace(/^Amazon, |^AliExpress, /,'')}, ${o.s==='eck'?'etwa ':''}${dist(p,o.s).toLocaleString('de-AT')} km</span><span class="y">${o.D?'da '+dt(o.d):'heute da'}</span>${bars(o,mx)}<span class="z">${o===w?parts(o)+'. '+ways[o.s][o.m].n+', '+gr(o.g)+' CO₂.':`<b style="font-size:15px;color:var(--hot)">${gap(o,w)}.</b> ${ways[o.s][o.m].n}, ${gr(o.g)} CO₂. ${flip(o,w)}`}</span></button>`).join('')+(A.length>1?`<p class="rat"><b>${SN[w.s]}:</b> ${why(A)}</p>`:'')+'<div class="key tri"><span>Ware</span><span>Lieferung</span><span>Abgaben</span></div>')}
+function search(){const X=S.live;$('lv').hidden=!X;$('demo').hidden=!!X;think();if(X){live();return}const{f,late,L,m}=demo();board(L[0]);
+  $('ecoT').textContent=f.eco!=null?'Durch deine Suche festgelegt.':S.eco===0?'Nur der Preis zählt.':`100 g CO₂ zählen wie ${eur(gw(S.eco))} Aufpreis.`;$('dayT').textContent=f.dw!=null?'durch Suche festgelegt':eur(S.day);$('locT').textContent=S.loc+'\u00a0%';
+  $('count').textContent=L.length?`${L.length} ${L.length===1?'Beispielprodukt':'Beispielprodukte'}`:'Kein Beispiel passt';
+  $('got').hidden=!m;set($('got'),[...(f.w.length?['„'+words(f)+'“']:[]),...f.tag].map(g=>`<span>${esc(g)}</span>`).join('')+'<button type="button" id="clr">Suche leeren</button>');
+  set($('cats'),['',...Object.keys(T)].map((c,i)=>`<button type="button" id="cat${i}" data-c="${c}" aria-pressed="${S.cat===c}">${c||'Alles'}</button>`).join(''));
+  set($('grid'),L.map(({p,O,o:w})=>`<article class="card"><button class="pic" type="button" data-open="${p.id}" data-s="${w.s}" data-m="${w.m}" style="--t:${T[p.c]}" aria-label="${p.n} vergleichen">${pic(p)}</button><h3>${p.n}</h3><div class="mini">${O.map(o=>o.no?`<div class="n">${car(vic(o.s))}<b>${SN[o.s]}</b><span>${o.no}</span></div>`:`<div class="${o===w?'w':''}">${car(vic(o.s))}<span><b>${SN[o.s]}</b><i>${dt(o.d)}, ${gr(o.g)} CO₂</i></span><b>${eur(o.T)}${o.open?'<i style="font-weight:400;font-size:13px">plus Zoll</i>':''}</b></div>`).join('')}</div><div class="act"><button type="button" class="gh" id="o-${p.id}" data-open="${p.id}" data-s="${w.s}" data-m="${w.m}">Vergleichen</button><button type="button" class="go" id="a-${p.id}" data-add="${p.id}" data-s="${w.s}" data-m="${w.m}">In den Korb</button></div></article>`).join('')||`<p style="grid-column:1/-1;max-width:62ch">${late?'Mit diesen Vorgaben bleibt nichts übrig. Wähle einen späteren Tag oder einen höheren Preis.':'In dieser Kategorie gibt es kein Beispiel.'}</p>`);$('mode').disabled=false}
+
+/* ---------- Verstehen: Claude deutet die Beschreibung ---------- */
+let web=false,run=0;
+const num=(x,a=0,b=1e6)=>{if(x==null||x==='')return null;const n=Number(x);return Number.isFinite(n)&&n>=a&&n<=b?n:null},str=(x,n)=>x==null?'':String(x).trim().slice(0,n),arr=(x,n,l=60)=>Array.isArray(x)?x.map(y=>str(y,l)).filter(Boolean).slice(0,n):[];
+const iso=x=>/^\d{4}-\d\d-\d\d$/.test(x||'')?x:null,isoD=x=>{const[a,b,c]=x.split('-');return new Date(+a,b-1,+c)};
+const wohin=()=>{const p=S.place;return[p.p,p.n].filter(Boolean).join(' ')+(p.r?', '+p.r:'')+(p.c?', '+land(p.c):'')};
+const ERR={not_granted:'Du hast Claude hier nicht erlaubt. Lade die Seite neu, wenn du es doch möchtest.',rate_limited:'Dein Claude-Kontingent ist gerade ausgeschöpft oder es laufen zu viele Anfragen. Versuch es später noch einmal.',session_expired:'Melde dich bei Claude neu an und versuch es noch einmal.',refused:'Dabei kann Claude nicht helfen. Beschreib es anders.',web_search_unavailable:'Die Websuche ist hier nicht verfügbar.',sampling_disabled:'Claude ist für dein Konto hier nicht verfügbar.'};
+const errT=e=>ERR[e?.code]||'Das hat nicht geklappt. Versuch es noch einmal.';
+function think(){for(const i of['th1','th2']){const el=$(i);el.hidden=!busy&&!err;el.innerHTML=busy?`<i></i><span>${esc(busy)}</span><button type="button" class="stopp">Stopp</button>`:`<span style="padding:8px 0">${esc(err)}</span>`}}
+const stop=()=>{ctl?.abort();ctl=null;busy=null;run++;if(S.live)for(const k of SID)if(S.live.st[k]==='run')S.live.st[k]=''};
+const go=h=>{if(location.hash==='#'+h)render();else location.hash=h};
+async function ask(text,inL){text=text.trim();if(!text)return;stop();err='';const me=run;busy='Ich überlege, was du meinst.';render();
+  const s=sample||await sp;if(me!==run)return;if(!s){busy=null;err='Claude ist hier nicht verfügbar. Öffne die App in claude.ai, dort versteht sie Beschreibungen.';return render()}
+  ctl=new AbortController();const L=cur(),X=S.live;
+  try{const u=await s.json(`Du bist der Einkaufsberater in einer App. Der Kunde schreibt oder diktiert auf Deutsch, oft ungenau und ohne das richtige Wort. Verstehe aus dem Zusammenhang, was er meint.
+Heute: ${new Date().toLocaleDateString('de-AT',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}. Lieferort: ${wohin()}.
+${X&&!inL?`Letzte Suche: "${X.q}", verstanden als: ${X.u.suche}. Ergänzt die Nachricht diese Suche nur ("lieber mit Netz", "billiger"), dann verbinde beides. Sonst beginne neu.\n`:''}${L?`Aktive Liste "${L.t}"${L.bis?', gebraucht bis '+L.bis:''}: ${JSON.stringify(L.g.map(g=>({gruppe:g.n,dinge:g.i.filter(i=>!i.x).map(i=>({id:i.id,name:i.n,habe:!!i.h}))})))}\nBisheriges Gespräch dazu: ${JSON.stringify(L.log.slice(-4))}\n${inL?'Der Kunde schreibt direkt in diese Liste, also ist es fast immer "aenderung".\n':''}`:''}Nachricht des Kunden: """${text.slice(0,2000)}"""
+
+Wähle "art":
+"produkt": Er will eine Sache kaufen, nennt oder beschreibt sie. Beispiel: "Liegemöglichkeit, die ich aufspannen kann" ist eine Hängematte.
+"liste": Er beschreibt ein Vorhaben oder einen Bedarf, für den man mehrere Dinge braucht, etwa Wandern, Klettern, Urlaub, Umzug, Auto im Winter.
+"aenderung": ${L?'Die Nachricht gehört zur aktiven Liste: Er hat etwas schon, braucht etwas nicht, ergänzt etwas oder fragt, was noch fehlt.':'nie, es gibt keine aktive Liste.'}
+
+Antworte nur mit JSON in genau einer dieser Formen, Texte auf Deutsch in Du-Form:
+{"art":"produkt","suche":"Produkt mit wichtigen Eigenschaften, 1 bis 6 Wörter","verstanden":"1 Satz, was er will","begriffe":["3 bis 5 Suchbegriffe, auch Synonyme und englisch"],"auch":["bis 4 andere Produktarten, die ebenfalls gemeint sein könnten"],"merkmale":["6 bis 8 kurze Eigenschaften, nach denen man hier filtert"],"max_eur":Zahl oder null,"bis":"JJJJ-MM-TT" oder null,"herkunft":"eck" oder "eu" oder "fern" oder null,"oeko":0 bis 100 oder null,"eile":0 bis 8 oder null,"verfeinern":["4 kurze sinnvolle Ergänzungen"]}
+{"art":"liste","titel":"2 bis 5 Wörter","bis":"JJJJ-MM-TT" oder null,"antwort":"1 bis 2 Sätze","frage":"eine kurze Rückfrage, was er schon hat oder was unklar ist","antworten":["3 bis 4 kurze mögliche Antworten in Ich-Form"],"gruppen":[{"name":"","dinge":[{"name":"","warum":"höchstens 9 Wörter","wichtig":true oder false,"habe":true oder false,"suche":"Suchphrase mit Zweck, z. B. Regenjacke zum Wandern"}]}]}
+{"art":"aenderung","antwort":"1 bis 2 Sätze, was du geändert hast und was noch Wichtiges fehlt","frage":"nächste kurze Rückfrage oder leer","antworten":["bis 4 kurze Antworten in Ich-Form"],"habe":["ids"],"fehlt":["ids"],"weg":["ids, die er nicht braucht"],"neu":[{"gruppe":"","name":"","warum":"","wichtig":true oder false,"habe":true oder false,"suche":""}],"bis":"JJJJ-MM-TT" oder null}
+
+Regeln: "oeko", "eile", "max_eur", "bis" und "herkunft" nur, wenn er es sagt oder klar meint. Eine Liste hat 10 bis 22 Dinge in 3 bis 6 Gruppen, passend zu Ort, Jahreszeit und Anlass, auch Dinge, an die man leicht nicht denkt. Was er schon hat, kommt mit "habe": true hinein. Sagt er "alles fürs Bad habe ich", gilt das für alle passenden Dinge. Bei Regeln von Airlines oder Behörden: im Feld "warum" zum Nachprüfen raten statt Zahlen zu nennen. Bei Sicherheitsausrüstung wie Klettergurt oder Helm: auf Norm und Fachberatung hinweisen.`,{signal:ctl.signal,effort:'low'});
+    if(me!==run)return;busy=null;ctl=null;const a=u?.art||(u?.gruppen?'liste':u?.suche?'produkt':'aenderung');
+    if(a==='liste'&&Array.isArray(u.gruppen)){newList(u,text);$('lq').value='';go('listen');scrollTo(0,0)}
+    else if(a==='aenderung'&&L){change(L,u,text);$('lq').value='';go('listen')}
+    else if(a==='produkt'&&u.suche){if(inL)$('lq').value='';await offers(u,text,null)}
+    else{err='Das habe ich nicht verstanden. Beschreib es mit ein paar Worten mehr.';render()}
+  }catch(e){if(me!==run||e?.code==='cancelled')return;busy=null;err=errT(e);render()}}
+
+/* ---------- Angebote im Web ---------- */
+function objs(t){const O=[];let d=0,st=-1,q=false,x=false;for(let i=0;i<t.length;i++){const c=t[i];if(d&&q){if(x)x=false;else if(c==='\\')x=true;else if(c==='"')q=false;continue}if(c==='"'&&d)q=true;else if(c==='{'){if(!d++)st=i}else if(c==='}'&&d&&!--d)try{const o=JSON.parse(t.slice(st,i+1));Array.isArray(o.angebote)?O.push(...o.angebote):O.push(o)}catch{}}return O}
+const hex=x=>/^#[0-9a-f]{6}$/i.test(x||'')?x:null;
+function clean3(o,s){if(!o||!o.haendler||!(o.produkt||o.titel))return null;return{s,n:str(o.produkt||o.titel,110),b:str(o.marke,40),h:str(o.haendler,50),o:str(o.ort,50),e:num(o.preis_eur,.01),c:num(o.versand_eur),d1:num(o.tage_min,0,200)??num(o.tage_max,0,200),d2:num(o.tage_max,0,200),duty:num(o.abgaben_eur),rt:num(o.bewertung,.5,5),rc:num(o.anzahl,0,1e8),m:arr(o.merkmale,8,40),col:hex(o.farbe),kg:num(o.gewicht_kg,.02,500)||1,u:/^https?:\/\//.test(o.url||'')?String(o.url).slice(0,600):'',w:str(o.passt,130),x:str(o.hinweis,130)}}
+async function offers(u,q,ref){const s=sample||await sp;if(!s)return;stop();const me=run;err='';ctl=new AbortController();const sig=ctl.signal,tl=TLD[S.place.c]||TLD[hub(P[0]).c]||'com';
+  const U={suche:str(u.suche,90),v:str(u.verstanden,240),t:arr(u.begriffe,6),auch:arr(u.auch,4),m:arr(u.merkmale,8,40),max:num(u.max_eur,1),bis:iso(u.bis),src:SID.includes(u.herkunft)?u.herkunft:null,oeko:num(u.oeko,0,100),eile:num(u.eile,0,8),ver:arr(u.verfeinern,4,50)};
+  const X=S.live={v:3,q,u:U,ort:wohin(),at:Date.now(),offers:[],st:{},er:{},img:null,ref,f:{s:[],b:[],m:[],max:null,r:false}};ed=-1;S.lsort='rat';const G=U.src?[U.src]:SID;for(const g of SID)X.st[g]=G.includes(g)?'run':'off';
+  if(!web){for(const g of G){X.st[g]='';X.er[g]='keine Websuche'}err='Die Websuche ist hier nicht verfügbar. Mit den Links unten kannst du selbst nachsehen.';go('suche');return}
+  go('suche');$('lv').scrollIntoView({behavior:'smooth',block:'start'});
+  const what={eck:`Geschäfte mit Filiale in oder nahe ${wohin()}, auch Filialen von Ketten und Baumärkten, bei denen man abholen kann. Der Preis darf aus deren Onlineshop stammen. "tage_min" ist 0, wenn Abholung am selben Tag belegt ist.`,eu:`Amazon (amazon.${tl}) und andere Onlinehändler, die aus demselben oder einem nahen Land an diesen Ort liefern.`,fern:'AliExpress, Temu und ähnliche Shops, die aus großer Entfernung versenden, meist aus China.'};
+  const one=async g=>{const take=t=>{const O=objs(t).map(o=>clean3(o,g)).filter(Boolean).slice(0,8);const n=X.offers.filter(o=>o.s===g).length;if(O.length>n){X.offers=[...X.offers,...O.slice(n)];return true}return false};
+    try{const r=await s(`Suche im Web nach Kaufangeboten.
+Der Kunde sagte: "${q.slice(0,500)}". Gemeint ist: ${U.suche}. ${U.v}
+Suchbegriffe: ${U.t.join(', ')||U.suche}.${U.max?` Höchstens ${U.max} Euro.`:''}${U.bis?` Gebraucht bis ${U.bis}.`:''} Lieferort: ${wohin()}. Heute: ${new Date().toLocaleDateString('de-AT')}.
+Suche nur in dieser Gruppe: ${what[g]}
+Finde bis zu 7 verschiedene Produkte, die zur Beschreibung passen, von günstig bis hochwertig. Suche mehrmals mit verschiedenen Begriffen. Zeigt ein Suchergebnis eine Übersichtsseite mit mehreren Produkten und Preisen, nimm die einzelnen Produkte daraus.
+Nimm nur Produkte und Preise, die in den Suchergebnissen stehen. Erfinde nichts, unbekannte Werte sind null. Rechne Preise in Euro um.
+Gib nach der letzten Suche nur JSON aus, ein Objekt pro Zeile, ohne Liste und ohne weiteren Text:
+{"produkt":"Name","marke":"","haendler":"","ort":"Filiale oder Versandland","preis_eur":Zahl|null,"versand_eur":Zahl|null,"tage_min":Zahl|null,"tage_max":Zahl|null,"abgaben_eur":Zahl|null,"bewertung":0-5|null,"anzahl":Zahl|null,"merkmale":[nur aus: ${JSON.stringify(U.m)}],"farbe":"#rrggbb der Hauptfarbe"|null,"gewicht_kg":Zahl geschätzt,"url":"Adresse aus den Suchergebnissen","passt":"höchstens 12 Wörter, warum es passt","hinweis":"höchstens 10 Wörter oder leer"}
+"tage" sind Tage bis zur Ankunft. "abgaben_eur" nur bei Einfuhr in ein Land außerhalb der EU und nur wenn belegt.`,{webSearch:true,signal:sig,onText:({text})=>{if(me===run&&take(text))render()}});
+      if(me!==run)return;take(r.text);X.st[g]='ok'}catch(e){if(me!==run)return;if(e?.text)take(e.text);X.st[g]='';if(e?.code!=='cancelled'){X.er[g]=errT(e);if(!X.offers.some(o=>o.s===g))err=errT(e)}}render()};
+  await Promise.all(G.map(one));if(me!==run)return;ctl=null;render();
+  try{const r=await s(`Zeichne "${U.suche}" als einfaches, gut erkennbares flaches SVG, wie eine Produktillustration im Shop. viewBox="0 0 120 90", durchsichtiger Hintergrund, höchstens 14 Formen, ohne Text, Logos und Personen. Hauptfarbe des Produkts ist genau #C0FFEE, dessen Schattenseite genau #B0E0D0, andere Teile frei. Antworte nur mit dem SVG.`,{effort:'low',cache:{gcTime:864e5}});const m=r.text.match(/<svg[\s\S]*<\/svg>/i);
+    if(m&&m[0].length<12000&&me===run){let x=m[0];if(!/xmlns=/.test(x))x=x.replace(/<svg/i,'<svg xmlns="http://www.w3.org/2000/svg"');if(!new DOMParser().parseFromString(x,'image/svg+xml').querySelector('parsererror')){X.img=x;render()}}}catch{}}
+const PAL=['#c8503a','#2f7fb5','#3f8f4f','#d99a2b','#7a4fa0','#1f7f86','#8a5a3c'],dim=c=>'#'+[1,3,5].map(i=>Math.round(parseInt(c.slice(i,i+2),16)*.72).toString(16).padStart(2,'0')).join('');
+/* Zeichnung als <img>: darin läuft kein Skript */
+const bild=(X,c,i=0)=>{if(!X.img)return'<svg viewBox="0 0 120 90" aria-hidden="true"><path d="M30 34l30-13 30 13v31L60 78 30 65z" fill="#dba968"/><path d="M60 47l30-13v31L60 78z" fill="#b98344"/><path d="M30 34l30 13 30-13-30-13z" fill="#eec48d"/></svg>';c=c||PAL[i%7];return`<img alt="" src="data:image/svg+xml,${encodeURIComponent(X.img.replace(/#C0FFEE/gi,c).replace(/#B0E0D0/gi,dim(c)))}">`};
+const BIG=/amazon|aliexpress|temu|shein|zalando|otto|ikea|media ?markt|apple/i;
+function liveCalc(X){setW({eco:X.u.oeko??undefined,dw:X.u.eile??undefined});const c=S.place.c;return X.offers.map((x,i)=>{const s=x.s,o={...x,i,cu:x.c==null,c:x.c??0,fee:0,open:false,D:x.d1??{eck:0,eu:4,fern:18}[s],du:x.d1==null};
+  if(s==='eck'&&x.d1===0){o.c=0;o.cu=false}if(o.e==null)return o;if(s!=='eck'){if(c==='AT'&&BIG.test(x.h))o.fee+=2.4;if(s==='fern'){if(x.duty!=null)o.fee+=x.duty;else if(isEU(c)){o.open=o.e>150;o.fee+=(o.open?2:5)*(1+VAT[c]/100)}else o.open=true}}
+  o.g=s==='eck'?(o.D>0&&!o.du?175:town()?0:near()*300):s==='eu'?x.kg*(S.place.a==null?600:hub(P[0]).k)/1000*110+150:x.kg*dist(P[0],'fern')/1000*600+150;o.T=o.e+o.c+o.fee;o.sc=o.T+pen(o.D,o.g,s,o.e);return o})}
+const wann=o=>o.du?'Lieferzeit unbekannt':o.d2>o.D?`da in ${o.D} bis ${o.d2} Tagen`:o.D===0?(o.s==='eck'?'heute abholbar':'heute da'):`da in ${o.D===1?'1 Tag':o.D+' Tagen'}`;
+const ST={run:'sucht …',ok:'nichts gefunden','':'nichts gefunden',off:'nicht gesucht'};
+function live(){const X=S.live,U=X.u,F=X.f,A=liveCalc(X),till=U.bis?diff(isoD(U.bis)):null,Q=A.filter(o=>(o.e==null||!U.max||o.e<=U.max)&&!(till!=null&&till>=0&&!o.du&&o.D>till)),Y=Q.filter(o=>o.e!=null).sort((a,b)=>a.sc-b.sc),w=Y[0],running=SID.some(k=>X.st[k]==='run');
+  /* Tafel oben */
+  const B=SID.map(k=>Y.find(o=>o.s===k)||{s:k,no:X.er[k]?'Fehler':ST[X.st[k]||'']}),R=B.filter(o=>!o.no),mx=Math.max(1,...R.map(o=>o.T));
+  set($('board'),`<div class="bh"><span class="bi">${bild(X,w?.col,w?.i)}</span><h2>${esc(U.suche)}</h2><p class="s">Bestes Angebot je Herkunft, geliefert nach ${esc(S.place.n)}</p></div>`+B.map(o=>o.no?`<div class="of" style="opacity:.75">${car(vic(o.s))}<b>${SN[o.s]}</b><span class="y">${o.no}</span></div>`:`<button type="button" class="of ${o===w?'win':''}" id="b-${o.s}" data-to="${o.i}">${car(vic(o.s))}<b>${esc(o.h)}${o===w?', unser Rat':''}</b><span class="p">${eur(o.T)}</span><span class="x">${esc(o.n)}</span><span class="y">${wann(o)}</span>${bars(o,mx)}<span class="z">${o===w?parts(o)+'.':`<b style="font-size:15px;color:var(--hot)">${gap(o,w)}.</b> ${flip(o,w)}`}</span></button>`).join('')+(R.length>1?`<p class="rat">${why([w,...R.filter(o=>o!==w)])}</p>`:'')+'<div class="key tri"><span>Ware</span><span>Lieferung</span><span>Abgaben</span></div>');
+  const ec=U.oeko??S.eco;$('ecoT').textContent=U.oeko!=null?'Aus deiner Beschreibung übernommen.':ec===0?'Nur der Preis zählt.':`100 g CO₂ zählen wie ${eur(gw(ec))} Aufpreis.`;$('dayT').textContent=U.eile!=null?'aus deiner Beschreibung':eur(S.day);$('locT').textContent=S.loc+'\u00a0%';
+  /* Kopf */
+  const L=X.ref&&S.lists.find(l=>l.id===X.ref.l&&!l.del);
+  set($('lt'),`${L?`<button type="button" class="ln" data-gl="${L.id}" style="color:var(--ink)">Zurück zur Liste „${esc(L.t)}“</button>`:''}<h2>${esc(U.suche)}</h2><p>${esc(U.v)}</p><p class="s">${running?`Claude durchsucht das Web: ${SID.filter(k=>X.st[k]==='run').map(k=>SN[k]).join(', ')}. ${X.offers.length?`${X.offers.length} gefunden, es kommen noch welche.`:'Das dauert meist ein bis zwei Minuten.'}`:`${X.offers.length} Angebote vom ${new Date(X.at).toLocaleString('de-AT',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})}. Prüfe Preis und Verfügbarkeit vor dem Kauf auf der Seite, CO₂ ist geschätzt.`}${X.ort!==wohin()?` Gesucht für ${esc(X.ort)}, such neu für deinen jetzigen Ort.`:''}${till!=null&&till>=0?` Nur was bis ${dt(isoD(U.bis))} ankommt.`:''}</p>${running?'<div class="ch"><button type="button" class="stopp">Suche stoppen</button></div>':`<div class="ch">${U.ver.map((x,i)=>`<button type="button" id="vr${i}" data-ask="${esc(x)}">${esc(x)}</button>`).join('')}<button type="button" id="again">Neu suchen</button></div>`}${U.auch.length?`<div class="ch"><span class="s">Meintest du eher:</span>${U.auch.map((x,i)=>`<button type="button" id="au${i}" data-new="${esc(x)}">${esc(x)}</button>`).join('')}</div>`:''}`);
+  /* Filter */
+  const cnt=(k,f)=>{const M=new Map();for(const o of Q)for(const v of f(o))if(v)M.set(v,(M.get(v)||0)+1);return[...M].sort((a,b)=>b[1]-a[1]).slice(0,k)},hiE=Math.ceil(Math.max(1,...Y.map(o=>o.T))),mf=F.max??hiE;
+  const box=(k,v,n,l=v)=>`<label><input type="checkbox" id="f${k}-${esc(v)}" data-ff="${k}" data-fv="${esc(v)}" ${F[k].includes(v)?'checked':''}>${esc(l)} (${n})</label>`;
+  let Z=Q.filter(o=>(!F.s.length||F.s.includes(o.s))&&(!F.b.length||F.b.includes(o.b))&&F.m.every(m=>o.m.includes(m))&&(!F.r||o.rt>=4)&&(o.e==null||o.T<=mf));const nn=(f,d)=>(a,b)=>((f(a)??d)-(f(b)??d))||((a.sc??1e9)-(b.sc??1e9));
+  Z.sort({rat:nn(o=>o.sc,1e9),sum:nn(o=>o.T,1e9),co2:nn(o=>o.g,1e9),day:nn(o=>o.du?1e3:o.D,1e9),rt:nn(o=>o.rt&&-o.rt,0)}[S.lsort]);
+  const cheap=Y.length>1&&Y.reduce((a,o)=>o.T<a.T?o:a),fast=Y.filter(o=>!o.du).length>1&&Y.filter(o=>!o.du).reduce((a,o)=>o.D<a.D?o:a);
+  const mk=cnt(8,o=>[o.b]),mm=cnt(8,o=>o.m),so=cnt(3,o=>[o.s]);
+  const card=o=>{const bd=o===w?'<span class="bd">Unser Rat</span>':o===cheap?'<span class="bd n">Am günstigsten</span>':o===fast?'<span class="bd n">Zuerst da</span>':'';const it=L&&item(L,X.ref.i);
+    return`<article class="oc ${o===w?'win':''}" id="oc${o.i}"><div class="im">${bild(X,o.col,o.i)}${bd}</div><h3>${esc(o.n)}</h3><span class="s">${esc([o.h,o.o].filter(Boolean).join(', '))}</span>${o.rt?`<span class="s">${o.rt.toLocaleString('de-AT')} von 5 Sternen${o.rc?`, ${o.rc.toLocaleString('de-AT')} Bewertungen`:''}</span>`:''}${o.w?`<span style="font-size:15px;line-height:1.35">${esc(o.w)}</span>`:''}<span class="pr">${o.e==null?'Preis offen':eur(o.T)}${o.open?'<span class="s" style="font-weight:400"> plus Zoll</span>':''}</span>${o.e!=null&&(o.cu||o.c||o.fee)?`<span class="s">${parts(o)}</span>`:''}<span class="ar">${wann(o)}${o.g!=null?`, ${gr(o.g)} CO₂`:''}</span>${o!==w&&w&&o.e!=null?`<span class="g">${gap(o,w)}</span>`:''}${o.x?`<span class="s">${esc(o.x)}</span>`:''}<div class="ac">${o.u?`<a class="go" href="${esc(o.u)}">Zum Angebot</a>`:`<a class="go" href="https://www.google.com/search?q=${encodeURIComponent(o.n+' '+o.h)}">Im Web nachsehen</a>`}<button type="button" class="gh" id="mk${o.i}" data-mk="${o.i}">${it?`Für „${esc(it.n)}“ merken`:'Auf die Liste'}</button>${ed===o.i?`<div class="pe"><label for="pe${o.i}">Preis €</label><input class="f" id="pe${o.i}" data-pe="${o.i}" inputmode="decimal" value="${o.e==null?'':o.e.toFixed(2).replace('.',',')}"></div>`:`<button type="button" class="ln" id="ed${o.i}" data-ed="${o.i}" style="justify-content:flex-start;padding:0">Preis stimmt nicht</button>`}</div></article>`};
+  set($('lr'),X.offers.length?`<div class="rs"><div class="fl">${so.length>1?`<fieldset><legend>Herkunft</legend>${so.map(([v,n])=>box('s',v,n,SN[v]==='Amazon'?'Amazon und Onlineshops':v==='fern'?'AliExpress und Fernost':SN[v])).join('')}</fieldset>`:''}${Y.length>1?`<fieldset><legend>Endpreis</legend><label for="fmax" style="min-height:0">bis ${eur(mf)}</label><input type="range" id="fmax" min="1" max="${hiE}" step="1" value="${mf}"></fieldset>`:''}${mm.length?`<fieldset><legend>Eigenschaften</legend>${mm.map(([v,n])=>box('m',v,n)).join('')}</fieldset>`:''}${mk.length>1?`<fieldset><legend>Marke</legend>${mk.map(([v,n])=>box('b',v,n)).join('')}</fieldset>`:''}${Q.some(o=>o.rt)?`<label><input type="checkbox" id="frt" ${F.r?'checked':''}>4 Sterne oder mehr</label>`:''}</div><div class="lg">${Z.map(card).join('')||'<p>Kein Angebot passt zu diesen Filtern.</p>'}</div></div>${A.length>Q.length?`<p class="s" style="margin-top:14px">${A.length-Q.length} weitere passen nicht zu Preis oder Termin.</p>`:''}`:`<div class="wt" style="margin-top:20px">${running?'Die ersten Angebote erscheinen hier, sobald Claude sie findet.':'Keine belegten Angebote gefunden. Beschreib es etwas anders oder sieh über die Links selbst nach.'}</div>`);
+  const e=encodeURIComponent(U.suche),tl=TLD[S.place.c]||TLD[hub(P[0]).c]||'com',at=S.place.c==='AT'?'at':S.place.c==='DE'?'de':'eu';
+  set($('lks'),`<span class="s" style="padding:8px 0">Selbst nachsehen:</span><a href="https://www.google.com/maps/search/${encodeURIComponent(U.suche+' kaufen '+S.place.n)}">Händler in der Nähe</a>${VAT[S.place.c]?`<a href="https://geizhals.${at}/?fs=${e}">Geizhals</a>`:''}<a href="https://www.amazon.${tl}/s?k=${e}">Amazon</a><a href="https://www.aliexpress.com/w/wholesale-${e}.html">AliExpress</a>`)}
+
+/* ---------- Checklisten ---------- */
+const cur=()=>S.lists.find(l=>l.id===S.al&&!l.del)||S.lists.find(l=>!l.del)||null,item=(L,id)=>L.g.flatMap(g=>g.i).find(i=>i.id===id);
+const nid=L=>'a'+(L.n=(L.n||0)+1),mkI=(L,d)=>({id:nid(L),n:str(d.name,60),w:str(d.warum,110),p:!!d.wichtig,h:!!d.habe,s:str(d.suche,110)||str(d.name,60)});
+function newList(u,text){const L={id:'L'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:str(u.titel,60)||'Meine Liste',bis:iso(u.bis),log:[{u:text.slice(0,600),a:str(u.antwort,400)}],q:str(u.frage,200),r:arr(u.antworten,4,80),g:[]};
+  for(const g of(u.gruppen||[]).slice(0,10)){const i=(Array.isArray(g.dinge)?g.dinge:[]).filter(d=>d&&d.name).slice(0,20).map(d=>mkI(L,d));if(i.length)L.g.push({n:str(g.name,40)||'Sonstiges',i})}S.lists.unshift(L);S.al=L.id;S.q='';touch(L);return L}
+const addTo=(L,gn,it)=>{let g=L.g.find(g=>norm(g.n)===norm(gn));if(!g)L.g.push(g={n:gn,i:[]});g.i.push(it)};
+function change(L,u,text){const b=JSON.stringify(L);for(const[k,f]of[['habe',i=>{i.h=true;i.x=false}],['fehlt',i=>{i.h=false;i.x=false}],['weg',i=>i.x=true]])for(const id of arr(u[k],60)){const i=item(L,id);if(i)f(i)}
+  for(const d of(Array.isArray(u.neu)?u.neu:[]).slice(0,20))if(d?.name&&!L.g.some(g=>g.i.some(i=>norm(i.n)===norm(d.name)&&!i.x)))addTo(L,str(d.gruppe,40)||'Dazu gekommen',mkI(L,d));
+  if(iso(u.bis))L.bis=u.bis;L.log=[...L.log,{u:text.slice(0,600),a:str(u.antwort,400)}].slice(-12);L.q=str(u.frage,200);L.r=arr(u.antworten,4,80);touch(L);toast('Liste angepasst',back(L,b))}
+const back=(L,b)=>()=>{Object.assign(L,JSON.parse(b));touch(L)};
+function listView(){think();const V=S.lists.filter(l=>!l.del),L=cur();set($('lts'),V.length>1||L?V.map((l,i)=>`<button type="button" id="lb${i}" data-gl="${l.id}" aria-pressed="${l===L}">${esc(l.t)}</button>`).join('')+'<button type="button" id="ln2">Neues Vorhaben</button>':'');$('lbd').hidden=!L;
+  if(!L){set($('lhd'),'<h1>Was hast du vor?</h1><p class="s" style="font-size:16px;margin-top:12px;max-width:50ch">Erzähl von deiner Wanderung, Reise oder dem Umzug. Du bekommst eine Checkliste, hakst ab, was du schon hast, und suchst für den Rest Angebote.</p>');set($('say'),'');set($('qr'),['Ich gehe klettern und brauche alles','Ich fliege nach Barcelona auf Urlaub','Ich brauche Ausrüstung fürs Auto'].map((x,i)=>`<button type="button" id="qr${i}" data-la="${x}">${x}</button>`).join(''));return}
+  const I=L.g.flatMap(g=>g.i).filter(i=>!i.x),h=I.filter(i=>i.h).length,o=I.length-h,pk=I.filter(i=>!i.h&&i.pick),sum=pk.reduce((a,i)=>a+i.pick.T,0);
+  set($('lhd'),`<h1>${esc(L.t)}</h1><div class="pg"><i style="width:${I.length?h/I.length*100:0}%"></i></div><p style="font-size:18px"><b>${o?`Dir ${o===1?'fehlt noch 1 Ding':`fehlen noch ${o} Dinge`}`:'Du hast alles'}</b>, ${h} von ${I.length} hast du schon.</p>${L.bis?`<p class="s">Gebraucht bis ${dl(isoD(L.bis))}</p>`:''}${pk.length?`<p style="margin-top:12px"><b style="font-size:26px;line-height:1.1;display:block">${eur(sum)}</b><span class="s">für ${pk.length===1?'1 gemerktes Angebot':pk.length+' gemerkte Angebote'}</span></p>`:''}`);
+  set($('say'),L.log.slice(-2).map((x,i,A)=>(x.u?`<p class="me">${esc(x.u)}</p>`:'')+(x.a||i===A.length-1&&L.q?`<p class="cl">${esc(x.a)}${i===A.length-1&&L.q?`<b>${esc(L.q)}</b>`:''}</p>`:'')).join(''));
+  set($('qr'),L.r.map((x,i)=>`<button type="button" id="qr${i}" data-la="${esc(x)}">${esc(x)}</button>`).join(''));
+  const late=i=>L.bis&&i.pick.D!=null&&day(new Date(i.pick.at),i.pick.D)>isoD(L.bis);
+  set($('gr'),L.g.map(g=>{const J=g.i.filter(i=>!i.x);return J.length?`<section><h2>${esc(g.n)}<span>${J.filter(i=>i.h).length} von ${J.length}</span></h2>${J.map(i=>`<div class="ck ${i.h?'h':''}"><input type="checkbox" id="c-${i.id}" data-h="${i.id}" ${i.h?'checked':''}><label for="c-${i.id}"><b>${esc(i.n)}</b>${i.p&&!i.h?'<em>wichtig</em>':''}${i.w&&!i.h?`<span>${esc(i.w)}</span>`:''}</label>${i.h?'<span></span>':`<button type="button" class="gh" id="su-${i.id}" data-su="${i.id}">${i.pick?'Neu':'Suchen'}</button>`}<button type="button" class="no" id="no-${i.id}" data-no="${i.id}" aria-label="${esc(i.n)} brauche ich nicht" title="Brauche ich nicht">×</button>${i.pick&&!i.h?`<div class="pk2"><b>${eur(i.pick.T)}</b> bei ${esc(i.pick.h)}, ${esc(i.pick.wn)}${late(i)?' <b style="color:var(--hot)">Kommt zu spät.</b>':''}<br>${i.pick.u?`<a href="${esc(i.pick.u)}">${esc(i.pick.n)}</a>`:esc(i.pick.n)}</div>`:''}</div>`).join('')}</section>`:''}).join(''));
+  const gone=L.g.flatMap(g=>g.i).filter(i=>i.x);set($('lft'),`<form class="own" id="own"><input class="f" id="ownI" aria-label="Selbst etwas ergänzen" placeholder="Selbst etwas ergänzen" autocomplete="off"><button class="go">Ergänzen</button><button type="button" class="gh" id="lcp">Liste kopieren</button><button type="button" class="gh" id="ldl">Liste löschen</button></form>${gone.length?`<div class="ch"><span class="s">Brauchst du nicht:</span>${gone.map(i=>`<button type="button" id="re-${i.id}" data-re="${i.id}">${esc(i.n)} zurückholen</button>`).join('')}</div>`:''}<p class="s" style="margin-top:16px;max-width:75ch">Die Liste ist ein Vorschlag von Claude. Bei Sicherheitsausrüstung und Regeln von Airlines prüf bitte selbst nach.</p>`);
+  $('own').onsubmit=e=>{e.preventDefault();const n=$('ownI').value.trim();if(!n)return;addTo(L,'Eigenes',mkI(L,{name:n}));$('ownI').value='';touch(L);render()}}
+function live3(b,d){const L=cur(),X=S.live;
+  if(b.classList.contains('stopp')){stop();render()}
+  else if(d.la)ask(d.la,!!L);
+  else if(d.ask){S.q=d.ask;ask(`${X.u.suche}, ${d.ask}`)}
+  else if(d.new){S.q=d.new;offers({...X.u,suche:d.new,verstanden:'',begriffe:[d.new],auch:[X.u.suche,...X.u.auch.filter(a=>a!==d.new)],merkmale:[],max_eur:X.u.max,bis:X.u.bis},d.new,X.ref)}
+  else if(b.id==='again')offers({suche:X.u.suche,verstanden:X.u.v,begriffe:X.u.t,auch:X.u.auch,merkmale:X.u.m,max_eur:X.u.max,bis:X.u.bis,herkunft:X.u.src,oeko:X.u.oeko,eile:X.u.eile,verfeinern:X.u.ver},X.q,X.ref);
+  else if(d.to){$('oc'+d.to)?.scrollIntoView({behavior:'smooth',block:'center'})}
+  else if(d.ed){ed=+d.ed;render();$('pe'+ed)?.focus()}
+  else if(d.gl){S.al=d.gl;err='';go('listen');scrollTo(0,0)}
+  else if(b.id==='ln2'){S.live=null;S.q='';S.al=null;go('suche');scrollTo(0,0);$('q').focus()}
+  else if(d.su){const i=item(L,d.su);S.q=i.s;ask3(L,i)}
+  else if(d.no){const i=item(L,d.no),c=JSON.stringify(L);i.x=true;touch(L);render();toast(`${i.n} brauchst du nicht`,back(L,c))}
+  else if(d.re){item(L,d.re).x=false;touch(L);render()}
+  else if(b.id==='ldl'){const c=JSON.stringify(L);L.del=true;touch(L);S.al=null;render();toast('Liste gelöscht',()=>{Object.assign(L,JSON.parse(c));delete L.del;S.al=L.id;touch(L)})}
+  else if(b.id==='lcp'){const t=L.t+'\n'+L.g.map(g=>'\n'+g.n+'\n'+g.i.filter(i=>!i.x).map(i=>(i.h?'[x] ':'[ ] ')+i.n+(i.pick&&!i.h?` (${eur(i.pick.T)}, ${i.pick.h})`:'')).join('\n')).join('\n');Promise.resolve().then(()=>navigator.clipboard.writeText(t)).then(()=>toast('Liste kopiert'),()=>toast('Kopieren wurde vom Browser verhindert'))}
+  else if(d.mk){const o=liveCalc(X)[d.mk];let l=X.ref&&S.lists.find(l=>l.id===X.ref.l&&!l.del),it=l&&item(l,X.ref.i);if(!l)l=cur();if(!l){l=newList({titel:'Merkliste',gruppen:[]},'');l.log=[];S.q=X.q}
+    const c=JSON.stringify(l);if(!it){it=mkI(l,{name:X.u.suche});addTo(l,'Gemerkt',it)}it.pick={n:o.n,h:o.h,T:o.T??0,u:o.u,D:o.du?null:o.d2??o.D,wn:wann(o),at:Date.now()};touch(l);render();toast(`Gemerkt auf „${l.t}“`,back(l,c))}
+  else return false;return true}
+/* Suche aus der Liste: der Anlass kommt als Zusammenhang mit */
+async function ask3(L,i){const s=sample||await sp;if(!s){err='Claude ist hier nicht verfügbar.';return render()}stop();const me=run;busy=`Ich suche Passendes für „${i.n}“.`;render();ctl=new AbortController();
+  try{const u=await s.json(`Ein Kunde plant "${L.t}" und braucht dafür: ${i.n} (${i.s}). Er schrieb: ${JSON.stringify(L.log.map(x=>x.u).slice(-3))}. Heute: ${new Date().toLocaleDateString('de-AT')}. Lieferort: ${wohin()}.
+Antworte nur mit JSON auf Deutsch: {"suche":"Produkt mit den für dieses Vorhaben wichtigen Eigenschaften, 1 bis 6 Wörter","verstanden":"1 Satz in Du-Form, worauf es dabei ankommt","begriffe":["3 bis 5 Suchbegriffe"],"auch":["bis 3 Alternativen"],"merkmale":["6 bis 8 kurze Eigenschaften zum Filtern"],"verfeinern":["4 kurze Ergänzungen"]}`,{signal:ctl.signal,effort:'low'});if(me!==run)return;busy=null;await offers({...u,suche:u?.suche||i.s,bis:L.bis&&diff(isoD(L.bis))>=0?L.bis:null},i.s,{l:L.id,i:i.id})}
+  catch(e){if(me!==run||e?.code==='cancelled')return;busy=null;err=errT(e);render()}}
+
+/* ---------- Listen im Konto sichern, damit Handy und PC dasselbe zeigen ---------- */
+let db=null,base='',tmr={},wr={};
+const touch=L=>{L.u=Date.now();save();push(L)};
+function push(L){if(!db)return;clearTimeout(tmr[L.id]);tmr[L.id]=setTimeout(async()=>{if(wr[L.id])return push(L);wr[L.id]=1;try{await db.doc(base+'/'+L.id).set({u:L.u,j:JSON.stringify(L)})}catch{}wr[L.id]=0},700)}
+async function sync(){try{const[d,u]=await Promise.all([window.claude?.use?.('db'),window.claude?.use?.('user')]);if(!d||!u)return;const id=await u.id();if(!id)return;base='data/users/'+id;db=d;
+  db.collection(base).onSnapshot(sn=>{const seen={};let ch=false;for(const x of sn.docs){const r=x.data();let l;try{l=JSON.parse(r.j)}catch{continue}if(!l?.id||!Array.isArray(l.g))continue;seen[l.id]=r.u;const k=S.lists.findIndex(y=>y.id===l.id);if(k<0){S.lists.push(l);ch=true}else if(r.u>(S.lists[k].u||0)){S.lists[k]=l;ch=true}}
+    if(!sn.metadata?.fromCache)for(const l of S.lists)if(!(seen[l.id]>=l.u))push(l);if(ch){S.lists.sort((a,b)=>(b.u||0)-(a.u||0));render()}},()=>{})}catch{}}
+
+/* ---------- Korb ---------- */
+function basket(){setW();const C=S.cart,e=C.length,t=total(C);$('wt').textContent=!e?'Dein Korb ist noch leer':t.n===1?'Alles kommt auf einem Weg zu dir':`Deine Artikel kommen auf ${t.n} Wegen`;$('opt').hidden=!e;
+  set($('pks'),e?t.K.map(k=>`<div class="pk"><div class="d">${dl(k.d)}</div><div class="w">${car(ways[k.s][k.m].v)}<span>${ways[k.s][k.m].n}<br>${k.m==='sammel'&&k.s==='eu'?'Amazon':from(k.L[0].p,k.s)}</span></div><div class="bx"><div>${k.L.map(x=>pic(x.p)).join('')}</div><p>Lieferung ${fr(k.c)}, ${gr(k.g)} CO₂</p></div></div>`).join(''):'<p>Such dir etwas aus, dann siehst du hier, woher und wie es kommt.</p>');
+  set($('sum'),e?`<div><b>${eur(t.e)}</b>Artikel</div><div><b>${fr(t.c)}</b>Lieferung</div><div><b>${eur(t.fee)}</b>Abgaben</div><div><b>${gr(t.g)}</b>CO₂ der Lieferung</div><div><b>${eur(t.T)}</b>Gesamt${zoll(t.o?{open:1}:{})}</div><button type="button" class="hi" id="buy">Probebestellung</button>`:'<a href="#suche" style="color:#fff">Zur Suche</a>');
+  $('wn').textContent=e?'Beispielpreise. Es wird nichts bestellt.':'';
+  set($('items'),C.map((c,i)=>{const p=by(c.id);return`<div class="it"><button type="button" class="pic" data-open="${p.id}" data-i="${i}" data-s="${c.s}" data-m="${c.m}" style="--t:${T[p.c]}" aria-label="${p.n} ansehen">${pic(p)}</button><h3>${p.n}</h3><span class="pr">${eur(p.e[c.s]*c.q)}</span><div class="c"><select id="is${c.id}" data-i="${i}" data-f="s" aria-label="Herkunft von ${p.n}">${SID.map(s=>`<option value="${s}" ${s===c.s?'selected':''} ${p.e[s]?'':'disabled'}>${SN[s]}${p.e[s]?', '+eur(p.e[s]):', führt es nicht'}</option>`).join('')}</select><select id="im${c.id}" data-i="${i}" data-f="m" aria-label="Lieferweg von ${p.n}">${Object.keys(ways[c.s]).map(m=>{const no=can(p,c.s,m);return`<option value="${m}" ${m===c.m?'selected':''} ${no?'disabled':''}>${ways[c.s][m].n}, ${no||dt(quote([{p,q:1}],c.s,m).d)}</option>`}).join('')}</select><div class="qt"><button type="button" id="mi${c.id}" data-q="-1" data-i="${i}" aria-label="${c.q>1?'Einen weniger':'Entfernen'}">${c.q>1?'−':'×'}</button><span>${c.q}</span><button type="button" id="pl${c.id}" data-q="1" data-i="${i}" aria-label="Einen mehr">+</button></div></div></div>`}).join('')||'<p class="s">Keine Artikel.</p>');if(!e)return;
+  const o=[['Am ökonomischsten',best(t=>t.T*1e6+t.g)],['Am ökologischsten',best(t=>t.g*1e3+t.T)],['Nach deinen Reglern',best(t=>t.sc)],['Möglichst wenige Wege',best(t=>t.n*1e6+t.T)]].map(([n,c])=>({n,c,t:total(c)})),mg=Math.max(1,t.g,...o.map(x=>x.t.g));basket.o=o;
+  const Z=(x,i)=>{const sm=i>=0&&x.c.every((c,j)=>c.m===C[j].m&&c.s===C[j].s),d=x.t.T-t.T;return`<button type="button" class="st ${i<0?'now':''}" id="s${i}" data-z="${i}" ${i<0||sm?'disabled':''}><b>${x.n}${sm?' (gewählt)':''}</b><span>${eur(x.t.T)}</span><span class="m"><i style="width:${x.t.g/mg*100}%"></i></span><span class="s">${i>=0&&!sm&&Math.abs(d)>.005?`<b style="color:var(--hot)">${eur(Math.abs(d))} ${d<0?'billiger':'teurer'}</b>, `:''}${gr(x.t.g)} CO₂, ${x.t.n} ${x.t.n===1?'Weg':'Wege'}, alles da ${dt(x.t.last)}</span></button>`};
+  set($('str'),Z({n:'Deine Auswahl jetzt',t,c:C},-1)+o.map(Z).join(''))}
+
+/* ---------- Vergleich im Fenster ---------- */
+const GP=['Ökologisch und ökonomisch','Ökologisch','Ökonomisch','Weder noch'];
+function detail(){if(!open)return;const p=by(open.id),A=all(p,open.s),o=A.find(x=>x.m===open.m)||A[0];open.m=o.m;const rf=A.find(x=>x.m==='normal')||{g:150,c:3.9},mg=Math.max(1,...A.map(x=>x.g)),mc=Math.max(1,...A.map(x=>x.c)),grp=x=>{const a=x.g<=rf.g*.35,b=x.c<=rf.c;return a&&b?0:a?1:b?2:3};
+  const chk=open.s==='fern'?`Vergleichbares Modell, oft andere Marke. Rückgabe kann lange dauern.${/kopf|power|helm|tasta|kocher|lampe|bau/.test(p.id)?' Achte auf das CE-Zeichen.':''}`:open.s==='eck'?'Anschauen und mitnehmen. Umtausch ohne Mangel nur nach Kulanz.':'Im Onlinehandel in der EU 14 Tage Rücktrittsrecht.';
+  set($('dlg'),`<div class="dh"><div class="pic" style="--t:${T[p.c]};align-self:start">${pic(p)}</div><div><h2 id="dn">${p.n}</h2><p style="font-size:26px;font-weight:800;line-height:1.2;margin-top:6px">${eur(o.T)}${zoll(o)}</p><p class="s">${parts(o)}</p><p class="s">${from(p,open.s)}, ${dist(p,open.s).toLocaleString('de-AT')} km</p></div></div><div class="tabs">${SID.map(s=>{const b=p.e[s]&&(s===open.s?o:pick(p,s,''));return`<button type="button" id="t-${s}" data-t="${s}" aria-pressed="${s===open.s}" ${b?'':'disabled'}>${SN[s]}<b>${b?eur(b.T):'–'}</b>${b?dt(b.d):'führt es nicht'}</button>`}).join('')}</div><div class="db dk"><div class="key"><span>CO₂</span><span>Lieferkosten</span></div>${GP.map((n,i)=>{const G=A.filter(x=>grp(x)===i).sort((a,b)=>a.g-b.g||a.c-b.c);return G.length?`<div class="gp">${n}</div>`+G.map(x=>`<button type="button" class="wy" id="w-${x.m}" data-w="${x.m}" aria-pressed="${x.m===open.m}">${car(ways[open.s][x.m].v)}<span><b>${ways[open.s][x.m].n}</b><i>da ${dt(x.d)}</i></span><span class="k"><u style="width:${x.g/mg*100}%"></u><u style="width:${x.c/mc*100}%"></u></span><span class="v"><b>${fr(x.c)}</b>${gr(x.g)} CO₂</span></button>`).join(''):''}).join('')}</div><div class="df"><p class="s">${chk}</p><button type="button" class="gh" id="dx">Schließen</button><button type="button" class="go" id="dok">${open.i>=0?'Übernehmen':'So in den Korb'}</button></div>`)}
+
+/* ---------- Lieferort ---------- */
+let OR=null,OS=[],oi=-1,op=null;
+const loadO=()=>op??=fetch('orte.csv').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{OR=t.split('\n').slice(1).map(l=>{const f=l.split(';');return[norm(f[0]),f]});ortList()}).catch(()=>{OR=[];op=null;ortList()});
+function ortList(){const v=$('ort').value.trim(),el=$('ol');if(document.activeElement!==$('ort')){el.hidden=true;return}OS=[];
+  if(v&&OR){const[nm,ld]=norm(v).split(',').map(x=>x.trim()),z=(nm.match(/\d[\d -]*/)||[''])[0].trim(),w=nm.replace(/[\d]+/g,'').trim(),A=[],B=[];for(const[n,f]of OR){if(z&&f[6]?!f[6].startsWith(z):z&&!w)continue;if(w&&!n.startsWith(w)){if(w.length>3&&n.includes(w)&&B.length<4&&!f[6])B.push(f);continue}if(!z&&f[6]&&A.some(a=>a[0]===f[0]&&a[1]===f[1]))continue;if(ld&&!norm(land(f[1])).startsWith(ld)&&!(f[7]||'').toLowerCase().startsWith(ld))continue;A.push(f);if(A.length>=(ld?400:40))break}
+    const ex=f=>(z&&f[6]?2e6:0)+(norm(f[0])===w?1e6:0)+ +f[5];A.sort((a,b)=>ex(b)-ex(a));OS=[...A,...B].slice(0,7).map(f=>({n:f[0],c:f[1],a:+f[2],o:+f[3],k:+f[4],p:f[6],r:f[7]?.trim()||''}))}
+  if(v)OS.push({n:v,c:'',a:null,o:null,k:0,p:'',free:1});oi=OS.length?0:-1;
+  el.innerHTML=(!OR?'<li>Ortsliste lädt …</li>':'')+(v?OS.map((x,i)=>`<li role="option" id="oo${i}" data-o="${i}" aria-selected="${i===oi}">${x.free?`„${esc(x.n)}“ so übernehmen<small>Für die Websuche. Entfernungen der Beispiele sind dann grob geschätzt.</small>`:`${esc([x.p,x.n].filter(Boolean).join(' '))}<small>${esc([x.r,land(x.c)].filter(Boolean).join(', '))}</small>`}</li>`).join(''):OR?'<li>Tippe einen Ort oder eine Postleitzahl</li>':'');el.hidden=false;$('ort').setAttribute('aria-expanded','true')}
+const ortTxt=()=>[S.place.p,S.place.n].filter(Boolean).join(' ')+(S.place.r?', '+S.place.r:'')+(S.place.c?', '+land(S.place.c):'');
+function ortSet(x){if(x){const{free,...p}=x;S.place=p;hc={};setW();clean()}$('ol').hidden=true;$('ort').setAttribute('aria-expanded','false');$('ort').blur();render()}
+$('ort').onfocus=e=>{e.target.value='';loadO();ortList()};$('ort').oninput=ortList;
+$('ort').onblur=()=>setTimeout(()=>{$('ol').hidden=true;$('ort').setAttribute('aria-expanded','false');$('ort').value=ortTxt()},160);
+$('ort').onkeydown=e=>{if(/Arrow(Down|Up)/.test(e.key)&&OS.length){e.preventDefault();oi=(oi+(e.key==='ArrowDown'?1:-1)+OS.length)%OS.length;[...$('ol').children].forEach(l=>l.setAttribute('aria-selected',l.dataset.o==oi));$('oo'+oi)?.scrollIntoView({block:'nearest'});$('ort').setAttribute('aria-activedescendant','oo'+oi)}else if(e.key==='Enter'){e.preventDefault();if(OR&&OS[oi])ortSet(OS[oi])}else if(e.key==='Escape')$('ort').blur()};
+$('ol').onmousedown=e=>{e.preventDefault();const l=e.target.closest('[data-o]');if(l)ortSet(OS[l.dataset.o])};
+
+/* ---------- Bedienung ---------- */
+function render(){save();const w=location.hash==='#warenkorb',l=location.hash==='#listen';$('vS').hidden=$('hero').hidden=w||l;$('vW').hidden=!w;$('vL').hidden=!l;document.querySelector('.top').style.marginBottom=w||l?'0':'';for(const[i,y]of[['nS',!w&&!l],['nW',w],['nL',l]])y?$(i).setAttribute('aria-current','page'):$(i).removeAttribute('aria-current');
+  const n=S.cart.reduce((a,c)=>a+c.q,0);$('nW').textContent='Korb'+(n?` (${n})`:'');const nl=S.lists.filter(l=>!l.del).length;$('nL').textContent='Listen'+(nl?` (${nl})`:'');for(const i of['sort','lsort','sam','mode','eco','day','loc'])$(i).value=S[i];if($('q').value!==S.q)$('q').value=S.q;if(document.activeElement!==$('ort'))$('ort').value=ortTxt();w?basket():l?listView():search()}
+function toast(t,back){clearTimeout(tm);undo=back;$('toast').innerHTML=`<span>${esc(t)}</span>`+(back?'<button type="button" id="undo">Rückgängig</button>':'<button type="button" id="tx">OK</button>');$('toast').hidden=false;tm=setTimeout(()=>$('toast').hidden=true,6000)}
+const chg=(t,fn)=>{const b=structuredClone(S.cart);fn();render();toast(t,b)};
+const add=(id,s,m)=>chg(`${by(id).n} liegt im Korb`,()=>{const c=S.cart.find(c=>c.id===id);if(c){c.q++;c.s=s;c.m=m}else S.cart.push({id,q:1,s,m})});
+$('sam').innerHTML=[1,2,3,4,5,6].map(i=>`<option value="${i}">${WD[i]}</option>`).join('');$('mode').innerHTML=Object.entries(MN).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+$('try').innerHTML=['Eine Liegemöglichkeit, die ich aufspannen kann','Ich gehe wandern und habe schon Schuhe','Ich fliege nach Barcelona auf Urlaub','Was fehlt mir im Auto für den Winter?'].map(t=>`<button type="button">${t}</button>`).join('');
+$('form').onsubmit=e=>{e.preventDefault();S.q=$('q').value;ask(S.q)};
+$('q').oninput=()=>{S.q=$('q').value;err='';if(S.live)save();else render()};
+$('lform').onsubmit=e=>{e.preventDefault();ask($('lq').value,true)};
+for(const i of['q','lq'])$(i).onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$(i).form.requestSubmit()}};
+$('try').onclick=e=>{if(e.target.tagName==='BUTTON'){S.q=e.target.textContent;S.cat='';ask(S.q)}};
+for(const i of['sort','mode','sam'])$(i).onchange=e=>{S[i]=i==='sam'?+e.target.value:e.target.value;render()};
+for(const i of['eco','day','loc'])$(i).oninput=e=>{S[i]=+e.target.value;if(S.live){if(i==='eco')S.live.u.oeko=null;if(i==='day')S.live.u.eile=null}render()};
+$('lsort').onchange=e=>{S.lsort=e.target.value;render()};
+$('lr').onchange=e=>{const d=e.target.dataset,X=S.live;if(d.pe!=null){X.offers[d.pe].e=num(e.target.value.replace(/[^\d,.]/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.'),.01);ed=-1}else if(d.ff){const A=X.f[d.ff],v=d.fv;A.includes(v)?A.splice(A.indexOf(v),1):A.push(v)}else if(e.target.id==='frt')X.f.r=e.target.checked;else return;render()};
+$('lr').oninput=e=>{if(e.target.id==='fmax'){S.live.f.max=+e.target.value>=+e.target.max?null:+e.target.value;render()}};
+$('gr').onchange=e=>{const d=e.target.dataset.h;if(d){const L=cur();const i=item(L,d);i.h=e.target.checked;touch(L);render()}};
+$('items').onchange=e=>{const{i,f}=e.target.dataset,v=e.target.value;if(i)chg(f==='s'?'Herkunft geändert':'Lieferweg geändert',()=>{const c=S.cart[i];if(f==='s'){c.s=v;c.m=pick(by(c.id),v,'').m}else c.m=v})};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.c!==undefined){S.cat=d.c;render()}
+  else if(d.add)add(d.add,d.s,d.m);
+  else if(d.open){open={id:d.open,s:d.s,m:d.m,i:d.i===undefined?-1:+d.i};detail();$('dlg').showModal();$('dlg').scrollTop=0}
+  else if(d.t){open.s=d.t;open.m=pick(by(open.id),d.t,'').m;detail()}
+  else if(d.w){open.m=d.w;detail()}
+  else if(d.q){const c=S.cart[d.i];chg(+d.q<0&&c.q===1?`${by(c.id).n} entfernt`:'Menge geändert',()=>{c.q+=+d.q;if(c.q<1)S.cart.splice(d.i,1)})}
+  else if(d.z>=0){const o=basket.o[d.z];chg(`Umgestellt: ${o.n}`,()=>S.cart=structuredClone(o.c))}
+  else if(b.id==='home'){stop();S.q='';S.live=null;S.cat='';S.mode='';S.sort='rel';err='';if(/#(warenkorb|listen)/.test(location.hash))location.hash='suche';else render();scrollTo({top:0,behavior:'smooth'})}
+  else if(live3(b,d)){}
+  else if(b.id==='clr'){S.q='';err='';render()}
+  else if(b.id==='undo'){typeof undo==='function'?undo():S.cart=undo;$('toast').hidden=true;render()}
+  else if(b.id==='tx')$('toast').hidden=true;
+  else if(b.id==='dx')$('dlg').close();
+  else if(b.id==='dok'){const o=open;$('dlg').close();o.i>=0?chg('Auswahl geändert',()=>Object.assign(S.cart[o.i],{s:o.s,m:o.m})):add(o.id,o.s,o.m)}
+  else if(b.id==='buy'){const t=total(S.cart);toast(`Nur ein Probelauf: Alles wäre bis ${dt(t.last)} da. Es wurde nichts bestellt.`)}});
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+addEventListener('hashchange',()=>{err=busy?err:'';render();scrollTo(0,0)});
+const start=d=>{setW();let s=d&&d.S;if(!s)try{s=JSON.parse(localStorage.getItem('lieferwahl1'))}catch{}try{load(s)}catch{S=structuredClone(init)}render()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));hot?.ready?hot.ready(start):start(hot?.data);
+sp=Promise.resolve(window.claude?.use?.('sample')).then(async s=>{if(!s)return null;try{web=!!(await s.limits()).webSearch}catch{}return sample=s}).catch(()=>null);
+sync();
+}
+</script>
+</body>
+</html>

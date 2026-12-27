@@ -1,0 +1,10 @@
+{
+  "titel": "Selumea",
+  "capabilities": {
+    "sample": {
+      "webSearch": true
+    },
+    "db": {},
+    "user": {}
+  }
+}
