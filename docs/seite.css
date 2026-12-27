@@ -1,0 +1,13 @@
+@import url(app/schrift/schrift.css);
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1d26);--ink:light-dark(#0b2f3a,#eaf3f3);--soft:light-dark(#4b666e,#a9c0c4);--line:light-dark(#d5e2e2,#2a4650);--panel:light-dark(#eef6f5,#122a34);--petrol:light-dark(#0a5563,#0f4956);--kraft:#ffb27d;--mark:#ff7a5c;--sky:light-dark(#ffc9a0,#1b3350);--sky2:light-dark(#ff9f86,#3f3a5e);--moon:light-dark(#fff3cf,#6d668e);--sea:light-dark(#0f6f7c,#0f4956);--sun:light-dark(#0b2f3a,#fff6e6)}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0}h1,h2,h3,.brand{font-family:Gabarito,Figtree,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(44px,8vw,92px);line-height:.98}h2{font-size:clamp(32px,4.6vw,54px)}h3{font-size:24px;letter-spacing:-.01em}
+a{color:inherit}:focus-visible{outline:3px solid var(--mark);outline-offset:3px;border-radius:6px}.s{color:var(--soft)}
+.band{padding:clamp(56px,8vw,112px) max(5vw,18px)}.in{max-width:1160px;margin:auto}.dk{background:var(--petrol);color:#fff;--soft:#c5e2e4;--line:#ffffff40}.pn{background:var(--panel)}
+.top{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;font-size:17px}.brand{font-size:26px;display:flex;gap:10px;align-items:center;margin-right:auto;text-decoration:none}.brand svg{width:38px}.top a{padding:8px 0;text-decoration:none}.top a:not(.brand):hover{text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:18px;font-weight:800;font-size:19px;text-decoration:none;background:var(--mark);color:#33100a}.btn:hover{filter:brightness(1.05)}.btn.z{background:var(--sun);color:light-dark(#fff,#1b3350)}
+footer{padding:36px max(5vw,18px);background:var(--panel);font-size:16px}footer .in{display:flex;flex-wrap:wrap;gap:8px 26px}footer span{margin-right:auto}
+.text{max-width:720px}.text h1{font-size:clamp(38px,6vw,60px);margin-bottom:28px}.text h2{font-size:26px;margin:34px 0 8px}.text p+p{margin-top:12px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}

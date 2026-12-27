@@ -1,1 +1,1 @@
-{ "name": "selumea", "private": true, "type": "module", "scripts": { "test": "node --test tests/", "start": "wrangler dev", "deploy": "wrangler deploy" }, "devDependencies": { "wrangler": "^4.40.0" } }
+{ "name": "selumea", "private": true, "type": "module", "scripts": { "test": "node --test tests/server.test.js", "start": "wrangler dev", "deploy": "wrangler deploy" }, "devDependencies": { "wrangler": "^4.40.0" } }

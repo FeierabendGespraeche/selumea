@@ -1,4 +1,4 @@
-import '../web/prompts.js';
+import '../docs/app/prompts.js';
 import { holen, lesen, eintraege, erlaubt, zahl, klar } from './seite.js';
 
 const FERN = /(^|\.)(aliexpress|temu|banggood|shein|dhgate|gearbest|lightinthebox|wish|made-in-china|alibaba)\./i;

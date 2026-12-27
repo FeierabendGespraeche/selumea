@@ -1,5 +1,7 @@
 # Selumea
 
+[Website](https://feierabendgespraeche.github.io/selumea/) · [Vorschau](https://feierabendgespraeche.github.io/selumea/app/)
+
 Einkaufsberater als Web-App. Du beschreibst in eigenen Worten, was du brauchst oder vorhast. Selumea versteht den Zusammenhang, macht daraus eine Checkliste oder sucht echte Angebote und vergleicht sie nach Endpreis, Ankunft und CO₂.
 
 ## Was die App kann
@@ -16,7 +18,8 @@ Einkaufsberater als Web-App. Du beschreibst in eigenen Worten, was du brauchst o
 
 | Ordner | Inhalt |
 |---|---|
-| `web/` | Die App: `index.html`, Aufträge an Claude (`prompts.js`), Ortsliste, Fotos |
+| `docs/app/` | Die App: `index.html`, Aufträge an Claude (`prompts.js`), Ortsliste, Fotos |
+| `docs/` | Landingpage, Impressum, Datenschutz. GitHub Pages zeigt diesen Ordner |
 | `server/` | Server für Cloudflare Workers: googelt, öffnet die Shopseiten, prüft Preis, Bild und Verfügbarkeit |
 | `tests/` | Tests für Server und App |
 | `werkzeuge/` | Skripte für Ortsliste und Fotos |
@@ -68,4 +71,4 @@ python3 tests/test_app.py
 
 ## Fotos
 
-Die Beispielfotos stammen von Wikimedia Commons. Fotografen und Lizenzen stehen in `web/bilder/quellen.json` und in der App unter „So wird gerechnet“.
+Die Beispielfotos stammen von Wikimedia Commons. Fotografen und Lizenzen stehen in `docs/app/bilder/quellen.json` und in der App unter „So wird gerechnet“.

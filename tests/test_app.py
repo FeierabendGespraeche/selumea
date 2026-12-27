@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright as P
 import threading,http.server,functools,pathlib,tempfile
 WURZEL=pathlib.Path(__file__).resolve().parent.parent
 BILDER=pathlib.Path(tempfile.mkdtemp(prefix='selumea-'))
-h=http.server.ThreadingHTTPServer(('127.0.0.1',8124),functools.partial(type('H',(http.server.SimpleHTTPRequestHandler,),{'log_message':lambda *a:None}),directory=str(WURZEL/'web')));threading.Thread(target=h.serve_forever,daemon=True).start()
+h=http.server.ThreadingHTTPServer(('127.0.0.1',8124),functools.partial(type('H',(http.server.SimpleHTTPRequestHandler,),{'log_message':lambda *a:None}),directory=str(WURZEL/'docs'/'app')));threading.Thread(target=h.serve_forever,daemon=True).start()
 MOCK=r"""(()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));window.LOG=[];const store={};let cbs=[];
 const L=(p,b,h,o,e,c,a,z,m,f,u)=>JSON.stringify({produkt:p,marke:b,haendler:h,ort:o,preis_eur:e,versand_eur:c,tage_min:a,tage_max:z,bewertung:4.4,anzahl:120,merkmale:m,farbe:f,gewicht_kg:1.2,url:u,passt:'Lässt sich zwischen zwei Bäumen aufspannen',hinweis:''});
 const s=async(p,o={})=>{LOG.push(p);if(p.startsWith('Zeichne')){await W(100);return{text:'<svg viewBox="0 0 120 90"><path d="M10 25Q60 85 110 25Q60 65 10 25z" fill="#C0FFEE"/><path d="M10 25Q60 85 110 25Q60 72 10 25z" fill="#B0E0D0"/><path d="M4 20l6 5M116 20l-6 5" stroke="#444" stroke-width="2"/></svg>'}}
