@@ -7,3 +7,6 @@ werkzeuge/orte/zde/
 werkzeuge/orte/w.json
 werkzeuge/orte/package*.json
 .DS_Store
+
+.wrangler/
+.dev.vars
