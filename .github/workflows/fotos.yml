@@ -1,0 +1,27 @@
+name: Fotos
+# Holt frei lizenzierte Fotos von Wikimedia Commons.
+# Ändert sich suche.json, entsteht eine Auswahl im Zweig "foto-auswahl". Ändert sich wahl.json, landen die Fotos in bilder/.
+on:
+  push: { branches: [main], paths: ['werkzeuge/fotos/**'] }
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: fotos }
+jobs:
+  fotos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - run: pip install --quiet pillow
+      - run: |
+          git config user.name github-actions
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          if [ "$(tr -d ' \n' < werkzeuge/fotos/wahl.json)" = "{}" ]; then
+            python3 werkzeuge/fotos/fotos.py auswahl
+            git checkout --orphan foto-auswahl && git rm -rfq --cached . && git add -f auswahl
+            git commit -qm "Fotoauswahl" && git push -f origin foto-auswahl
+          else
+            python3 werkzeuge/fotos/fotos.py holen
+            git add bilder && { git diff --cached --quiet || git commit -qm "Fotos von Wikimedia Commons"; }
+            git pull --rebase -q && git push
+          fi
